@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<misterromdescription>
+  <name>Gals Panic II - Quiz Version [B06 BG TEST]</name>
+  <mameversion>0289</mameversion>
+  <setname>gp2quiz</setname>
+  <year>1993</year>
+  <manufacturer>Kaneko</manufacturer>
+  <rbf>Arcade-GalsPanic2</rbf>
+  <remark>PRIVATE BACKGROUND TEST - M2798R1 candidate; not hardware verified. CRT flip is not included. In Diagnostics enable On-Screen Diagnostics, CPU Bus Trace and Video DMA Trace. Select Capture Trace at fault, then close menu and photograph words 0-B. Resume Live Trace for next capture. Keep B02/B03.</remark>
+  <buttons names="Button 1,Button 2,Start 1P,Coin,Pause,Button 3,Service" default="A,B,Start,Select,L,X,R" />
+  <rom index="1">
+    <part>BA 42 02 AC 00 00</part>
+  </rom>
+  <nvram index="2" size="128" />
+  <rom index="0" zip="gp2quiz.zip" type="merged|split|nonmerged">
+    <interleave output="16">
+      <part name="g000e3.u165-3" crc="b6de2653" offset="0x0" length="0x80000" map="01" />
+      <part name="g001e3.u164-3" crc="74e8d0e8" offset="0x0" length="0x80000" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="g002e3.u64-3" crc="5e523829" offset="0x0" length="0x20000" map="01" />
+      <part name="g003e3.u63-3" crc="2a0d5f89" offset="0x0" length="0x20000" map="10" />
+    </interleave>
+    <part name="gp2-300-j-0071.u175" crc="3a0afc1d" offset="0x0" length="0x200000" />
+    <part name="gp2-301-j-0072.u176" crc="5b6d1709" offset="0x0" length="0x200000" />
+    <part name="gp2-302a-0057.u177" crc="311fa273" offset="0x0" length="0x100000" />
+    <part name="gp2-302b-0058.u178" crc="80cb211b" offset="0x0" length="0x100000" />
+    <part name="gp2-303a-0063.u179" crc="162d83b7" offset="0x0" length="0x100000" />
+    <part name="gp2-303b-0064.u180" crc="458a1fbc" offset="0x0" length="0x100000" />
+    <part repeat="0x1800000">FF</part>
+    <part name="gp2-200-j-0073.u189" crc="2f81e519" offset="0x0" length="0x200000" />
+    <part name="gp2-201-j-0074.u171" crc="bbe404e0" offset="0x0" length="0x200000" />
+    <interleave output="16">
+      <part name="g204a3.u169-3" crc="92a837b7" offset="0x0" length="0x80000" map="01" />
+      <part name="g204a4.u170-3" crc="3c2dd1cd" offset="0x0" length="0x80000" map="10" />
+    </interleave>
+    <part name="gp2-100-0043.u61" crc="a61e8868" offset="0x0" length="0x100000" />
+    <part name="g104a3.u62-3" crc="42b3470e" offset="0x0" length="0x80000" />
+    <part name="gp2-102-0045.u59" crc="1bed6ecd" offset="0x0" length="0x200000" />
+    <part name="gp2-101-0044.u60" crc="3c45134f" offset="0x0" length="0x100000" />
+  </rom>
+</misterromdescription>

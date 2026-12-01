@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<misterromdescription>
+  <name>Gals Panic II (English) [B06 BG TEST]</name>
+  <mameversion>0289</mameversion>
+  <setname>galpani2e</setname>
+  <year>1993</year>
+  <manufacturer>Kaneko</manufacturer>
+  <rbf>Arcade-GalsPanic2</rbf>
+  <remark>PRIVATE BACKGROUND TEST - M2798R1 candidate; not hardware verified. CRT flip is not included. In Diagnostics enable On-Screen Diagnostics, CPU Bus Trace and Video DMA Trace. Select Capture Trace at fault, then close menu and photograph words 0-B. Resume Live Trace for next capture. Keep B02/B03.</remark>
+  <buttons names="Button 1,Button 2,Start 1P,Coin,Pause,Button 3,Service" default="A,B,Start,Select,L,X,R" />
+  <rom index="1">
+    <part>BA 40 02 A0 00 00</part>
+  </rom>
+  <nvram index="2" size="128" />
+  <rom index="0" zip="galpani2e.zip|galpani2.zip" type="merged|split|nonmerged">
+    <interleave output="16">
+      <part name="g000a2.u165-1" crc="0c6dfe3f" offset="0x0" length="0x80000" map="01" />
+      <part name="g001a2.u164-1" crc="b3a5951f" offset="0x0" length="0x80000" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="g002a1-u125-1.bin" crc="100e76b3" offset="0x0" length="0x20000" map="01" />
+      <part name="g003a1-u126-1.bin" crc="0efe7835" offset="0x0" length="0x20000" map="10" />
+    </interleave>
+    <part name="gp2-300a.052" crc="09ebedba" offset="0x0" length="0x100000" />
+    <part name="gp2-300b.053" crc="d7d12920" offset="0x0" length="0x100000" />
+    <part name="gp2-301.035" crc="e71e749d" offset="0x180000" length="0x80000" />
+    <part name="gp2-301.035" crc="e71e749d" offset="0x100000" length="0x80000" />
+    <part name="gp2-301.035" crc="e71e749d" offset="0x80000" length="0x80000" />
+    <part name="gp2-301.035" crc="e71e749d" offset="0x0" length="0x80000" />
+    <part name="gp2-302.036" crc="832ebbb0" offset="0x180000" length="0x80000" />
+    <part name="gp2-302.036" crc="832ebbb0" offset="0x100000" length="0x80000" />
+    <part name="gp2-302.036" crc="832ebbb0" offset="0x80000" length="0x80000" />
+    <part name="gp2-302.036" crc="832ebbb0" offset="0x0" length="0x80000" />
+    <part name="gp2-303.037" crc="36c872d0" offset="0x180000" length="0x80000" />
+    <part name="gp2-303.037" crc="36c872d0" offset="0x100000" length="0x80000" />
+    <part name="gp2-303.037" crc="36c872d0" offset="0x80000" length="0x80000" />
+    <part name="gp2-303.037" crc="36c872d0" offset="0x0" length="0x80000" />
+    <part name="gp2-304.038" crc="7200f918" offset="0x180000" length="0x80000" />
+    <part name="gp2-304.038" crc="7200f918" offset="0x100000" length="0x80000" />
+    <part name="gp2-304.038" crc="7200f918" offset="0x80000" length="0x80000" />
+    <part name="gp2-304.038" crc="7200f918" offset="0x0" length="0x80000" />
+    <part name="gp2-305.039" crc="a308dc4b" offset="0x180000" length="0x80000" />
+    <part name="gp2-305.039" crc="a308dc4b" offset="0x100000" length="0x80000" />
+    <part name="gp2-305.039" crc="a308dc4b" offset="0x80000" length="0x80000" />
+    <part name="gp2-305.039" crc="a308dc4b" offset="0x0" length="0x80000" />
+    <part name="gp2-306.040" crc="cd294225" offset="0x180000" length="0x80000" />
+    <part name="gp2-306.040" crc="cd294225" offset="0x100000" length="0x80000" />
+    <part name="gp2-306.040" crc="cd294225" offset="0x80000" length="0x80000" />
+    <part name="gp2-306.040" crc="cd294225" offset="0x0" length="0x80000" />
+    <part name="gp2-307.041" crc="0fda01af" offset="0x180000" length="0x80000" />
+    <part name="gp2-307.041" crc="0fda01af" offset="0x100000" length="0x80000" />
+    <part name="gp2-307.041" crc="0fda01af" offset="0x80000" length="0x80000" />
+    <part name="gp2-307.041" crc="0fda01af" offset="0x0" length="0x80000" />
+    <part name="gp2-308.042" crc="3c806376" offset="0x180000" length="0x80000" />
+    <part name="gp2-308.042" crc="3c806376" offset="0x100000" length="0x80000" />
+    <part name="gp2-308.042" crc="3c806376" offset="0x80000" length="0x80000" />
+    <part name="gp2-308.042" crc="3c806376" offset="0x0" length="0x80000" />
+    <interleave output="16">
+      <part name="gp2-309a.050" crc="2c025ec3" offset="0x80000" length="0x80000" map="21" />
+    </interleave>
+    <interleave output="16">
+      <part name="gp2-309a.050" crc="2c025ec3" offset="0x0" length="0x80000" map="21" />
+    </interleave>
+    <part name="gp2-309b.051" crc="e8bf1730" offset="0x80000" length="0x80000" />
+    <part name="gp2-309b.051" crc="e8bf1730" offset="0x0" length="0x80000" />
+    <part name="gp2-310a.055" crc="01eca246" offset="0x80000" length="0x80000" />
+    <part name="gp2-310a.055" crc="01eca246" offset="0x0" length="0x80000" />
+    <part repeat="0xb00000">FF</part>
+    <part name="gp2-200.046" crc="11b49470" offset="0x80000" length="0x80000" />
+    <part name="gp2-200.046" crc="11b49470" offset="0x0" length="0x80000" />
+    <part name="gp2-201.047" crc="2f6392b4" offset="0x80000" length="0x80000" />
+    <part name="gp2-201.047" crc="2f6392b4" offset="0x0" length="0x80000" />
+    <part name="gp2-202.048" crc="c8177181" offset="0x80000" length="0x80000" />
+    <part name="gp2-202.048" crc="c8177181" offset="0x0" length="0x80000" />
+    <part name="gp2-203.049" crc="14e0cb38" offset="0x80000" length="0x80000" />
+    <part name="gp2-203.049" crc="14e0cb38" offset="0x0" length="0x80000" />
+    <part name="gp2-204a.188" crc="613ad1d5" offset="0x0" length="0x80000" />
+    <part name="gp2-100.043" crc="4235ac5b" offset="0x80000" length="0x40000" />
+    <part name="gp2-100.043" crc="4235ac5b" offset="0x0" length="0x100000" />
+    <part name="gp2-102.045" crc="b4bee779" offset="0x80000" length="0x180000" />
+    <part name="gp2-102.045" crc="b4bee779" offset="0x0" length="0x80000" />
+    <part name="gp2-101.044" crc="f75ba6a0" offset="0x80000" length="0x80000" />
+    <part name="gp2-101.044" crc="f75ba6a0" offset="0x0" length="0x80000" />
+  </rom>
+</misterromdescription>
