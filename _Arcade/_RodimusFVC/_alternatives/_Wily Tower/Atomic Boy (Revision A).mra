@@ -1,0 +1,99 @@
+<misterromdescription>
+    <name>Atomic Boy (Revision A)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Wily Tower</series>
+    <year>1985</year>
+    <manufacturer>Irem (Memetron license)</manufacturer>
+    <category>Maze</category>
+
+    <setname>atomboya</setname>
+    <parent>wilytowr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="01,02">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5"/>
+        <dip name="Bonus Points Rate" bits="2,3" ids="Normal,x1.2,x1.4,x1.6"/>
+        <dip name="Coinage" bits="4,7" ids="7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C,1C/9C,Free Play" values="6,5,4,3,2,1,0,8,9,10,11,12,13,14,7,15"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2"/>
+        <dip name="Stop Mode (Cheat)" bits="12" ids="Off,On"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On"/>
+        <dip name="Service Mode" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="atomboya.zip|wilytowr.zip">
+        <part crc="f7978185" name="wt_a-4e.bin"/>
+        <part crc="0ca9950b" name="wt_a-4h.bin"/>
+        <part crc="1badbc65" name="wt_a-4j.bin"/>
+        <part crc="5a341f75" name="wt_a-4k.bin"/>
+        <part crc="c1f8a7d5" name="wt_a-4m.bin"/>
+        <part crc="b212f7d2" name="wt_a-4n.bin"/>
+        <part crc="a5dde29b" name="wt_a-6d.bin"/>
+        <part crc="3d43361e" name="wt_a-4d.bin"/>
+        <part repeat="0x12000">00</part>
+        <part crc="041950e7" name="wt_a-5s-.bpr"/>
+        <part crc="bc04bf25" name="wt_a-5r-.bpr"/>
+        <part crc="ed819a19" name="wt_a-5p-.bpr"/>
+        <part crc="d2728744" name="wt_b-9l-.bpr"/>
+        <part repeat="0x1FCE0">00</part>
+        <part crc="fe45df43" name="wt_b-5e.bin"/>
+        <part crc="87a17eff" name="wt_b-5f.bin"/>
+        <part crc="da22c452" name="wt_b-5a.bin"/>
+        <part crc="4fb25a1f" name="wt_b-5b.bin"/>
+        <part crc="75be2604" name="wt_b-5d.bin"/>
+        <part crc="b30ca38f" name="wt_a-3j.bin"/>
+        <part crc="9a77eb73" name="wt_a-3k.bin"/>
+        <part crc="e7e468ae" name="wt_a-3m.bin"/>
+        <part crc="0741d1a9" name="wt_a-3n.bin"/>
+        <part crc="7299f362" name="wt_a-3p.bin"/>
+        <part crc="9b37d50d" name="wt_a-3s.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            16 00 00 00 FF 00 00 01 02 FF 80 80 80 00 01 80
+            00 00 00 00 00 00 00 00 05 04 03 02 01 14 13 11
+            0D 0C 0B 0A 09 12 16 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 D0 00 00 00 10 00 00 04 00 00
+            20 00 20 04 00 00 60 00 80 04 00 00 60 00 C0 00
+            00 00 10 00 00 00 00 00 00 00 00 00 00 00 04 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 4A 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 DD 00 00 04 00 05
+            00 00 DD 04 00 AC 00 00
+            00 00 E7 8D 00 06 FF FF
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="182"></nvram>
+
+    <remark>Atomic Boy (Revision A) (Irem (Memetron License))</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

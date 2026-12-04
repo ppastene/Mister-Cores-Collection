@@ -1,0 +1,112 @@
+<misterromdescription>
+    <name>Kaiketsu Yanchamaru (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Kid Niki</series>
+    <year>1986</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Platform</category>
+
+    <setname>yanchamr</setname>
+    <parent>kidniki</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2" ids="Normal,Hard" values="1,0"/>
+        <dip name="Bonus Life" bits="3" ids="50000,80000" values="1,0"/>
+        <dip name="Coinage" bits="4,7" ids="6C/1C,5C/1C,4C/1C,3C/1C,8C/3C,2C/1C,5C/3C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="10,11,12,13,1,14,2,3,15,4,9,8,7,6,5,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Game Repeats" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Freeze (Cheat)" bits="13" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="yanchamr.zip|kidniki.zip">
+        <part crc="c73ad2d6" name="ky_a-4e-.bin"/>
+        <part crc="401af828" name="ky_a-4d-.bin"/>
+        <part crc="e967de88" name="ky_t-8k-.bin"/>
+        <part crc="a929110b" name="ky_t-8l-.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="8e91430b" name="dr25.3f"/>
+        <part crc="b563b93f" name="dr26.3h"/>
+        <part crc="70d668ef" name="dr27.3j"/>
+        <part repeat="0x100">00</part>
+        <part crc="28c73263" name="dr30.1m"/>
+        <part crc="3529210e" name="dr31.1n"/>
+        <part crc="1173a754" name="dr29.1l"/>
+        <part crc="11cd1f2e" name="dr32.5p"/>
+        <part repeat="0xF8E0">00</part>
+        <part crc="cb365f3b" name="ky_a-3a-.bin"/>
+        <part crc="e66897bd" name="dr01.3cd"/>
+        <part crc="f9e31e26" name="dr02.3f"/>
+        <part repeat="0x4000">00</part>
+        <part crc="cb9761fc" name="ky_t-2c-.bin"/>
+        <part crc="59732741" name="ky_t-2d-.bin"/>
+        <part crc="0370fd82" name="ky_t-2a-.bin"/>
+        <part crc="263a9d10" name="ky_b-4k-.bin"/>
+        <part crc="86e3d4a8" name="ky_b-4f-.bin"/>
+        <part crc="19fa7558" name="ky_b-4l-.bin"/>
+        <part crc="93e6665c" name="ky_b-4h-.bin"/>
+        <part crc="0287c525" name="ky_b-3n-.bin"/>
+        <part crc="764946e0" name="ky_b-4n-.bin"/>
+        <part crc="eced5db9" name="ky_b-4m-.bin"/>
+        <part crc="be6cee44" name="ky_b-3m-.bin"/>
+        <part crc="84d6b65d" name="ky_b-4c-.bin"/>
+        <part crc="f91f9273" name="ky_b-4e-.bin"/>
+        <part crc="a2fc15f0" name="ky_b-4d-.bin"/>
+        <part crc="ff2b9c8a" name="ky_b-4a-.bin"/>
+        <part crc="1d0a9253" name="ky_t-4l-.bin"/>
+        <part crc="4075c396" name="ky_t-4m-.bin"/>
+        <part crc="7564f2ff" name="ky_t-4n-.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0E 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 80 00 00 03 40 00 C0 00 00 04 00 00
+            80 01 80 05 00 00 00 03 80 08 00 00 C0 00 00 00
+            00 00 00 00 80 00 00 01 00 01 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 5F 6C 8D 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E0 62 00 6E 00 20
+            00 00 E0 2B 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="113"></nvram>
+
+    <remark>Kaiketsu Yanchamaru (Japan) (Irem)</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

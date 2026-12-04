@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Lode Runner III - Majin No Fukkatsu (Japan, Rev. C)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lode Runner</series>
+    <year>1985</year>
+    <manufacturer>Irem (licensed from Broderbund)</manufacturer>
+    <category>Platform</category>
+
+    <setname>ldrun3jc</setname>
+    <parent>ldrun3</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Timer" bits="0" ids="Slow,Fast" values="1,0"/>
+        <dip name="Game Speed" bits="1" ids="Low,High"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Coinage" bits="4,7" ids="7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C,Free Play" values="9,10,11,12,13,14,15,7,6,5,4,3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Stop Mode (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Level Selection Mode (Cheat)" bits="13" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ldrun3jc.zip|ldrun3.zip">
+        <part crc="9cdd7c9f" name="lr3-a-4e-c"/>
+        <part crc="858b339f" name="lr3-a-4d-c"/>
+        <part crc="63052776" name="lr3-a-4b-c"/>
+        <part crc="28be68cd" name="lr3-a-3d"/>
+        <part crc="cb7186b7" name="lr3-a-3f"/>
+        <part repeat="0xC000">00</part>
+        <part crc="e880b86b" name="lr3-n-2l"/>
+        <part crc="047ee051" name="lr3-n-2k"/>
+        <part crc="69ad8678" name="lr3-n-2m"/>
+        <part repeat="0x100">00</part>
+        <part crc="f02d7167" name="lr3-b-1m"/>
+        <part crc="9e37f181" name="lr3-b-1n"/>
+        <part crc="5b11c41d" name="lr3-b-1l"/>
+        <part crc="e01f69e2" name="lr3-b-5p"/>
+        <part repeat="0x1F8E0">00</part>
+        <part crc="f9b74dee" name="lr3-n-2a"/>
+        <part crc="fef707ba" name="lr3-n-2c"/>
+        <part crc="af3d27b9" name="lr3-n-2b"/>
+        <part crc="63f070c7" name="lr3-b-4k"/>
+        <part crc="eab7ad91" name="lr3-b-3n"/>
+        <part crc="1a460a46" name="lr3-b-4c"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0A 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 C0 00 80 00 80 00 00 04 00 00
+            C0 00 C0 04 00 00 C0 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 7D B2 34 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E6 BD 00 C8 00 05
+            00 00 E6 72 00 03 00 80
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="203"></nvram>
+
+    <remark>Lode Runner III - Majin No Fukkatsu (Japan, Rev. C) (Irem (Licensed From Broderbund))</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

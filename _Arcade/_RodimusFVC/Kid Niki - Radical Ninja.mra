@@ -1,0 +1,112 @@
+<misterromdescription>
+    <name>Kid Niki - Radical Ninja</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Kid Niki</series>
+    <year>1986</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Platform</category>
+
+    <setname>kidniki</setname>
+    <parent>kidniki</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2" ids="Normal,Hard" values="1,0"/>
+        <dip name="Bonus Life" bits="3" ids="50000,80000" values="1,0"/>
+        <dip name="Coinage" bits="4,7" ids="6C/1C,5C/1C,4C/1C,3C/1C,8C/3C,2C/1C,5C/3C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="10,11,12,13,1,14,2,3,15,4,9,8,7,6,5,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Game Repeats" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Freeze (Cheat)" bits="13" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="kidniki.zip">
+        <part crc="2edcbcd7" name="ky_a-4e-g.bin"/>
+        <part crc="dba20934" name="dr03.4cd"/>
+        <part crc="dbc42f31" name="ky_t-8k-g.bin"/>
+        <part crc="c0b255fd" name="dr12.8l" offset="0x0" length="0x8000"/>
+        <part crc="c0b255fd" name="dr12.8l" offset="0x8000" length="0x8000"/>
+        <part crc="8e91430b" name="dr25.3f"/>
+        <part crc="b563b93f" name="dr26.3h"/>
+        <part crc="70d668ef" name="dr27.3j"/>
+        <part repeat="0x100">00</part>
+        <part crc="28c73263" name="dr30.1m"/>
+        <part crc="3529210e" name="dr31.1n"/>
+        <part crc="1173a754" name="dr29.1l"/>
+        <part crc="11cd1f2e" name="dr32.5p"/>
+        <part repeat="0xF8E0">00</part>
+        <part crc="458309f7" name="dr00.3a"/>
+        <part crc="e66897bd" name="dr01.3cd"/>
+        <part crc="f9e31e26" name="dr02.3f"/>
+        <part repeat="0x4000">00</part>
+        <part crc="4d9a970f" name="dr06.2b"/>
+        <part crc="ab59a4c4" name="dr07.2dc"/>
+        <part crc="2e6dad0c" name="dr05.2a"/>
+        <part crc="a06cea9a" name="dr21.4k"/>
+        <part crc="b34605ad" name="dr19.4f"/>
+        <part crc="41303de8" name="dr22.4l"/>
+        <part crc="5fbe6f61" name="dr20.4jh"/>
+        <part crc="76cfbcbc" name="dr14.3p"/>
+        <part crc="d51c8db5" name="dr24.4p"/>
+        <part crc="03469df8" name="dr23.4nm"/>
+        <part crc="d5c3dfe0" name="dr13.3nm"/>
+        <part crc="f1d1bb93" name="dr16.4cb"/>
+        <part crc="edb7f25b" name="dr18.4e"/>
+        <part crc="4fb87868" name="dr17.4dc"/>
+        <part crc="e0b88de5" name="dr15.4a"/>
+        <part crc="32d50643" name="dr08.4l"/>
+        <part crc="17df6f95" name="dr09.4m"/>
+        <part crc="820ce252" name="dr10.4n"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0E 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 80 00 00 03 40 00 C0 00 00 04 00 00
+            80 01 80 05 00 00 00 03 80 08 00 00 C0 00 80 01
+            80 02 80 00 80 00 00 01 00 01 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 5F 6C 8D 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E0 62 00 69 00 2E
+            00 00 E0 2B 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="108"></nvram>
+
+    <remark>Kid Niki - Radical Ninja (World) (Irem)</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

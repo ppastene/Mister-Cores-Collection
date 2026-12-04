@@ -1,0 +1,127 @@
+<misterromdescription>
+    <name>Spelunker (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Spelunker</series>
+    <year>1985</year>
+    <manufacturer>Irem (licensed from Broderbund)</manufacturer>
+    <category>Platform</category>
+
+    <setname>spelunkrj</setname>
+    <parent>spelunkr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Energy Decrease" bits="0,1" ids="Slow,Medium,Fast,Fastest" values="3,2,1,0"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Coinage" bits="4,7" ids="6C/1C,5C/1C,4C/1C,3C/1C,8C/3C,2C/1C,5C/3C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="10,11,12,13,1,14,2,3,15,4,9,8,7,6,5,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="Teleport (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Freeze (Cheat)" bits="13" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="spelunkrj.zip|spelunkr.zip">
+        <part crc="4e94a80c" name="spr_a4ec.bin"/>
+        <part crc="e7c0cbce" name="spr_a4dd.bin"/>
+        <part crc="57598a36" name="spr_m7cc.bin"/>
+        <part crc="ecf5137f" name="spr_m7bd.bin"/>
+        <part crc="4110363c" name="spra.3d"/>
+        <part crc="67a9d2e6" name="spra.3f"/>
+        <part repeat="0x8000">00</part>
+        <part crc="fd8fa991" name="sprm.2k"/>
+        <part crc="0e3890b4" name="sprm.2j"/>
+        <part crc="0478082b" name="sprm.2h"/>
+        <part repeat="0x100">00</part>
+        <part crc="8d8cccad" name="sprb.1m"/>
+        <part crc="c40e1cb2" name="sprb.1n"/>
+        <part crc="3ec46248" name="sprb.1l"/>
+        <part crc="746c6238" name="sprb.5p"/>
+        <part repeat="0x1F8E0">00</part>
+        <part crc="4ef7ae89" name="sprm.1d"/>
+        <part crc="a3755180" name="sprm.1e"/>
+        <part crc="b4008e6a" name="sprm.3c"/>
+        <part crc="f61cf012" name="sprm.3b"/>
+        <part crc="58b21c76" name="sprm.1c"/>
+        <part crc="a95cb3e5" name="sprm.1b"/>
+        <part crc="e7f0e861" name="sprb.4k"/>
+        <part crc="32663097" name="sprb.4f"/>
+        <part crc="8fbaf373" name="sprb.3p"/>
+        <part crc="37069b76" name="sprb.4p"/>
+        <part crc="cfe46a88" name="sprb.4c"/>
+        <part crc="11c48979" name="sprb.4e"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x0" length="0x800"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x3000" length="0x800"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x2000" length="0x800"/>
+        <part repeat="0x800">00</part>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x800" length="0x800"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x1800" length="0x800"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x2800" length="0x800"/>
+        <part crc="4dfe2e63" name="sprm.4p" offset="0x3800" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x0" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x1000" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x2000" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x3000" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x800" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x1800" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x2800" length="0x800"/>
+        <part crc="239f2cd4" name="sprm.4l" offset="0x3800" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x0" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x1000" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x2000" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x3000" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x800" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x1800" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x2800" length="0x800"/>
+        <part crc="d6d07d70" name="sprm.4m" offset="0x3800" length="0x800"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 00 00 01 FF FF FF FF F5 FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 80 00 00 01 80 00 80 00 00 04 00 00
+            80 01 80 05 00 00 80 01 00 07 00 00 C0 00 00 00
+            00 00 00 00 80 00 00 01 80 00 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 95 F3 B9 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E0 52 00 64 39 3F
+            00 00 E0 3B 00 02 39 08
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="102"></nvram>
+
+    <remark>Spelunker (Japan) (Irem (Licensed From Broderbund))</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,108 @@
+<misterromdescription>
+    <name>Beyond Kung-Fu</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Beyond Kung-Fu</series>
+    <year>1987</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Fighter</category>
+
+    <setname>bkungfu</setname>
+    <parent>bkungfu</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Difficulty" bits="0" ids="Easy,Hard" values="1,0"/>
+        <dip name="Energy Loss" bits="1" ids="Slow,Fast" values="1,0"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Coinage" bits="4,7" ids="7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C,Free Play" values="9,10,11,12,13,14,15,7,6,5,4,3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Slow Motion Mode (Cheat)" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Freeze (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Level Selection Mode (Cheat)" bits="13" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bkungfu.zip">
+        <part crc="083632aa" name="km-a.4e"/>
+        <part crc="08b14684" name="km-a.4d"/>
+        <part crc="2bd2aa83" name="km-z.7j"/>
+        <part crc="bb709dd6" name="km-a.3a"/>
+        <part crc="ef8551cb" name="km-a.3d"/>
+        <part crc="bec93bdc" name="km-a.3f"/>
+        <part repeat="0x8000">00</part>
+        <part crc="1da0ad7f" name="km-z-1j"/>
+        <part crc="23a217c0" name="km-z-1h"/>
+        <part crc="ec9df4f2" name="km-z-1f"/>
+        <part repeat="0x100">00</part>
+        <part crc="73638418" name="km-b.1m"/>
+        <part crc="7967dfdf" name="km-b.1n"/>
+        <part crc="4f44ef5c" name="km-b.1l"/>
+        <part crc="33409e90" name="km-b.5p"/>
+        <part repeat="0x1F8E0">00</part>
+        <part crc="a8007429" name="km-z.3d"/>
+        <part crc="a99be837" name="km-z.3c"/>
+        <part crc="0bb7fda0" name="km-z.3a"/>
+        <part crc="7e8bec97" name="km-b.4k"/>
+        <part crc="3a75305b" name="km-b.4f"/>
+        <part crc="fe746127" name="km-b.4l"/>
+        <part crc="f322c5dd" name="km-b.4h"/>
+        <part crc="b88a4d16" name="km-b.3n"/>
+        <part crc="f92be992" name="km-b.4n"/>
+        <part crc="53623913" name="km-b.4m"/>
+        <part crc="1d1ec6f2" name="km-b.3m"/>
+        <part crc="31cb5b98" name="km-b.4c"/>
+        <part crc="942e60fc" name="km-b.4e"/>
+        <part crc="90a03502" name="km-b.4d"/>
+        <part crc="018509c2" name="km-b.4a"/>
+        <part crc="252bb4a9" name="km-z.4h"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            14 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 C0 00 40 00 C0 00 00 04 00 00
+            80 01 80 05 00 00 00 03 80 08 00 00 00 01 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 4F E0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E0 3E 00 78 08 4D
+            00 00 E0 39 00 03 00 08
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="123"></nvram>
+
+    <remark>Beyond Kung-Fu (Location Test) (Irem)</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

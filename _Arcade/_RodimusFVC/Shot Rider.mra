@@ -14,7 +14,7 @@
     <setname>shtrider</setname>
     <parent>shtrider</parent>
     <mameversion>0289</mameversion>
-    <rbf>Irem1</rbf>
+    <rbf>IremM52</rbf>
     <about></about>
 
     <resolution>15kHz</resolution>

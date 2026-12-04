@@ -1,0 +1,100 @@
+<misterromdescription>
+    <name>Lot Lot</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lot Lot</series>
+    <year>1985</year>
+    <manufacturer>Irem (licensed from Tokuma Shoten)</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>lotlot</setname>
+    <parent>lotlot</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Speed" bits="0,1" ids="Very Slow,Slow,Fast,Very Fast" values="3,2,1,0"/>
+        <dip name="Lives" bits="2,3" ids="1,2,3,4" values="2,1,3,0"/>
+        <dip name="Coinage" bits="4,7" ids="6C/1C,5C/1C,4C/1C,3C/1C,8C/3C,2C/1C,5C/3C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="10,11,12,13,1,14,2,3,15,4,9,8,7,6,5,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Freeze (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lotlot.zip">
+        <part crc="2913d08f" name="lot-a-4e"/>
+        <part crc="0443095f" name="lot-a-4d"/>
+        <part crc="0781cee7" name="lot-a-3h"/>
+        <part repeat="0x16000">00</part>
+        <part crc="b820a05e" name="lot-k-2f"/>
+        <part crc="9b1fa005" name="lot-k-2e"/>
+        <part crc="315ed9a8" name="lot-k-2d"/>
+        <part repeat="0x100">00</part>
+        <part crc="c146461d" name="lot-b-1m"/>
+        <part crc="01e07db6" name="lot-b-1n"/>
+        <part crc="8b6fcde3" name="lot-b-1l"/>
+        <part crc="110b21fd" name="lot-b-5p"/>
+        <part repeat="0xE0">00</part>
+        <part crc="ac3e230d" name="lot-k-2l"/>
+        <part crc="1811ad2b" name="lot-k-2k"/>
+        <part crc="e791ef2a" name="lot-k-2j"/>
+        <part repeat="0x1F500">00</part>
+        <part crc="1b3695f4" name="lot-k-4a"/>
+        <part crc="bd2b0730" name="lot-k-4c"/>
+        <part crc="930ddd55" name="lot-k-4b"/>
+        <part crc="fd27cb90" name="lot-b-4k"/>
+        <part crc="bd486fff" name="lot-b-3n"/>
+        <part crc="3026ee6c" name="lot-b-4c"/>
+        <part crc="3b7d95ba" name="lot-k-4p"/>
+        <part crc="f98dca1f" name="lot-k-4l"/>
+        <part crc="f0cd76a5" name="lot-k-4n"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0D 00 00 01 FF FF FF FF F5 FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 80 00 80 00 E0 00 20 00 00 04 00 00
+            60 00 60 04 00 00 60 00 C0 04 00 00 60 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 0B 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 87 2C 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E9 6B 02 26 02 00
+            00 00 E9 56 00 03 02 17
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="553"></nvram>
+
+    <remark>Lot Lot (Irem (Licensed From Tokuma Shoten))</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

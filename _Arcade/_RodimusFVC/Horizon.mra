@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>Horizon</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Horizon</series>
+    <year>1985</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Shooter</category>
+
+    <setname>horizon</setname>
+    <parent>horizon</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM52</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Button 2,Fire,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="0,3,1,2"/>
+        <dip name="Bonus Life" bits="2,3" ids="100 and 80k,40k and every 80k,60k and every 100k,80k and every 120k" values="0,3,2,1"/>
+        <dip name="Coinage" bits="4,7" ids="8C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,5C/3C,3 Coins/5 Credits,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="0,10,11,12,13,14,1,2,3,15,4,9,8,7,6,5"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Freeze (Cheat)" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Frame Advance (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="horizon.zip">
+        <part crc="98b96ba2" name="hrza-4e"/>
+        <part crc="06b06ac7" name="hrza-4d"/>
+        <part crc="39c0bd02" name="hrza-4b"/>
+        <part crc="7412c99f" name="hrza-3f"/>
+        <part repeat="0x10000">00</part>
+        <part crc="b33b08f9" name="hrzd-1d"/>
+        <part crc="6e696f3a" name="hrzd-1c"/>
+        <part crc="1fa60379" name="hrzd-1e"/>
+        <part repeat="0x100">00</part>
+        <part crc="0871690a" name="hrzb-1m.r"/>
+        <part crc="f247d0a9" name="hrzb-1n.g"/>
+        <part crc="9ad0a0c8" name="hrzb-1l.b"/>
+        <part crc="208b49e9" name="hrzb-5p"/>
+        <part repeat="0x1F8E0">00</part>
+        <part crc="b93ed581" name="hrzd-4d"/>
+        <part crc="1cf73b53" name="hrzd-4c"/>
+        <part crc="eace8d53" name="hrzd-4a"/>
+        <part crc="11d2f3a1" name="hrzb-4k.00"/>
+        <part crc="356902ea" name="hrzb-4f.01"/>
+        <part crc="87078a02" name="hrzb-3n.10"/>
+        <part crc="5019cb1f" name="hrzb-4n.11"/>
+        <part crc="90b385e7" name="hrzb-4c.20"/>
+        <part crc="d05d77a2" name="hrzb-4e.21"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            12 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 C0 00 C0 00 40 00 00 04 00 00
+            60 00 60 04 00 00 80 01 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 27 F0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E8 01 00 96 28 23
+            00 00 E0 3C 00 02 28 06
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="152"></nvram>
+
+    <remark>Horizon (Irem)</remark>
+    <mratimestamp>20261024000000</mratimestamp>
+</misterromdescription>

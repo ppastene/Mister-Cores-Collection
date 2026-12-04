@@ -14,7 +14,7 @@
     <setname>mpatrolw</setname>
     <parent>mpatrol</parent>
     <mameversion>0289</mameversion>
-    <rbf>Irem1</rbf>
+    <rbf>IremM52</rbf>
     <about></about>
 
     <resolution>15kHz</resolution>
