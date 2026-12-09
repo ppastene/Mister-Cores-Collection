@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<misterromdescription>
+  
+  <name>Dragon Gun (US)</name>
+  <setname>dragngun</setname>
+  <rbf>Arcade-DragonGunB01</rbf>
+  <year>1992</year>
+  <manufacturer>Data East Corporation</manufacturer>
+  <rotation>horizontal</rotation>
+  <resolution>15kHz</resolution>
+  <players>2</players>
+  <category>Lightgun</category>
+  <buttons names="Fire,Dragon Bomb,Start,Coin,Pause,Service" default="A,B,Start,Select,L,R" count="2" />
+  <nvram index="2" size="128" />
+  <rom index="4">
+    <part>00 00</part>
+  </rom>
+  <!-- Reconstructed Data East DVI byte-lane tables, R. Belmont (MAME). -->
+  <rom index="3">
+    <part>
+      D6 69 C9 C1 0E 56 A8 27 F1 D8 9E 4A 8B EE 55 60
+      A9 D3 24 62 1A EC 7B 2C D0 32 23 E2 AD 97 B3 6E
+      92 5F 84 0F 88 CE 79 D5 C7 EF 25 98 33 DA 3E 74
+      04 2B C6 1B 41 B4 2F F4 34 26 53 9C 01 B6 59 30
+      13 09 3A 8E DB 94 B7 0A 39 46 E5 75 05 5B C8 FC
+      00 4E 50 10 9F 52 FF F9 6B A5 3B 48 0B 7A 82 11
+      A4 1D 72 61 FD 7D BF 77 F7 CC C2 8C 65 C5 CD 02
+      87 F8 BA B1 73 DE DD A6 B2 22 99 E9 F5 9D C4 E6
+      5E C0 D7 B5 6F A3 42 A7 B8 5D 40 5C B9 86 8D 51
+      C3 E4 D9 95 EB 29 F3 D2 70 A2 E8 1E CA 57 DC 21
+      35 3D 66 85 63 71 58 0C BD AF 78 7F 1C 76 20 91
+      F6 43 BC 54 64 8F 16 8A 9B CB E1 A1 FA DF 4F 3C
+      E0 AB 31 3F CF A0 7E 0D 12 5A 06 93 80 67 2E AC
+      17 96 37 18 68 FE 6D 49 15 19 1F 03 B0 2D BB AA
+      AE 08 6C 6A E7 ED 14 44 4C 89 81 9A 4D BE E3 7C
+      D1 D4 45 28 F2 F0 EA 47 FB 38 90 4B 07 36 83 2A
+      65 91 E7 81 32 6E 34 82 78 33 4E 0B 62 7E 0C 10
+      FA 1F 9C D4 E1 EF F1 19 5D EB 16 BD 40 B2 97 93
+      69 95 0F 6A EC 02 52 48 DC 7C DE 09 AC 60 2D 71
+      87 E6 24 7A 9E BF 61 A0 55 83 DA EA 63 EE 22 A9
+      FC E3 23 F3 85 1E CD 75 DB F9 A7 B0 FF BE C6 53
+      29 8E 51 E0 88 4D 13 AB 0E 03 1B C5 84 C0 66 F5
+      5F CC 01 67 B6 36 C7 3D 8F 74 08 47 76 6F B5 F2
+      F8 2F 5B D2 64 58 6D 80 68 00 D7 9A 96 B8 20 99
+      E8 D9 18 A1 6B 17 72 8C 45 3E 12 30 0A 92 35 D6
+      54 05 D3 14 C2 8A 42 11 98 C1 E9 04 A8 B4 B7 8D
+      E2 27 F7 7F 9F C4 B3 07 2B CF 3C 3F A2 C8 C3 A3
+      3A 7B D0 59 9B 5A 44 AD F0 D1 A4 C9 28 D8 CB 31
+      3B 38 9D 2E 77 4F F4 BA 90 E5 A6 25 5C F6 73 8B
+      CA FB 86 4C 0D 57 FE 4A 41 79 15 5E D5 CE 21 50
+      A5 2A B1 46 FD 06 39 1D 56 DD 4B 89 E4 AE BC AF
+      70 1A 26 BB 1C 7D B9 AA DF 43 94 49 6C ED 2C 37
+      1C B4 7C 98 04 8F 05 30 74 AC 56 DE C1 75 22 48
+      99 7D 18 D5 54 3B B9 6D 94 AD C5 45 36 49 50 96
+      7F 17 D1 7E 93 A5 52 78 EC 41 CA FB 2D AE B8 F4
+      B6 59 91 A3 55 2C 38 0C A8 81 65 4C CF 0E 92 1D
+      C0 1E 76 03 00 83 16 70 DC 19 9B F6 EA EB CD 09
+      4B C8 F3 6C AB 57 B0 FA C6 F7 12 3C 40 2B 06 9F
+      F0 EE 26 8B 8E 8D 9A CE A2 9C B5 42 9E A4 87 F9
+      C7 07 5A D7 10 0F 72 84 3E 21 82 95 AF 14 32 62
+      EF 02 FE 33 C2 CB 5D 7B 7A 0B 73 79 BC A1 0A 13
+      4F BD 44 4A 5E 34 4E E9 15 66 BE F1 E7 C9 D8 27
+      85 B3 DB 8A A9 64 2A 46 4D 51 97 A0 BF D6 80 2E
+      86 C3 ED D2 D0 77 F5 71 6B 24 5F 23 C4 67 E3 D4
+      53 1A 58 69 FF 6F 29 CC 20 0D BB B1 1B A7 BA D9
+      6E 1F 90 89 43 FC F2 28 11 E8 E4 63 B7 2F 88 25
+      E0 35 B2 DD 8C E6 A6 DF 08 D3 39 5B 61 6A 01 E5
+      31 60 F8 9D 47 DA E2 E1 5C FD 3A 3F AA 68 37 3D
+      FB A5 D9 11 E8 CF 08 B8 2E 5D E1 C3 A3 B5 6D F4
+      DC 7A 1E 83 B9 96 C9 1F DA 14 AE 7D 5C 09 3E DB
+      02 52 C0 68 79 EF 51 BA FF 16 FE 0C 04 C5 6B 6F
+      BB DF EA 9B 8B 70 F3 5A E9 21 0A 37 4B A2 AB F0
+      B7 38 EB A1 62 F8 97 87 28 86 F7 F9 E4 23 B2 17
+      41 4F CB 43 EC 85 67 94 9F 55 48 FA C1 9C 0D 2D
+      5F E5 60 1A 39 36 73 24 FC 00 D3 A7 5E C7 19 2A
+      58 89 0F 10 54 D0 50 49 BE BD 3B 31 34 44 56 6E
+      AF 74 D5 7F 03 E0 64 8D D6 32 25 CA 5B 05 B4 FD
+      C4 07 CD C8 E7 9D 6C 27 1C D8 75 26 13 D2 4D BC
+      E3 30 65 53 84 47 7E F2 61 1B 99 A9 76 BF CE 78
+      92 3A EE 66 7C 91 A8 81 12 D1 9E 90 B0 8C C6 72
+      CC E2 C2 98 9A 4A D4 40 80 AC 33 93 A0 18 3C 8E
+      D7 E6 63 3F 45 82 1D DD AD A6 AA 3D 2F 71 46 DE
+      0B F6 F1 59 15 B3 0E B6 7B 6A ED 95 F5 01 A4 06
+      57 77 22 35 20 2B 88 29 B1 8F 4E 2C 69 4C 8A 42
+    </part>
+  </rom>
+  <rom index="0" zip="dragngun.zip" md5="None">
+    <interleave output="32">
+      <part name="kb02.a9" crc="4fb9cfea" map="0001" />
+      <part name="kb06.c9" crc="2395efec" map="0010" />
+      <part name="kb00.a5" crc="1539ff35" map="0100" />
+      <part name="kb04.c5" crc="5b5c1ec2" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="kb03.a10" crc="6c6a4f42" map="0001" />
+      <part name="kb07.c10" crc="2637e8a1" map="0010" />
+      <part name="kb01.a7" crc="d780ba8d" map="0100" />
+      <part name="kb05.c7" crc="fbad737b" map="1000" />
+    </interleave>
+    <part name="kb10.n25" crc="ec56f560" />
+    <interleave output="16">
+      <part name="kb08.a15" crc="8fe4e5f5" map="01" />
+      <part name="kb09.a17" crc="e9dcac3f" map="10" />
+    </interleave>
+    <part name="mar-00.bin" crc="d0491a37" />
+    <part repeat="65536">00</part>
+    <part name="mar-01.bin" crc="d5970365" />
+    <part repeat="65536">00</part>
+    <part name="mar-02.bin" crc="c6cd4baf" offset="0x0" length="0x40000" />
+    <part name="mar-03.bin" crc="793006d7" offset="0x0" length="0x40000" />
+    <part name="mar-04.bin" crc="56631a2b" offset="0x0" length="0x40000" />
+    <part name="mar-05.bin" crc="ac16e7ae" offset="0x0" length="0x40000" />
+    <part name="mar-02.bin" crc="c6cd4baf" offset="0x40000" length="0x40000" />
+    <part name="mar-03.bin" crc="793006d7" offset="0x40000" length="0x40000" />
+    <part name="mar-04.bin" crc="56631a2b" offset="0x40000" length="0x40000" />
+    <part name="mar-05.bin" crc="ac16e7ae" offset="0x40000" length="0x40000" />
+    <part name="mar-02.bin" crc="c6cd4baf" offset="0x80000" length="0x40000" />
+    <part name="mar-03.bin" crc="793006d7" offset="0x80000" length="0x40000" />
+    <part name="mar-04.bin" crc="56631a2b" offset="0x80000" length="0x40000" />
+    <part name="mar-05.bin" crc="ac16e7ae" offset="0x80000" length="0x40000" />
+    <part name="mar-02.bin" crc="c6cd4baf" offset="0xc0000" length="0x40000" />
+    <part name="mar-03.bin" crc="793006d7" offset="0xc0000" length="0x40000" />
+    <part name="mar-04.bin" crc="56631a2b" offset="0xc0000" length="0x40000" />
+    <part name="mar-05.bin" crc="ac16e7ae" offset="0xc0000" length="0x40000" />
+    <interleave output="32">
+      <part name="mar-15.bin" crc="ec976b20" map="0001" />
+      <part name="mar-13.bin" crc="d675821c" map="0010" />
+      <part name="mar-11.bin" crc="1fc638a4" map="0100" />
+      <part name="mar-09.bin" crc="18fec9e1" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="mar-16.bin" crc="8b329bc8" map="0001" />
+      <part name="mar-14.bin" crc="22d38c71" map="0010" />
+      <part name="mar-12.bin" crc="4c412512" map="0100" />
+      <part name="mar-10.bin" crc="73126fbc" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="mar-25.bin" crc="d65d895c" map="0001" />
+      <part name="mar-28.bin" crc="5a2ec71d" map="0010" />
+      <part name="mar-20.bin" crc="fa0462f0" map="0100" />
+      <part name="mar-17.bin" crc="7799ed23" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="mar-24.bin" crc="5cec45c8" map="0001" />
+      <part name="mar-27.bin" crc="3fcbd10f" map="0010" />
+      <part name="mar-21.bin" crc="2d0a28ae" map="0100" />
+      <part name="mar-18.bin" crc="ded66da9" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="mar-23.bin" crc="ba907d6a" map="0001" />
+      <part name="mar-26.bin" crc="246a06c5" map="0010" />
+      <part name="mar-22.bin" crc="c85f3559" map="0100" />
+      <part name="mar-19.bin" crc="bdd1ed20" map="1000" />
+    </interleave>
+    <part name="mar-06.n17" crc="3e006c6e" />
+    <part name="mar-08.n21" crc="b9281dfd" />
+    <part name="mar-07.n19" crc="40287d62" />
+  </rom>
+  <switches default="ff,fe">
+    <dip name="Reset" bits="8" ids="Off,On" />
+    <dip name="Stage Select" bits="14" ids="On,Off" />
+  </switches>
+</misterromdescription>
