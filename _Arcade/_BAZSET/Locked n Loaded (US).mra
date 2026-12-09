@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<misterromdescription>
+  <name>Locked 'n Loaded (US, B01)</name>
+  <setname>lockloadu</setname>
+  <rbf>Arcade-LockedNLoadedB01</rbf>
+  <year>1994</year>
+  <manufacturer>Data East Corporation</manufacturer>
+  <rotation>horizontal</rotation>
+  <resolution>15kHz</resolution>
+  <players>2</players>
+  <category>Lightgun</category>
+  <buttons names="Fire,Reload,Start,Coin,Pause,Service" default="A,B,Start,Select,L,R" count="2" />
+  <nvram index="2" size="128" />
+  <rom index="0" zip="lockload.zip" md5="None">
+    <interleave output="32">
+      <part name="lockloadu/nh-01-0.b8" crc="e371ac50" map="0001" />
+      <part name="lockloadu/nh-03-0.d8" crc="d08ee9c3" map="0010" />
+      <part name="lockloadu/nh-00-0.b5" crc="b8a57164" map="0100" />
+      <part name="lockloadu/nh-02-0.d5" crc="3e361e82" map="1000" />
+    </interleave>
+    <part name="lockloadu/nh-06-0.n25" crc="7a1af51d" />
+    <interleave output="16">
+      <part name="nl-04-.a15" crc="f097b3d9" map="01" />
+      <part name="nl-05-.a17" crc="448fec1e" map="10" />
+    </interleave>
+    <part name="mbm-00.d15" crc="b97de8ff" />
+    <part name="mbm-01.d17" crc="6d4b8fa0" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x0" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x100000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x0" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x100000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x0" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x100000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x0" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x100000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x40000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x140000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x40000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x140000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x40000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x140000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x40000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x140000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x80000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x180000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x80000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x180000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x80000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x180000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x80000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x180000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0xc0000" length="0x40000" />
+    <part name="mbm-02.b21" crc="e723019f" offset="0x1c0000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0xc0000" length="0x40000" />
+    <part name="mbm-03.b22" crc="e0d09894" offset="0x1c0000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0xc0000" length="0x40000" />
+    <part name="mbm-04.e21" crc="9e12466f" offset="0x1c0000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0xc0000" length="0x40000" />
+    <part name="mbm-05.e22" crc="6ff02dc0" offset="0x1c0000" length="0x40000" />
+    <interleave output="32">
+      <part name="mbm-14.a23" crc="5aaaf929" map="0001" />
+      <part name="mbm-12.a21" crc="7d221d66" map="0010" />
+      <part name="mbm-10.a19" crc="232e1c91" map="0100" />
+      <part name="mbm-08.a14" crc="5358a43b" map="1000" />
+    </interleave>
+    <interleave output="32">
+      <part name="mbm-15.a25" crc="789ce7b1" map="0001" />
+      <part name="mbm-13.a22" crc="678b9052" map="0010" />
+      <part name="mbm-11.a20" crc="8a2a2a9f" map="0100" />
+      <part name="mbm-09.a16" crc="2cce162f" map="1000" />
+    </interleave>
+    <part name="mbm-07.n19" crc="414f3793" />
+    <part name="mbm-06.n17" crc="f34d5999" />
+  </rom>
+  <switches default="ff,bf">
+    <dip name="Free Play" bits="8" ids="On,Off" />
+    <dip name="Reset" bits="14" ids="Off,On" />
+  </switches>
+</misterromdescription>
