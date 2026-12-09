@@ -41,6 +41,19 @@
         <dip name="Freeze (Cheat)" bits="13" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            10 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
+            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
+            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 80 00 00 03 80 00 80 00 00 04 00 00
+            80 01 80 05 00 00 80 01 00 07 00 00 C0 00 00 00
+            00 00 00 00 80 00 00 01 40 01 00 00 00 00 08 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="spelunk2.zip">
         <part crc="96c04bbb" name="sp2-a.4e"/>
@@ -92,19 +105,6 @@
         <part crc="fc138e13" name="sp2-r.4p" offset="0x1800" length="0x800"/>
         <part crc="fc138e13" name="sp2-r.4p" offset="0x2800" length="0x800"/>
         <part crc="fc138e13" name="sp2-r.4p" offset="0x3800" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            10 00 00 01 FF FF FF FF FD FF 80 80 80 00 01 80
-            13 14 16 11 00 00 00 00 04 03 02 01 00 06 00 05
-            0C 0B 0A 09 12 0E 00 0D 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 80 00 00 03 80 00 80 00 00 04 00 00
-            80 01 80 05 00 00 80 01 00 07 00 00 C0 00 00 00
-            00 00 00 00 80 00 00 01 40 01 00 00 00 00 08 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
