@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <misterromdescription>
   
-  <name>Dragon Gun (US)</name>
+  <name>Dragon Gun (US, B01 RASTER STABILITY TEST)</name>
   <setname>dragngun</setname>
   <rbf>Arcade-DragonGunB01</rbf>
   <year>1992</year>
@@ -15,7 +15,7 @@
   <rom index="4">
     <part>00 00</part>
   </rom>
-  <!-- Reconstructed Data East DVI byte-lane tables, R. Belmont (MAME). -->
+  <!-- Reconstructed Data East DVI byte-lane tables, R. Belmont (MAME); no extra ROM file required. -->
   <rom index="3">
     <part>
       D6 69 C9 C1 0E 56 A8 27 F1 D8 9E 4A 8B EE 55 60
