@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BAZSET CORE - CORE BY bazset -->
+<!-- RBF FILE: Arcade-PackNBangBang.rbf -->
+<!-- REQUIRED ROM ZIP FILE(S): packbang.zip -->
+<!-- PB100 CLEAN CONTROLS OWNER TEST - NOT HARDWARE VERIFIED -->
+<misterromdescription>
+  <name>Pack'n Bang Bang</name>
+  <setname>packbang</setname>
+  <rbf>Arcade-PackNBangBang</rbf>
+  <year>1994</year>
+  <manufacturer>Kaneko</manufacturer>
+  <category>Arcade</category>
+  <rotation>vertical (cw)</rotation>
+  <buttons names="Throw Bombs Up,Jump,Throw Bombs Sideways,Start,Coin,Pause,Service Credit" default="A,B,X,Start,Select,L,R" />
+  <rom index="0" zip="packbang.zip" md5="none">
+    <interleave output="16">
+      <part name="bbp0x3_u23.u23" crc="8f879c9d" map="01" />
+      <part name="bbp1x3_u39.u39" crc="3a90ad84" map="10" />
+    </interleave>
+    <part name="bb-u84-007__w22.u84" crc="97837aaa" />
+    <part name="bbs0x1_u83.u83" crc="3d95b1e5" />
+    <part repeat="0x60000">00</part>
+    <part name="bbb0x1_u77.u77" crc="b2ffd081" />
+    <interleave output="16">
+      <part name="bb-u73-004__w19.u73" crc="896d88cb" map="01" />
+      <part name="bb-u65-001__w16.u65" crc="fe17c5b5" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="bb-u74-005__w20.u74" crc="b01e77b9" map="01" />
+      <part name="bb-u66-002__w17.u66" crc="caec5098" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="bb-u75-006__w21.u75" crc="5cb4669f" map="01" />
+      <part name="bb-u67-003__w18.u67" crc="ce5c9417" map="10" />
+    </interleave>
+    <part repeat="0x100000">00</part>
+    <part name="bw_u46.u46" crc="d8fe869d" />
+  </rom>
+</misterromdescription>
