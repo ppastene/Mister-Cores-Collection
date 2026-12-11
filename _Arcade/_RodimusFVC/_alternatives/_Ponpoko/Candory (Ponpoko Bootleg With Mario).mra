@@ -40,6 +40,16 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 03 00 02 E0 00 E1 B1 FF FF 80 80 02 03 80 80
+            01 03 04 02 05 11 12 16 09 0B 0C 0A 0D 13 14 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="candory.zip|ponpoko.zip">
         <part crc="ffa3c004" name="ppokoj1.bin"/>
@@ -54,20 +64,11 @@
         <part repeat="0x4000">00</part>
         <part crc="7d16bdff" name="candory.v2"/>
         <part crc="e08ac188" name="candory.v1"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="2fc650bd" name="82s123.7f"/>
         <part crc="3eb3a8e4" name="82s126.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            04 03 00 02 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 05 11 12 16 09 0B 0C 0A 0D 13 14 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

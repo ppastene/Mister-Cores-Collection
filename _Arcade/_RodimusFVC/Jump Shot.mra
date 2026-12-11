@@ -27,7 +27,7 @@
     <num_buttons>1</num_buttons>
     <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
 
-    <switches default="FF,FF,DD,00">
+    <switches default="FF,FF,DD">
         <dip name="Unknown" bits="4" ids="Off,On" values="1,0"/>
         <dip name="Service Mode" bits="12" ids="Off,On" values="1,0"/>
         <dip name="Unknown" bits="15" ids="Off,On" values="1,0"/>
@@ -40,6 +40,16 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 03 00 FF FF DD 00 FF FF 00 01 02 80 80 80
+            01 03 04 02 00 11 12 16 09 0B 0C 0A 00 05 0D 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="jumpshot.zip">
         <part crc="f00def9a" name="6e"/>
@@ -49,20 +59,11 @@
         <part repeat="0xC000">00</part>
         <part crc="d9fa90f5" name="5e"/>
         <part crc="2ec711c1" name="5f"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="872b42f3" name="prom.7f"/>
         <part crc="0399f39f" name="prom.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 03 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 00 11 12 16 09 0B 0C 0A 00 05 0D 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <remark>Jump Shot (Bally Midway)</remark>

@@ -32,6 +32,16 @@
         <dip name="Cabinet" bits="7" ids="Upright,Cocktail" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            09 10 00 00 00 00 00 FC FF FF 80 80 80 00 80 80
+            04 03 01 02 26 27 29 28 0C 0B 09 0A 2A 2B 2D 2C
+            05 0D 13 14 00 00 00 11 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="sheriff.zip">
         <part crc="e79df6e8" name="sh.f1"/>
@@ -49,16 +59,6 @@
         <part crc="820f8cdd" name="82s137.3l"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            09 10 00 00 00 00 00 FC FF FF 80 80 80 00 80 80
-            04 03 01 02 26 27 29 28 0C 0B 09 0A 2A 2B 2D 2C
-            05 0D 13 14 00 00 00 11 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
-    </rom>
-
     <remark>Sheriff (Nintendo)</remark>
-    <mratimestamp>20261017000000</mratimestamp>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

@@ -27,7 +27,7 @@
     <num_buttons>1</num_buttons>
     <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,Select,Start,R,L"/>
 
-    <switches default="BF,FF,F8,FF">
+    <switches default="BF,FF,F8">
         <dip name="Rack Test (Cheat)" bits="4" ids="Off,On" values="1,0"/>
         <dip name="Coinage" bits="16,17" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="3,2,1,0"/>
         <dip name="Lives" bits="18,19" ids="1,2,3,4"/>
@@ -36,6 +36,16 @@
         <dip name="Unknown" bits="22" ids="Off,On" values="1,0"/>
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 91 00 00 BF FF F8 FF FF FF 00 80 02 80 80 80
+            01 04 03 02 25 00 00 00 05 00 00 00 00 11 13 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="numcrash.zip">
@@ -54,20 +64,11 @@
         <part crc="5f54d8e6" name="nc-11.5h"/>
         <part crc="bdd352db" name="nc-10.5f"/>
         <part crc="b104a8a9" name="nc-12.5j"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="2fc650bd" name="7051p1.7f"/>
         <part crc="2bc5d339" name="7052.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="7611p3.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0F 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 04 03 02 25 00 00 00 05 00 00 00 00 11 13 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <remark>Number Crash (Hanshin Goraku / Peni)</remark>

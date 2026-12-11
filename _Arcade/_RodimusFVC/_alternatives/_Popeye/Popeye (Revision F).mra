@@ -37,6 +37,16 @@
         <dip name="Bonus Life" bits="12,13" ids="20000,30000,50000,None" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 01 00 00 00 00 00 5F 3D FF 80 80 80 00 01 80
+            04 03 01 02 05 00 00 00 0C 0B 09 0A 0D 00 00 00
+            00 00 13 14 00 12 16 11 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="popeyef.zip|popeye.zip">
         <part crc="5fc5264d" name="tpp2-c_f.7a"/>
@@ -59,16 +69,6 @@
         <part crc="49e1d170" name="tpp2-v.1k"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 01 00 00 00 00 00 5F 3D FF 80 80 80 00 01 80
-            04 03 01 02 05 00 00 00 0C 0B 09 0A 0D 00 00 00
-            00 00 13 14 00 12 16 11 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
-    </rom>
-
     <remark>Popeye (Revision F) (Nintendo)</remark>
-    <mratimestamp>20261017000000</mratimestamp>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

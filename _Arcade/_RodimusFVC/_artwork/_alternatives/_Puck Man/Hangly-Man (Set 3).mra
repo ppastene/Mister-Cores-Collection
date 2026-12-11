@@ -27,7 +27,7 @@
     <num_buttons>0</num_buttons>
     <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="Select,Start,R,L"/>
 
-    <switches default="FF,FF,C9,00">
+    <switches default="FF,FF,C9">
         <dip name="Rack Test (Cheat)" bits="4" ids="Off,On" values="1,0"/>
         <dip name="Service Mode" bits="12" ids="Off,On" values="1,0"/>
         <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
@@ -37,6 +37,16 @@
         <dip name="Difficulty" bits="22" ids="Normal,Hard" values="1,0"/>
         <dip name="Ghost Names" bits="23" ids="Normal,Alternate" values="1,0"/>
     </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 00 00 FF FF C9 00 FF FF 00 01 02 80 80 80
+            01 03 04 02 25 11 12 16 09 0B 0C 0A 00 13 14 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="hangly3.zip|puckman.zip">
@@ -53,20 +63,11 @@
         <part crc="3591b89d" name="hm11.5h"/>
         <part crc="9e39323a" name="hm10.5f"/>
         <part crc="1b1d9096" name="hm12.5j"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="2fc650bd" name="82s123.7f"/>
         <part crc="3eb3a8e4" name="82s126.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 25 11 12 16 09 0B 0C 0A 00 13 14 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
@@ -97,8 +98,8 @@
             02 02 08 FF 00 00 00 00 DB 02 78 02 00 00 00 00 02 03 08 FF 00 00 FF FF 14 03 12 03 00 00 00 00
             03 80 40 FF FF FF 00 00 C0 02 9A 00 80 80 00 00 03 80 40 FF FF FF 66 03 C0 02 9A 00 80 80 00 00
             02 04 08 FF FF FF 00 00 C0 02 00 04 00 00 00 00 02 05 08 FF 75 02 91 00 6D 00 DE 00 00 00 00 00
-            02 05 08 FF FF FF 91 00 6D 00 DE 00 00 00 00 00 02 06 08 FF 45 02 80 00 93 00 00 01 00 00 00 00
-            02 06 08 FF FF FF 80 00 93 00 00 01 00 00 00 00 04 07 08 FF 00 00 FF FF C4 03 1E 02 00 00 00 00
+            02 05 89 FF FF FF 91 00 6D 00 DE 00 00 00 00 00 02 06 08 FF 45 02 80 00 93 00 00 01 00 00 00 00
+            02 06 89 FF FF FF 80 00 93 00 00 01 00 00 00 00 04 07 08 FF 00 00 FF FF C4 03 1E 02 00 00 00 00
             02 08 0A FF 00 00 FF FF C4 03 1E 02 00 00 00 00 04 09 08 FF 00 00 FF FF E9 02 2F 02 00 00 00 00
             02 0A 0A FF 00 00 FF FF E9 02 2F 02 00 00 00 00 01 0B 00 FF FF FF 00 00 AB 02 00 02 00 00 00 00
             04 0C 08 FF 00 00 FF FF 67 04 7A 02 00 00 00 00 02 0D 0A FF 00 00 FF FF 67 04 7A 02 00 00 00 00

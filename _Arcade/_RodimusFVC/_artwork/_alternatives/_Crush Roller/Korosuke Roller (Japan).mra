@@ -27,13 +27,23 @@
     <num_buttons>1</num_buttons>
     <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
 
-    <switches default="EF,6F,31,00">
+    <switches default="EF,6F,31">
         <dip name="Cabinet" bits="4" ids="Upright,Cocktail"/>
         <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="3,1,2,0"/>
         <dip name="Lives" bits="18,19" ids="3,4,5,6"/>
         <dip name="First Pattern" bits="20" ids="Easy,Hard" values="1,0"/>
         <dip name="Teleport Holes" bits="21" ids="Off,On" values="1,0"/>
     </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 91 00 00 EF 6F 31 00 FF FF 00 80 02 80 80 80
+            01 03 04 02 00 0D 11 05 09 0B 0C 0A 00 13 14 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="korosuke.zip|crush.zip">
@@ -44,20 +54,11 @@
         <part repeat="0xC000">00</part>
         <part crc="e0380be8" name="kr.5e"/>
         <part crc="63fec9ee" name="kr.5f"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="2fc650bd" name="82s123.7f"/>
         <part crc="63efb927" name="2s140.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            08 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 00 0D 11 05 09 0B 0C 0A 00 13 14 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
@@ -85,7 +86,7 @@
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             02 00 0C FF 00 00 FF FF F1 02 DC 00 00 00 00 00 02 01 20 FF 5D 02 5C 02 7E 00 9A 00 00 00 00 00
             02 02 08 FF 00 00 E4 00 F1 02 AE 02 00 00 00 00 02 03 20 FF 1A 03 00 00 99 00 00 02 00 00 00 00
-            02 03 20 FF 00 00 00 00 9A 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            02 03 A1 FF 00 00 00 00 9A 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

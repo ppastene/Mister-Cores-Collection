@@ -27,7 +27,7 @@
     <num_buttons>1</num_buttons>
     <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,Select,Start,R,L"/>
 
-    <switches default="FF,FF,C9,FF">
+    <switches default="FF,FF,C9">
         <dip name="Rack Test (Cheat)" bits="4" ids="Off,On" values="1,0"/>
         <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
         <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="3,1,2,0"/>
@@ -36,6 +36,16 @@
         <dip name="Difficulty" bits="22" ids="Normal,Hard" values="1,0"/>
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            1A 91 00 00 FF FF C9 FF FF FF 00 01 02 80 80 80
+            01 03 04 02 25 11 05 12 09 0B 0C 0A 0D 13 14 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="alibaba.zip">
@@ -52,7 +62,7 @@
         <part crc="38e50862" name="5h"/>
         <part crc="b5715c86" name="5f"/>
         <part crc="713086b3" name="5k"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="2fc650bd" name="82s123.e7"/>
         <part crc="3eb3a8e4" name="82s129.a4"/>
         <part repeat="0x6E0">00</part>
@@ -60,15 +70,6 @@
         <part repeat="0x700">00</part>
         <part crc="52294ef5" name="ab7.bin" offset="0x0" length="0x800"/>
         <part crc="52294ef5" name="ab7.bin" offset="0x0" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            1A 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 25 11 05 12 09 0B 0C 0A 0D 13 14 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

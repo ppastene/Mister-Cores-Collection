@@ -27,7 +27,7 @@
     <num_buttons>0</num_buttons>
     <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="Select,Start,R,L"/>
 
-    <switches default="FF,FF,C9,00">
+    <switches default="FF,FF,C9">
         <dip name="Rack Test (Cheat)" bits="4" ids="Off,On" values="1,0"/>
         <dip name="Service Mode" bits="12" ids="Off,On" values="1,0"/>
         <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
@@ -38,6 +38,16 @@
         <dip name="Ghost Names" bits="23" ids="Normal,Alternate" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 02 00 FF FF C9 00 FF FF 00 01 02 80 80 80
+            01 03 04 02 25 11 12 16 09 0B 0C 0A 00 13 14 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="pacplus.zip">
         <part crc="d611ef68" name="pacplus.6e"/>
@@ -47,20 +57,11 @@
         <part repeat="0xC000">00</part>
         <part crc="022c35da" name="pacplus.5e"/>
         <part crc="4de65cdd" name="pacplus.5f"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="063dd53a" name="pacplus.7f"/>
         <part crc="e271a166" name="pacplus.4a"/>
         <part repeat="0x6E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 02 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 25 11 12 16 09 0B 0C 0A 00 13 14 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

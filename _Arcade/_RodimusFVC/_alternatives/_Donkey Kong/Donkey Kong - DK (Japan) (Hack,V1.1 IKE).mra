@@ -32,6 +32,16 @@
         <dip name="Game" bits="8" ids="1,2"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 11 06 01 00 00 00 80 FE FF 80 80 80 00 01 80
+            04 03 01 02 05 00 00 00 0C 0B 09 0A 0D 00 00 00
+            16 00 13 14 00 00 00 11 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="dkongike.zip|dkong.zip">
         <part crc="f924bd05" name="kong_ike.bin" offset="0x0" length="0x8000"/>
@@ -59,19 +69,10 @@
         <part crc="f924bd05" name="kong_ike.bin" offset="0x8000" length="0x8000"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 11 06 01 00 00 00 80 FE FF 80 80 80 00 01 80
-            04 03 01 02 05 00 00 00 0C 0B 09 0A 0D 00 00 00
-            16 00 13 14 00 00 00 11 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
-    </rom>
-
     <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
     <nvram index="4" size="128"></nvram>
 
     <remark>Donkey Kong/DK (Japan) (Hack,V1.1 IKE) (Hack (Braze Technologies))</remark>
-    <mratimestamp>20261017000000</mratimestamp>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

@@ -35,6 +35,17 @@
         <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 03 0B 00 00 00 01 FF FF 80 80 80 00 80 80
+            04 03 05 06 07 00 00 00 0C 0B 0D 0E 0F 00 00 00
+            16 00 13 14 00 00 00 11 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            33 0A 01
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="strtheata.zip|strtheat.zip">
         <part crc="53982f41" name="u2"/>
@@ -60,17 +71,6 @@
         <part crc="a515d59b" name="82s129.2n"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 10 03 0B 00 00 00 01 FF FF 80 80 80 00 80 80
-            04 03 05 06 07 00 00 00 0C 0B 0D 0E 0F 00 00 00
-            16 00 13 14 00 00 00 11 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            33 0A 01
-        </part>
-    </rom>
-
     <remark>Street Heat (Set 2, Older?) (Epos Corporation)</remark>
-    <mratimestamp>20261017000000</mratimestamp>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

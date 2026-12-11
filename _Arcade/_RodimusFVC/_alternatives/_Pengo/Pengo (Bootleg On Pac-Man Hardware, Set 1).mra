@@ -44,6 +44,16 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            10 91 00 00 FF FF BC FF FF FF 80 80 02 03 80 80
+            01 03 04 02 00 11 12 05 09 0B 0C 0A 00 13 14 0D
+            00 00 00 00 00 00 00 25 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="pengojpm.zip|pengo.zip">
         <part crc="7458f816" name="pengo5.bin" offset="0x800" length="0x800"/>
@@ -58,20 +68,11 @@
         <part crc="cb208b9f" name="pengoc.bin"/>
         <part crc="bae319a3" name="pengob.bin"/>
         <part crc="5a5190e8" name="pengod.bin"/>
-        <part repeat="0x2000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="3a5844ec" name="pr1633.78"/>
         <part crc="766b139b" name="pr1634.88"/>
         <part repeat="0x3E0">00</part>
         <part crc="a9cc86bf" name="82s126.1m"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            10 91 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 03 04 02 00 11 12 05 09 0B 0C 0A 00 13 14 0D
-            00 00 00 00 00 00 00 25 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
