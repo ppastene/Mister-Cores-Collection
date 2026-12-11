@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<misterromdescription>
+  <name>Mug Smashers (B205 Test)</name>
+  <setname>mugsmash</setname>
+  <rbf>Arcade-MugSmashers</rbf>
+  <rom index="0" zip="mugsmash.zip" md5="none">
+    <interleave output="16">
+      <part name="mugs_04.bin" crc="2498fd27" map="01" />
+      <part name="mugs_05.bin" crc="95efb40b" map="10" />
+    </interleave>
+  </rom>
+  <rom index="2" zip="mugsmash.zip" md5="none">
+    <part name="mugs_03.bin" crc="0101df2d" offset="0" length="0x8000" />
+  </rom>
+  <rom index="3" zip="mugsmash.zip" md5="none">
+    <part name="mugs_12.bin" crc="c0a6ed98" />
+    <part name="mugs_13.bin" crc="e2be8595" />
+    <part name="mugs_14.bin" crc="24e81068" />
+    <part name="mugs_15.bin" crc="82e8187c" />
+  </rom>
+  <rom index="4" zip="mugsmash.zip" md5="none">
+    <interleave output="16">
+      <part name="mugs_11.bin" crc="1c9f5acf" map="01" />
+      <part name="mugs_10.bin" crc="6b3c22d9" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="mugs_09.bin" crc="4e9490f3" map="01" />
+      <part name="mugs_08.bin" crc="716328d5" map="10" />
+    </interleave>
+    <interleave output="16">
+      <part name="mugs_07.bin" crc="9e3167fd" map="01" />
+      <part name="mugs_06.bin" crc="8df75d29" map="10" />
+    </interleave>
+  </rom>
+  <rom index="5" zip="mugsmash.zip" md5="none">
+    <part name="mugs_02.bin" crc="f92a7f4a" />
+    <part name="mugs_01.bin" crc="1a3a0b39" />
+  </rom>
+  <buttons names="Punch,Jump,Kick,Start,Coin" default="B,A,X,Start,Select" />
+</misterromdescription>
