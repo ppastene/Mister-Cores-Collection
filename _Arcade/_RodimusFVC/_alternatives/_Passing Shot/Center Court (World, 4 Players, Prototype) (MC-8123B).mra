@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Center Court (World, 4 Players, Prototype) (MC-8123B)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Passing Shot</series>
+    <year>1988</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>cencourt</setname>
+    <parent>passsht</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F1">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Initial Point" bits="9,11" ids="2000,3000,4000,5000,6000,7000,8000,9000" values="3,5,6,7,4,2,1,0"/>
+        <dip name="Point Table" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Debug Display" bits="8" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="cencourt.zip|passsht.zip">
+        <part crc="7116dce6" name="a4_56f6.a4"/>
+        <part repeat="0x70000">00</part>
+        <part crc="37beb770" name="a1_478b.a1"/>
+        <part repeat="0x90000">00</part>
+        <part crc="9e1b81c6" name="epr-a-7.a7"/>
+        <part repeat="0x2000">00</part>
+        <part crc="2be5c90b" name="mc-8123b_center_court.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="9a55cd88" name="epr-b-9.b9"/>
+        <part repeat="0x30000">00</part>
+        <part crc="fc13ca35" name="epr-b-10.b10"/>
+        <part repeat="0x30000">00</part>
+        <part crc="1503c203" name="epr-b-11.b11"/>
+        <part repeat="0x70000">00</part>
+        <part crc="3481a8e8" name="epr-b-5.b5"/>
+        <part crc="2116bcb1" name="epr-b-6.b6"/>
+        <part crc="ccf6b09f" name="epr-b-7.b7"/>
+        <part crc="88a90641" name="epr-b-8.b8"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="b18bfccf" name="epr-b-1.b1"/>
+        <part crc="61a996c0" name="epr-b-2.b2"/>
+        <part crc="69a2e109" name="epr-b-3.b3"/>
+        <part crc="bdf63cd2" name="epr-b-4.b4"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="08ab0018" name="epr-a-8.a8"/>
+        <part repeat="0x8000">00</part>
+        <part crc="8673e01b" name="epr-a-9.a9"/>
+        <part repeat="0x8000">00</part>
+        <part crc="10263746" name="epr-a-10.a10"/>
+        <part repeat="0x8000">00</part>
+        <part crc="38b54a71" name="epr-a-11.a11"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 00 FF FF FF FF FF F1 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 55 56 02 01 04 03
+            05 06 07 08 00 00 00 00 00 00 00 00 0A 09 0C 0B
+            0D 0E 0F 10 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 41 40 43 42 44 45 46 47 49 48 4B 4A
+            4C 4D 4E 4F 10 0B 02 00 04 08 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Center Court (World, 4 Players, Prototype) (MC-8123B) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

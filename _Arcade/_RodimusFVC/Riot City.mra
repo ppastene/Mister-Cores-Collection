@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Riot City</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Riot City</series>
+    <year>1991</year>
+    <manufacturer>Sega / Westone</manufacturer>
+    <category>Action</category>
+
+    <setname>riotcity</setname>
+    <parent>riotcity</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,F9">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="2 Credits to Start" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="1,2,3,4" values="0,3,2,1"/>
+        <dip name="Bonus Life" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="14" ids="Normal,Hard" values="1,0"/>
+        <dip name="Attack Button to Start" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="riotcity.zip">
+        <part crc="a1b331ec" name="epr-14612.a7"/>
+        <part crc="0659df4c" name="epr-14613.a8"/>
+        <part repeat="0x40000">00</part>
+        <part crc="cd4f2c50" name="epr-14610.a5"/>
+        <part crc="d9e6f80b" name="epr-14611.a6"/>
+        <part repeat="0x60000">00</part>
+        <part crc="c65cc69a" name="epr-14614.a10" offset="0x0" length="0x8000"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="46d30368" name="epr-14616.a14"/>
+        <part crc="abfb80fe" name="epr-14625.b14"/>
+        <part crc="884e40f9" name="epr-14617.a15"/>
+        <part crc="4ef55846" name="epr-14626.b15"/>
+        <part crc="00eb260e" name="epr-14618.a16"/>
+        <part crc="961e5f82" name="epr-14627.b16"/>
+        <part repeat="0x40000">00</part>
+        <part crc="7ca7e40d" name="epr-14622.b5" offset="0x0" length="0x20000"/>
+        <part crc="98630049" name="epr-14623.b6" offset="0x0" length="0x20000"/>
+        <part crc="d1a68448" name="epr-14624.b7" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="7ca7e40d" name="epr-14622.b5" offset="0x20000" length="0x20000"/>
+        <part crc="98630049" name="epr-14623.b6" offset="0x20000" length="0x20000"/>
+        <part crc="d1a68448" name="epr-14624.b7" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="6f2b5ef7" name="epr-14619.b1" offset="0x0" length="0x20000"/>
+        <part crc="66183333" name="epr-14620.b2" offset="0x0" length="0x20000"/>
+        <part crc="c0f2820e" name="epr-14621.b3" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="6f2b5ef7" name="epr-14619.b1" offset="0x20000" length="0x20000"/>
+        <part crc="66183333" name="epr-14620.b2" offset="0x20000" length="0x20000"/>
+        <part crc="c0f2820e" name="epr-14621.b3" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="46653db1" name="epr-14615.a11"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF F9 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 30 03 08 00 00 1C 7F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Riot City (Japan) (Sega / Westone)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

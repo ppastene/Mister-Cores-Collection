@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>Major League</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Major League</series>
+    <year>1985</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>mjleague</setname>
+    <parent>mjleague</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>5</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,Button 5,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F0">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Starting Points" bits="10,11" ids="2000,3000,5000,10000" values="3,2,1,0"/>
+        <dip name="Team Select" bits="12" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="mjleague.zip">
+        <part crc="ec1655b5" name="epr-7404.9b"/>
+        <part crc="7a4f4e38" name="epr-7405.10b"/>
+        <part crc="bb743639" name="epr-7406a.11b"/>
+        <part repeat="0x8000">00</part>
+        <part crc="2befa5e0" name="epr-7401.6b"/>
+        <part crc="b7bef762" name="epr-7402.7b"/>
+        <part crc="0a39a4d0" name="epr-7403a.8b"/>
+        <part repeat="0x8000">00</part>
+        <part crc="10ca255a" name="epr-7051.9a"/>
+        <part repeat="0x8000">00</part>
+        <part crc="2550db0e" name="epr-7052.10a"/>
+        <part repeat="0x8000">00</part>
+        <part crc="5bfea038" name="epr-7053.11a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="3d14091d" name="epr-7059.2b"/>
+        <part crc="61bb3757" name="epr-7060.3b"/>
+        <part crc="c808dad5" name="epr-7061.4b"/>
+        <part crc="9168eb47" name="epr-7062.5b"/>
+        <part repeat="0x20000">00</part>
+        <part crc="1fb860bd" name="epr-7055.5a"/>
+        <part crc="b35dd968" name="epr-7056.6a"/>
+        <part crc="3e5a2b6f" name="epr-7057.7a"/>
+        <part crc="b543675f" name="epr-7058.8a"/>
+        <part repeat="0x20000">00</part>
+        <part crc="45d8908a" name="epr-7063.1a"/>
+        <part crc="8c8f8cff" name="epr-7065.2a"/>
+        <part crc="159f6636" name="epr-7064.3a"/>
+        <part crc="f5cfa91f" name="epr-7066.4a"/>
+        <part crc="4443b744" name="epr-7054c.1b"/>
+        <part crc="6a9534fc" name="7751.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 00 3F FF FF FF FF F0 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 06 07 08 20 00 00 00 05 0E 0F 10 22
+            00 00 00 0D 00 11 00 00 02 04 0F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Major League (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

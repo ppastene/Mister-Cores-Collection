@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>The Destroyer From Jail</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>The Destroyer From Jail</series>
+    <year>1991</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Action</category>
+
+    <setname>dfjail</setname>
+    <parent>dfjail</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="DF,FA">
+        <dip name="Coinage" bits="0,3" ids="8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C,Free Play" values="1,2,3,4,5,6,7,15,14,13,12,11,10,9,8,0"/>
+        <dip name="Lives" bits="4,6" ids="1,2,3,4,5,6,7,8" values="7,6,5,4,3,2,1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Demo Sounds" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Unused" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Unused" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unused" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Unused" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dfjail.zip">
+        <part crc="dc763979" name="3.c15"/>
+        <part crc="cdcbf6b1" name="4.c16"/>
+        <part repeat="0x40000">00</part>
+        <part crc="ee235fa5" name="1.b15"/>
+        <part crc="49ff074d" name="2.b16"/>
+        <part repeat="0x60000">00</part>
+        <part crc="7f3ebb6a" name="29.f3"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="b2a49d12" name="9.f16"/>
+        <part crc="7d9e8397" name="10.f17"/>
+        <part crc="549af682" name="7.f14"/>
+        <part crc="625c118d" name="8.f15"/>
+        <part crc="9d00656d" name="5.f12"/>
+        <part crc="37b7bf90" name="6.f13"/>
+        <part repeat="0x40000">00</part>
+        <part crc="f84f472b" name="19.h12"/>
+        <part crc="f28bdf76" name="20.h13"/>
+        <part crc="0508cb29" name="21.h14"/>
+        <part crc="7329f038" name="22.h15"/>
+        <part crc="94ca23e8" name="23.h16"/>
+        <part crc="6628becc" name="24.h17"/>
+        <part crc="26ca591f" name="25.h19"/>
+        <part crc="5828e0af" name="26.h20"/>
+        <part crc="019662e6" name="11.g12"/>
+        <part crc="d222e52b" name="12.g13"/>
+        <part crc="f125b5b0" name="13.g14"/>
+        <part crc="ca831a54" name="14.g15"/>
+        <part crc="db426709" name="15.g16"/>
+        <part crc="f7b2aad6" name="16.g17"/>
+        <part crc="9302cfc3" name="17.g19"/>
+        <part crc="fc8aced0" name="18.g20"/>
+        <part crc="7a88e1c1" name="27.g1"/>
+        <part crc="ed96d6b9" name="28.g3"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF DF FA FF FF 80 80 80 80
+            00 01 80 80 11 12 00 00 13 14 00 16 05 06 07 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0D 0E 0F 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 50 03 0C 44 00 20 7F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>The Destroyer From Jail (Korea) (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

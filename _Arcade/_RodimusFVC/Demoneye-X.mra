@@ -1,0 +1,79 @@
+<misterromdescription>
+    <name>Demoneye-X</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Demoneye-X</series>
+    <year>1981</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Maze</category>
+
+    <setname>demoneye</setname>
+    <parent>demoneye</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM10</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="50">
+        <dip name="Lives" bits="0,1" ids="3,4,5,6"/>
+        <dip name="Unknown" bits="2" ids="Off,On"/>
+        <dip name="Bonus Life" bits="3" ids="5000,7000"/>
+        <dip name="Coinage" bits="4,5" ids="2C/1C,1C/1C,1C/2C,Free Play" values="3,1,2,0"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Unknown" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 14 00 00 00 00 50 00 FF FF 80 80 00 80 80 80
+            13 14 05 00 00 03 04 00 00 00 0D 00 00 0B 0C 00
+            00 00 00 00 00 00 00 00 11 12 16 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="demoneye.zip">
+        <part repeat="0x1000">00</part>
+        <part crc="b03ee3a9" name="demoneye.6"/>
+        <part crc="667a5de7" name="demoneye.7"/>
+        <part crc="257484d7" name="demoneye.8"/>
+        <part crc="bd8d79a8" name="demoneye.9"/>
+        <part crc="a27d08aa" name="demoneye.a"/>
+        <part crc="1fd3585b" name="demoneye.b"/>
+        <part crc="8fdc9364" name="demoneye.7s"/>
+        <part crc="0a23def9" name="demoneye.6s"/>
+        <part repeat="0x2800">00</part>
+        <part crc="d03488ea" name="demoneye.1a"/>
+        <part repeat="0x600">00</part>
+        <part crc="eaf5a66e" name="demoneye.1a2"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 19 64 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 01 28 00 0B 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="11"></nvram>
+
+    <remark>Demoneye-X (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

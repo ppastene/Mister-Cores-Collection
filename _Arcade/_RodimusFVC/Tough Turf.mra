@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Tough Turf</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tough Turf</series>
+    <year>1989</year>
+    <manufacturer>Sega / Sunsoft</manufacturer>
+    <category>Action</category>
+
+    <setname>tturf</setname>
+    <parent>tturf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,2C">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Continues" bits="8,9" ids="None,3,Unlimited,Unlimited"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Starting Energy" bits="12,13" ids="3,4,6,8"/>
+        <dip name="Demo Sounds" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Energy" bits="15" ids="1,2" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tturf.zip">
+        <part crc="0376c593" name="epr-12327.a7"/>
+        <part repeat="0x60000">00</part>
+        <part crc="f998862b" name="epr-12326.a5"/>
+        <part repeat="0x80000">00</part>
+        <part crc="13a346de" name="epr-12328.a10"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="e0dac07f" name="opr-12268.a14"/>
+        <part repeat="0x30000">00</part>
+        <part crc="457a8790" name="opr-12269.a15"/>
+        <part repeat="0x30000">00</part>
+        <part crc="69fc025b" name="opr-12270.a16"/>
+        <part repeat="0x70000">00</part>
+        <part crc="ae0fa085" name="opr-12283.b5"/>
+        <part repeat="0x10000">00</part>
+        <part crc="e8671ee1" name="opr-12282.b6"/>
+        <part repeat="0x10000">00</part>
+        <part crc="1ef1077f" name="opr-12281.b7"/>
+        <part repeat="0x10000">00</part>
+        <part crc="639a57cb" name="opr-12280.b8"/>
+        <part repeat="0x90000">00</part>
+        <part crc="7a169fb1" name="opr-12279.b1"/>
+        <part repeat="0x10000">00</part>
+        <part crc="961d06b7" name="opr-12278.b2"/>
+        <part repeat="0x10000">00</part>
+        <part crc="f16b6ba2" name="opr-12277.b3"/>
+        <part repeat="0x10000">00</part>
+        <part crc="838bd71f" name="opr-12276.b4"/>
+        <part repeat="0x90000">00</part>
+        <part crc="ed9a686d" name="opr-12329.a11"/>
+        <part repeat="0x10000">00</part>
+        <part crc="fb762bca" name="opr-12330.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF 2C FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 30 03 04 20 00 10 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Tough Turf (Set 2, Japan) (8751 317-0104) (Sega / Sunsoft)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

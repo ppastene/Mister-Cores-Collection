@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Bay Route (Set 2, Japan) (FD1094 317-0115)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Bay Route</series>
+    <year>1989</year>
+    <manufacturer>Sunsoft / Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>bayroutej</setname>
+    <parent>bayroute</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,BD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Allow Continue" bits="8" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="1,3,5,Free Play" values="1,3,2,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="100k,150k,200k,None" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bayroutej.zip|bayroute.zip">
+        <part crc="bc726255" name="epr-12457.a7"/>
+        <part crc="e7c7476a" name="epr-12458.a8"/>
+        <part repeat="0x40000">00</part>
+        <part crc="b6a722eb" name="epr-12455.a5"/>
+        <part crc="25dc2eaf" name="epr-12456.a6"/>
+        <part repeat="0x60000">00</part>
+        <part crc="3e1d29d0" name="epr-12459.a10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="75a55614" name="317-0115.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="a19943b5" name="opr-12462.a14"/>
+        <part repeat="0x30000">00</part>
+        <part crc="62f8200d" name="opr-12463.a15"/>
+        <part repeat="0x30000">00</part>
+        <part crc="c8c59703" name="opr-12464.a16"/>
+        <part repeat="0x70000">00</part>
+        <part crc="c3b4e4c0" name="mpr-12467.b5"/>
+        <part crc="d89c77de" name="mpr-12468.b6"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="11d61b45" name="mpr-12465.b1"/>
+        <part crc="a57f236f" name="mpr-12466.b2"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="0bae570d" name="mpr-12460.a11"/>
+        <part crc="b03b8b46" name="mpr-12461.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF BD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 33 03 08 00 00 08 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Bay Route (Set 2, Japan) (FD1094 317-0115) (Sunsoft / Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

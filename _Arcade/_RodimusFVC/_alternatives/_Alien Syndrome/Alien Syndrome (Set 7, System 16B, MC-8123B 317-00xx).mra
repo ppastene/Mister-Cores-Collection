@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Alien Syndrome (Set 7, System 16B, MC-8123B 317-00xx)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Alien Syndrome</series>
+    <year>1987</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>aliensyn7</setname>
+    <parent>aliensyn</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Free Play" values="2,3,1,0"/>
+        <dip name="Timer" bits="12,13" ids="120,130,140,150"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="aliensyn7.zip|aliensyn.zip">
+        <part crc="cb2ad9b3" name="epr-11083.a4"/>
+        <part crc="2e1ec7b1" name="epr-11084.a5"/>
+        <part crc="cff78f39" name="epr-11085.a6"/>
+        <part repeat="0x68000">00</part>
+        <part crc="fe7378d9" name="epr-11080.a1"/>
+        <part crc="1308ee63" name="epr-11081.a2"/>
+        <part crc="9cdc2a14" name="epr-11082.a3"/>
+        <part repeat="0x88000">00</part>
+        <part crc="c7fddc28" name="epr-11086.a7"/>
+        <part repeat="0x2000">00</part>
+        <part crc="76b370cd" name="317-00xx.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="393bc813" name="epr-10702.b9"/>
+        <part repeat="0x30000">00</part>
+        <part crc="6b6dd9f5" name="epr-10703.b10"/>
+        <part repeat="0x30000">00</part>
+        <part crc="911e7ebc" name="epr-10704.b11"/>
+        <part repeat="0x70000">00</part>
+        <part crc="ececde3a" name="epr-10713.b5"/>
+        <part crc="91bf42fb" name="epr-10714.b6"/>
+        <part crc="a7c57384" name="epr-10715.b7"/>
+        <part crc="40ba1d48" name="epr-10716.b8"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="addf0a90" name="epr-10709.b1"/>
+        <part crc="992369eb" name="epr-10710.b2"/>
+        <part crc="29166ef6" name="epr-10711.b3"/>
+        <part crc="876ad019" name="epr-10712.b4"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="f971a817" name="epr-10724.a8"/>
+        <part repeat="0x8000">00</part>
+        <part crc="6a50e08f" name="epr-10725.a9"/>
+        <part repeat="0x8000">00</part>
+        <part crc="d50b7736" name="epr-10726.a10"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 0B 03 00 00 08 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Alien Syndrome (Set 7, System 16B, MC-8123B 317-00xx) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

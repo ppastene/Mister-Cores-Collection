@@ -1,0 +1,89 @@
+<misterromdescription>
+    <name>Alex Kidd: The Lost Stars (Set 1, FD1089A 317-0021)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Alex Kidd: The Lost Stars</series>
+    <year>1986</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>alexkidd1</setname>
+    <parent>alexkidd</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FC">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Continues" bits="8" ids="Only before level 5,Unlimited" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="3,4,5,240 (Cheat)" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="10000,20000,40000,None" values="2,3,1,0"/>
+        <dip name="Time Adjust" bits="14,15" ids="70,60,50,40" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="alexkidd1.zip|alexkidd.zip">
+        <part crc="bdf49eca" name="epr-10429.43"/>
+        <part crc="89e3439f" name="epr-10430.42"/>
+        <part crc="f6e3dd29" name="epr-10427.26"/>
+        <part crc="dbed3210" name="epr-10428.25"/>
+        <part crc="a7962c39" name="epr-10431.95"/>
+        <part repeat="0x8000">00</part>
+        <part crc="db8cd24e" name="epr-10432.94"/>
+        <part repeat="0x8000">00</part>
+        <part crc="e163c8c2" name="epr-10433.93"/>
+        <part repeat="0x18000">00</part>
+        <part crc="74e3a35c" name="epr-10441.11"/>
+        <part crc="86cb9c14" name="epr-10442.18"/>
+        <part crc="95d32635" name="epr-10443.24"/>
+        <part crc="82115823" name="epr-10444.30"/>
+        <part repeat="0x20000">00</part>
+        <part crc="522f7618" name="epr-10437.10"/>
+        <part crc="738a6362" name="epr-10438.17"/>
+        <part crc="b391aca7" name="epr-10439.23"/>
+        <part crc="23939508" name="epr-10440.29"/>
+        <part repeat="0x20000">00</part>
+        <part crc="ad89f6e3" name="epr-10435.1"/>
+        <part crc="96c76613" name="epr-10436.2"/>
+        <part repeat="0x10000">00</part>
+        <part crc="77141cce" name="epr-10434.12"/>
+        <part crc="6a9534fc" name="7751.bin"/>
+        <part repeat="0x1C00">00</part>
+        <part crc="504388a3" name="317-0021.key"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 FF FF FF FF FF FC FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 09 00 00 00 04 0F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Alex Kidd: The Lost Stars (Set 1, FD1089A 317-0021) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

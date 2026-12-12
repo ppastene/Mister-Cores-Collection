@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Lock On</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lock On</series>
+    <year>1991</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Action</category>
+
+    <setname>lockonph</setname>
+    <parent>lockonph</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,E4">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,4,2,7,3,5,1,6"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,4,2,7,3,5,1,6"/>
+        <dip name="Unknown" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,10" ids="0,1,2,3,4,5,6,7"/>
+        <dip name="Allow Continue" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="Region" bits="12" ids="Korea,Europe" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lockonph.zip">
+        <part crc="fbb896f4" name="b4"/>
+        <part crc="3f8c0215" name="b3"/>
+        <part repeat="0x20000">00</part>
+        <part crc="fc1c9f81" name="b2"/>
+        <part crc="f11a72ac" name="b1"/>
+        <part repeat="0x40000">00</part>
+        <part crc="aa7b1880" name="b6" offset="0x0" length="0x8000"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="d3a8bd15" name="b10"/>
+        <part repeat="0x20000">00</part>
+        <part crc="787c382e" name="b7"/>
+        <part repeat="0x20000">00</part>
+        <part crc="aae2cef1" name="b9"/>
+        <part repeat="0x20000">00</part>
+        <part crc="cd30abe0" name="b8"/>
+        <part repeat="0x20000">00</part>
+        <part crc="9088d980" name="b12"/>
+        <part crc="5da3dfcd" name="b11"/>
+        <part repeat="0xA0000">00</part>
+        <part crc="af943525" name="b14"/>
+        <part crc="62f4b64f" name="b13"/>
+        <part repeat="0xA0000">00</part>
+        <part crc="aa7b1880" name="b6" offset="0x8000" length="0x8000"/>
+        <part repeat="0x38000">00</part>
+        <part crc="d6369a39" name="b5"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF E4 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 05 06 00 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0D 0E 00 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 58 00 0C 06 00 10 3F
+        </part>
+    </rom>
+
+    <remark>Lock On (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

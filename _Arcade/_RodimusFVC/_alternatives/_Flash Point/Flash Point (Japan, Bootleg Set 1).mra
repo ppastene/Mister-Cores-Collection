@@ -1,0 +1,76 @@
+<misterromdescription>
+    <name>Flash Point (Japan, Bootleg Set 1)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Flash Point</series>
+    <year>1989</year>
+    <manufacturer>bootleg (Datsu)</manufacturer>
+    <category>Action</category>
+
+    <setname>fpointbj</setname>
+    <parent>fpoint</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Clear Round Allowed" bits="14" ids="1,2"/>
+        <dip name="2 Cell Move" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fpointbj.zip|fpoint.zip">
+        <part crc="6c00d1b0" name="boot2.003"/>
+        <part repeat="0x70000">00</part>
+        <part crc="c1fcd704" name="boot2.002"/>
+        <part repeat="0x90000">00</part>
+        <part crc="c5b8e0fe" name="flpoint.001"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="c539727d" name="flpoint.006"/>
+        <part repeat="0x30000">00</part>
+        <part crc="82c0b8b0" name="flpoint.005"/>
+        <part repeat="0x30000">00</part>
+        <part crc="522426ae" name="flpoint.004"/>
+        <part repeat="0x70000">00</part>
+        <part crc="6961e676" name="12597.bin"/>
+        <part repeat="0xF0000">00</part>
+        <part crc="4a4041f3" name="12596.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 06 07 05 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0E 0F 0D 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 50 00 0C 08 00 02 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Flash Point (Japan, Bootleg Set 1) (Datsu Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

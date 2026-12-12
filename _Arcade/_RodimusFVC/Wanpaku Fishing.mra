@@ -1,0 +1,88 @@
+<misterromdescription>
+    <name>Wanpaku Fishing</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Wanpaku Fishing</series>
+    <year>1996</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>wfishing</setname>
+    <parent>wfishing</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Coinage" bits="0,3" ids="4C/1C,3C/1C,2C/1C,1C/1C,Free Play,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,1C/1C,Test Play" values="7,8,9,15,0,6,14,13,12,11,10,5,4,3,2,1"/>
+        <dip name="Demo Sounds" bits="8" ids="On,Off" values="1,0"/>
+        <dip name="Advertise Coin Indication" bits="10" ids="100-400 Yen,Coin" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="wfishing.zip">
+        <part crc="c7ca1142" name="epr-19516.a2"/>
+        <part repeat="0x40000">00</part>
+        <part crc="8c0a2c16" name="epr-19515.a1"/>
+        <part repeat="0x60000">00</part>
+        <part crc="568fd995" name="epr-19519.a13"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="3250c00b" name="epr-19528.b11"/>
+        <part repeat="0x20000">00</part>
+        <part crc="c15a8ad8" name="epr-19529.b12"/>
+        <part repeat="0x20000">00</part>
+        <part crc="a9a76148" name="epr-19530.b13"/>
+        <part repeat="0x60000">00</part>
+        <part crc="dd53c53a" name="epr-19523.b4" offset="0x0" length="0x20000"/>
+        <part crc="31676e5b" name="epr-19524.b5" offset="0x0" length="0x20000"/>
+        <part crc="3666ace1" name="epr-19525.b6" offset="0x0" length="0x20000"/>
+        <part crc="6b7c41c2" name="epr-19527.b8" offset="0x0" length="0x20000"/>
+        <part crc="dd53c53a" name="epr-19523.b4" offset="0x20000" length="0x20000"/>
+        <part crc="31676e5b" name="epr-19524.b5" offset="0x20000" length="0x20000"/>
+        <part crc="3666ace1" name="epr-19525.b6" offset="0x20000" length="0x20000"/>
+        <part crc="6b7c41c2" name="epr-19527.b8" offset="0x20000" length="0x20000"/>
+        <part crc="dc7caeeb" name="epr-19520.b1" offset="0x0" length="0x20000"/>
+        <part crc="d02a3099" name="epr-19521.b2" offset="0x0" length="0x20000"/>
+        <part crc="4c533a86" name="epr-19522.b3" offset="0x0" length="0x20000"/>
+        <part crc="7501ee10" name="epr-19526.b7" offset="0x0" length="0x20000"/>
+        <part crc="dc7caeeb" name="epr-19520.b1" offset="0x20000" length="0x20000"/>
+        <part crc="d02a3099" name="epr-19521.b2" offset="0x20000" length="0x20000"/>
+        <part crc="4c533a86" name="epr-19522.b3" offset="0x20000" length="0x20000"/>
+        <part crc="7501ee10" name="epr-19526.b7" offset="0x20000" length="0x20000"/>
+        <part crc="3066e87e" name="epr-19517.a11"/>
+        <part crc="e482166b" name="epr-19518.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FF FF FF 80 80 80 80
+            00 01 80 80 11 00 16 16 00 00 00 00 05 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 40 05 08 00 08 20 7F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Wanpaku Fishing (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

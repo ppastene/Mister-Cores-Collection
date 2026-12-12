@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Action Fighter (System 16B, FD1089B 317-Unknown, Analog Controls)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Action Fighter</series>
+    <year>1986</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>afighterf</setname>
+    <parent>afighter</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,FC">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Infinite" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="10000 - 20000,20000 - 40000,30000 - 60000,40000 - 80000" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="14" ids="Normal,Hard" values="1,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="afighterf.zip|afighter.zip">
+        <part crc="d0589391" name="epr10036.bin"/>
+        <part crc="3a312b9e" name="epr10037.bin"/>
+        <part crc="22c2b533" name="epr10038.bin"/>
+        <part repeat="0x68000">00</part>
+        <part crc="1b836a91" name="epr10033.bin"/>
+        <part crc="423e983e" name="epr10034.bin"/>
+        <part crc="68177755" name="epr10035.bin"/>
+        <part repeat="0x88000">00</part>
+        <part crc="b04757b0" name="epr10039.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="65b5b1af" name="317-0018.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="643ca883" name="epr10048.bin"/>
+        <part repeat="0x30000">00</part>
+        <part crc="f8b5058b" name="epr10049.bin"/>
+        <part repeat="0x30000">00</part>
+        <part crc="0ffb48dd" name="epr10050.bin"/>
+        <part repeat="0x70000">00</part>
+        <part crc="71d0db1f" name="epr10044.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="39354223" name="epr10045.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="b49b3136" name="epr10046.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="84a49518" name="epr10047.bin"/>
+        <part repeat="0xC8000">00</part>
+        <part crc="5a9f81f9" name="epr10040.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="8da050cf" name="epr10041.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="dd706d18" name="epr10042.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="645ccfb9" name="epr10043.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 00 FF FF FF FF FF FC FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 00 00 00 00
+            05 06 07 08 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 03 03 00 07 08 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Action Fighter (System 16B, FD1089B 317-Unknown, Analog Controls) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

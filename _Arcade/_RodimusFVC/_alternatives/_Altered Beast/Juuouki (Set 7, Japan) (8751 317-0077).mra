@@ -1,0 +1,112 @@
+<misterromdescription>
+    <name>Juuouki (Set 7, Japan) (8751 317-0077)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Altered Beast</series>
+    <year>1988</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>altbeastj</setname>
+    <parent>altbeast</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Credits Needed" bits="8" ids="1 Credit To Start,2 Credit To Start" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Free Play" values="2,3,1,0"/>
+        <dip name="Player Meter" bits="12,13" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="altbeastj.zip|altbeast.zip">
+        <part crc="5bb715aa" name="epr-11885.a7"/>
+        <part repeat="0x60000">00</part>
+        <part crc="e1707090" name="epr-11884.a5"/>
+        <part repeat="0x80000">00</part>
+        <part crc="2b71343b" name="epr-11671.a10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="eef80d68" name="317-0077.c2"/>
+        <part repeat="0xD5000">00</part>
+        <part crc="adaa8db5" name="epr-11722.a14"/>
+        <part repeat="0x10000">00</part>
+        <part crc="e9ad5e89" name="epr-11736.b14"/>
+        <part repeat="0x10000">00</part>
+        <part crc="131a3f9a" name="epr-11723.a15"/>
+        <part repeat="0x10000">00</part>
+        <part crc="2e420023" name="epr-11737.b15"/>
+        <part repeat="0x10000">00</part>
+        <part crc="6f2ed50a" name="epr-11724.a16"/>
+        <part repeat="0x10000">00</part>
+        <part crc="de3d6d02" name="epr-11738.b16"/>
+        <part repeat="0x50000">00</part>
+        <part crc="ae3c2793" name="epr-11729.b5"/>
+        <part repeat="0x10000">00</part>
+        <part crc="3af62b55" name="epr-11730.b6"/>
+        <part repeat="0x10000">00</part>
+        <part crc="2a87744a" name="epr-11731.b7"/>
+        <part repeat="0x10000">00</part>
+        <part crc="2fb3e355" name="epr-11732.b8"/>
+        <part repeat="0x10000">00</part>
+        <part crc="802cac94" name="epr-11733.b10"/>
+        <part repeat="0x10000">00</part>
+        <part crc="76c704d2" name="epr-11734.b11"/>
+        <part repeat="0x10000">00</part>
+        <part crc="4fe406aa" name="epr-11735.b12"/>
+        <part repeat="0x30000">00</part>
+        <part crc="f8b3684e" name="epr-11725.b1"/>
+        <part repeat="0x10000">00</part>
+        <part crc="3cce5419" name="epr-11726.b2"/>
+        <part repeat="0x10000">00</part>
+        <part crc="b0390078" name="epr-11727.b3"/>
+        <part repeat="0x10000">00</part>
+        <part crc="f3a43fd8" name="epr-11728.b4"/>
+        <part repeat="0x10000">00</part>
+        <part crc="676be0cb" name="epr-11717.a1"/>
+        <part repeat="0x10000">00</part>
+        <part crc="882864c2" name="epr-11718.a2"/>
+        <part repeat="0x10000">00</part>
+        <part crc="339987f7" name="epr-11719.a3"/>
+        <part repeat="0x30000">00</part>
+        <part crc="bbd7f460" name="opr-11672.a11"/>
+        <part crc="400c4a36" name="opr-11673.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 20 03 04 01 00 20 7F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Juuouki (Set 7, Japan) (8751 317-0077) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

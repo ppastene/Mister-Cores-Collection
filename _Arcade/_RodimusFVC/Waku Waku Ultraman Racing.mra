@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Waku Waku Ultraman Racing</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Waku Waku Ultraman Racing</series>
+    <year>1996</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>ultracin</setname>
+    <parent>ultracin</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Advertise Sound Interval" bits="8,9" ids="Off,No Interval,4 Cycle,2 Cycle"/>
+        <dip name="Advertise Coin Indication" bits="10" ids="Coin,100 - 400 Yen"/>
+        <dip name="Game Time" bits="11" ids="Short,Normal"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Unused" bits="14" ids="On,Off"/>
+        <dip name="Unused" bits="15" ids="On,Off"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ultracin.zip">
+        <part crc="7e70d62f" name="epr-18946.ic2"/>
+        <part repeat="0x40000">00</part>
+        <part crc="22bc0fd9" name="epr-18945.ic1"/>
+        <part repeat="0x60000">00</part>
+        <part crc="4f7f8bf5" name="epr-18949.ic8"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="58ce183b" name="epr-18956.ic19"/>
+        <part repeat="0x20000">00</part>
+        <part crc="c807b164" name="epr-18957.ic20"/>
+        <part repeat="0x20000">00</part>
+        <part crc="b263bd0c" name="epr-18958.ic21"/>
+        <part repeat="0x60000">00</part>
+        <part crc="f58fdf96" name="epr-18953.ic12" offset="0x0" length="0x20000"/>
+        <part crc="1255c0bf" name="epr-18954.ic13" offset="0x0" length="0x20000"/>
+        <part crc="8c161f97" name="epr-18955.ic14" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="f58fdf96" name="epr-18953.ic12" offset="0x20000" length="0x20000"/>
+        <part crc="1255c0bf" name="epr-18954.ic13" offset="0x20000" length="0x20000"/>
+        <part crc="8c161f97" name="epr-18955.ic14" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="a2724dc5" name="epr-18950.ic9" offset="0x0" length="0x20000"/>
+        <part crc="8a35ddca" name="epr-18951.ic10" offset="0x0" length="0x20000"/>
+        <part crc="77634b5c" name="epr-18952.ic11" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="a2724dc5" name="epr-18950.ic9" offset="0x20000" length="0x20000"/>
+        <part crc="8a35ddca" name="epr-18951.ic10" offset="0x20000" length="0x20000"/>
+        <part crc="77634b5c" name="epr-18952.ic11" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="23122c51" name="epr-18947.ic6"/>
+        <part crc="6d060a08" name="epr-18948.ic7"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FF FF FF 80 80 80 80
+            00 01 80 80 11 00 16 16 00 00 00 00 05 00 00 06
+            00 00 04 03 00 00 00 00 00 00 00 00 0D 00 00 0E
+            00 00 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 40 05 08 00 00 1C 3F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Waku Waku Ultraman Racing (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,102 @@
+<misterromdescription>
+    <name>Dunk Shot (FD1089A 317-0022)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Dunk Shot</series>
+    <year>1986</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>dunkshoto</setname>
+    <parent>dunkshot</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="VS Time" bits="10,11" ids="2P 1:30/ 3P 2:00/ 4P 2:30,2P 2:00/ 3P 2:30/ 4P 3:00,2P 2:30/ 3P 3:00/ 4P 3:30,2P 3:00/ 3P 3:30/ 4P 4:00" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="CPU Starts With +6 Pts." bits="14" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dunkshoto.zip|dunkshot.zip">
+        <part crc="8c60761f" name="epr-10470.a4"/>
+        <part crc="22777314" name="epr-10471.a5"/>
+        <part crc="206027a6" name="epr-10472.a6"/>
+        <part repeat="0x68000">00</part>
+        <part crc="29774114" name="epr-10467.a1"/>
+        <part crc="e2d5f97a" name="epr-10468.a2"/>
+        <part crc="aa442b81" name="epr-10469.a3"/>
+        <part repeat="0x88000">00</part>
+        <part crc="7f1f5a27" name="epr-10473.a7"/>
+        <part repeat="0x2000">00</part>
+        <part crc="3f218333" name="317-0022.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="f16dda29" name="epr-10485.b9"/>
+        <part repeat="0x38000">00</part>
+        <part crc="311d973c" name="epr-10486.b10"/>
+        <part repeat="0x38000">00</part>
+        <part crc="a8fb179f" name="epr-10487.b11"/>
+        <part repeat="0x78000">00</part>
+        <part crc="feb04bc9" name="epr-10481.b5" offset="0x0" length="0x8000"/>
+        <part crc="feb04bc9" name="epr-10481.b5" offset="0x0" length="0x8000"/>
+        <part crc="5bc07618" name="epr-10482.b6" offset="0x0" length="0x8000"/>
+        <part crc="5bc07618" name="epr-10482.b6" offset="0x0" length="0x8000"/>
+        <part crc="7cab4f9e" name="epr-10483.b7" offset="0x0" length="0x8000"/>
+        <part crc="7cab4f9e" name="epr-10483.b7" offset="0x0" length="0x8000"/>
+        <part crc="bcb5fcc9" name="epr-10484.b8" offset="0x0" length="0x8000"/>
+        <part crc="bcb5fcc9" name="epr-10484.b8" offset="0x0" length="0x8000"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="f9d3b2cb" name="epr-10477.b1" offset="0x0" length="0x8000"/>
+        <part crc="f9d3b2cb" name="epr-10477.b1" offset="0x0" length="0x8000"/>
+        <part crc="5b5c5c92" name="epr-10478.b2" offset="0x0" length="0x8000"/>
+        <part crc="5b5c5c92" name="epr-10478.b2" offset="0x0" length="0x8000"/>
+        <part crc="e84190a0" name="epr-10479.b3" offset="0x0" length="0x8000"/>
+        <part crc="e84190a0" name="epr-10479.b3" offset="0x0" length="0x8000"/>
+        <part crc="5dffd9dd" name="epr-10480.b4" offset="0x0" length="0x8000"/>
+        <part crc="5dffd9dd" name="epr-10480.b4" offset="0x0" length="0x8000"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="419a656e" name="epr-10474.a8"/>
+        <part repeat="0x8000">00</part>
+        <part crc="17d55e85" name="epr-10475.a9"/>
+        <part repeat="0x8000">00</part>
+        <part crc="a6be0956" name="epr-10476.a10"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 55 56 06 05 0E 0D
+            45 44 4D 4C 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 03 03 00 02 08 8F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Dunk Shot (FD1089A 317-0022) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

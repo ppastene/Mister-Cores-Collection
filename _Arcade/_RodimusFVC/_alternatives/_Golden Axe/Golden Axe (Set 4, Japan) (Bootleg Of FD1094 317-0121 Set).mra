@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>Golden Axe (Set 4, Japan) (Bootleg Of FD1094 317-0121 Set)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Golden Axe</series>
+    <year>1989</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Action</category>
+
+    <setname>goldnaxejd</setname>
+    <parent>goldnaxe</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Credits Needed" bits="8" ids="1 Credit To Start,2 Credits To Start" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="10,13" ids="Special,Easiest,Easier,Easy,Normal,Hard,Harder,Hardest" values="0,5,13,7,15,14,11,10"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="goldnaxejd.zip|goldnaxe.zip">
+        <part crc="601bb784" name="bootleg_epr-12540.a7"/>
+        <part crc="5001d713" name="epr-12521.a8"/>
+        <part repeat="0x40000">00</part>
+        <part crc="c76c0969" name="bootleg_epr-12539.a5"/>
+        <part crc="4438ca8e" name="epr-12519.a6"/>
+        <part repeat="0x60000">00</part>
+        <part crc="399fc5f5" name="epr-12390.a10"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="b8a4e7e0" name="epr-12385.a14"/>
+        <part repeat="0x20000">00</part>
+        <part crc="25d7d779" name="epr-12386.a15"/>
+        <part repeat="0x20000">00</part>
+        <part crc="c7fcadf3" name="epr-12387.a16"/>
+        <part repeat="0x60000">00</part>
+        <part crc="1a0e8c57" name="mpr-12379.b5" offset="0x0" length="0x20000"/>
+        <part crc="81ba6ecc" name="mpr-12381.b6" offset="0x0" length="0x20000"/>
+        <part crc="5dbacf7a" name="mpr-12383.b7" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="1a0e8c57" name="mpr-12379.b5" offset="0x20000" length="0x20000"/>
+        <part crc="81ba6ecc" name="mpr-12381.b6" offset="0x20000" length="0x20000"/>
+        <part crc="5dbacf7a" name="mpr-12383.b7" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="119e5a82" name="mpr-12378.b1" offset="0x0" length="0x20000"/>
+        <part crc="bb2c0853" name="mpr-12380.b2" offset="0x0" length="0x20000"/>
+        <part crc="81601c6f" name="mpr-12382.b3" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="119e5a82" name="mpr-12378.b1" offset="0x20000" length="0x20000"/>
+        <part crc="bb2c0853" name="mpr-12380.b2" offset="0x20000" length="0x20000"/>
+        <part crc="81601c6f" name="mpr-12382.b3" offset="0x20000" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="6218d8e7" name="mpr-12384.a11"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 30 03 08 00 00 1C 3F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Golden Axe (Set 4, Japan) (Bootleg Of FD1094 317-0121 Set)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

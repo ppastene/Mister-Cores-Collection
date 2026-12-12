@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Bullet (Bootleg Of FD1094 317-0041 Set)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Bullet</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Action</category>
+
+    <setname>bulletd</setname>
+    <parent>bullet</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>3 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls>twin stick</special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="-,-,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="A,Y,Select,Start,R,L,B,X"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Players" bits="8" ids="2,3" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,5" values="0,3,2,1"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bulletd.zip|bullet.zip">
+        <part crc="c4b7cb63" name="bootleg_epr-11010.a4"/>
+        <part crc="7f446b9f" name="epr-11011.a5"/>
+        <part crc="3992f159" name="epr-11012.a6"/>
+        <part repeat="0x68000">00</part>
+        <part crc="2afa84c5" name="bootleg_epr-11007.a1"/>
+        <part crc="34824d3b" name="epr-11008.a2"/>
+        <part crc="df199999" name="epr-11009.a3"/>
+        <part repeat="0x88000">00</part>
+        <part crc="5dd9cab5" name="epr-10997.a7"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="3035468a" name="epr-10994.b9"/>
+        <part repeat="0x30000">00</part>
+        <part crc="6b97aff1" name="epr-10995.b10"/>
+        <part repeat="0x30000">00</part>
+        <part crc="501bddd6" name="epr-10996.b11"/>
+        <part repeat="0x70000">00</part>
+        <part crc="2f429089" name="epr-11003.b5"/>
+        <part crc="8c886df0" name="epr-11004.b6"/>
+        <part crc="ea2f9d50" name="epr-11005.b7"/>
+        <part crc="6b7384f2" name="epr-11006.b8"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="119f0008" name="epr-10999.b1"/>
+        <part crc="f5482bbe" name="epr-11000.b2"/>
+        <part crc="65ea71e0" name="epr-11001.b3"/>
+        <part crc="9e25042b" name="epr-11002.b4"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="f971a817" name="epr-10998.a8"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 55 17 02 01 04 03
+            28 29 26 27 41 40 43 42 59 5A 57 58 0A 09 0C 0B
+            2C 2D 2A 2B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 03 03 00 00 08 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Bullet (Bootleg Of FD1094 317-0041 Set)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

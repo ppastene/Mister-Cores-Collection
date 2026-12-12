@@ -1,0 +1,101 @@
+<misterromdescription>
+    <name>Time Scanner (Set 3, Japan, System 16B) (FD1089B 317-0024)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Time Scanner</series>
+    <year>1987</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>timescan3</setname>
+    <parent>timescan</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FF,FF">
+        <dip name="Flip Screen" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Out Lane Pin" bits="1" ids="Near,Far" values="1,0"/>
+        <dip name="Special" bits="2,3" ids="3 Credits,2 Credits,1 Credit,2000000 Points" values="2,3,1,0"/>
+        <dip name="Allow Continue" bits="4" ids="No,Yes"/>
+        <dip name="Coin A" bits="8,11" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="12,15" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Cabinet" bits="16" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Extended Score" bits="17,20" ids="Credit 1000000/2000000,Credit 1200000/2500000,Credit 1500000/3000000,Credit 2000000/4000000,Credit 1000000,Credit 1200000,Credit 1500000,Credit 1800000,Ball 100000,Ball 200000,Ball 300000,Ball 400000,Ball 500000,Ball 600000,Ball 700000,None" values="11,10,9,8,14,15,13,12,7,6,5,4,3,2,1,0"/>
+        <dip name="Number Match" bits="21" ids="No,Yes"/>
+        <dip name="Pin Rebound" bits="22" ids="Well,A Little" values="1,0"/>
+        <dip name="Lives" bits="23" ids="3,5" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="timescan3.zip|timescan.zip">
+        <part crc="7be282cf" name="epr-10559.a4"/>
+        <part crc="f4c38aa1" name="epr-10560.a5"/>
+        <part crc="cb45981f" name="epr-10561.a6"/>
+        <part repeat="0x68000">00</part>
+        <part crc="f8bc7db8" name="epr-10556.a1"/>
+        <part crc="cbf8dbea" name="epr-10557.a2"/>
+        <part crc="d63c8eb7" name="epr-10558.a3"/>
+        <part repeat="0x88000">00</part>
+        <part crc="3f5028bf" name="epr-10562.a7"/>
+        <part repeat="0x2000">00</part>
+        <part crc="dcd41d24" name="317-0024.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="07dccc37" name="epr-10543.b9"/>
+        <part repeat="0x38000">00</part>
+        <part crc="84fb9a3a" name="epr-10544.b10"/>
+        <part repeat="0x38000">00</part>
+        <part crc="c8694bc0" name="epr-10545.b11"/>
+        <part repeat="0x78000">00</part>
+        <part crc="6fcbb9f7" name="epr-10552.b5"/>
+        <part repeat="0x8000">00</part>
+        <part crc="8a220a9f" name="epr-10553.b6"/>
+        <part repeat="0x8000">00</part>
+        <part crc="dc64f809" name="epr-10554.b7"/>
+        <part repeat="0x8000">00</part>
+        <part crc="2143c471" name="epr-10555.b8"/>
+        <part repeat="0xC8000">00</part>
+        <part crc="aa150735" name="epr-10548.b1"/>
+        <part repeat="0x8000">00</part>
+        <part crc="2f59f067" name="epr-10549.b2"/>
+        <part repeat="0x8000">00</part>
+        <part crc="f05069ff" name="epr-10550.b3"/>
+        <part repeat="0x8000">00</part>
+        <part crc="435d811f" name="epr-10551.b4"/>
+        <part repeat="0xC8000">00</part>
+        <part crc="9db7eddf" name="epr-10563.a8"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 00 FF FF FF FF FF FF FF FF 80 80 00 80
+            01 02 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            00 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            00 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 03 03 00 00 08 8F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Time Scanner (Set 3, Japan, System 16B) (FD1089B 317-0024) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

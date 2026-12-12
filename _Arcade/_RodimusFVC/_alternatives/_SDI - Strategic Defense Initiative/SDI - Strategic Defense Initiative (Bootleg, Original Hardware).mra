@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>SDI - Strategic Defense Initiative (Bootleg, Original Hardware)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>SDI - Strategic Defense Initiative</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Action</category>
+
+    <setname>sdibl</setname>
+    <parent>sdi</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Allow Continue" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Free" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="14,15" ids="Every 50000,50000,100000,None" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sdibl.zip|sdi.zip">
+        <part crc="f2c41dd6" name="a4.rom"/>
+        <part crc="7952e27e" name="a5.rom"/>
+        <part crc="8ee2c287" name="a6.rom"/>
+        <part repeat="0x68000">00</part>
+        <part crc="a9f816ef" name="a1.rom"/>
+        <part crc="369af326" name="a2.rom"/>
+        <part crc="193e4231" name="a3.rom"/>
+        <part repeat="0x88000">00</part>
+        <part crc="793f9f7f" name="a7.rom"/>
+        <part repeat="0xD8000">00</part>
+        <part crc="182b6301" name="epr-10772.b9"/>
+        <part repeat="0x30000">00</part>
+        <part crc="8f7129a2" name="epr-10773.b10"/>
+        <part repeat="0x30000">00</part>
+        <part crc="4409411f" name="epr-10774.b11"/>
+        <part repeat="0x70000">00</part>
+        <part crc="794e3e8b" name="b5.rom"/>
+        <part crc="602da5d5" name="10764.b6"/>
+        <part crc="0a73a057" name="10765.b7"/>
+        <part repeat="0xD0000">00</part>
+        <part crc="30e2c50a" name="b1.rom"/>
+        <part crc="6a8b3fd0" name="b2.rom"/>
+        <part crc="b9de3aeb" name="b3.rom"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 05 0D 00 00 00 00
+            00 00 00 00 02 01 04 03 0A 09 0C 0B 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 03 00 05 06 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>SDI - Strategic Defense Initiative (Bootleg, Original Hardware)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>SDI - Strategic Defense Initiative</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>SDI - Strategic Defense Initiative</series>
+    <year>1987</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>sdi</setname>
+    <parent>sdi</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Allow Continue" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Free" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="14,15" ids="Every 50000,50000,100000,None" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sdi.zip">
+        <part crc="b8fa4a2c" name="epr-10970.43"/>
+        <part crc="c44a0328" name="epr-10971.42"/>
+        <part crc="405e3969" name="epr-10755.41"/>
+        <part repeat="0x8000">00</part>
+        <part crc="a3f97793" name="epr-10968.26"/>
+        <part crc="455d15bd" name="epr-10969.25"/>
+        <part crc="77453740" name="epr-10752.24"/>
+        <part repeat="0x8000">00</part>
+        <part crc="44d8a506" name="epr-10756.95"/>
+        <part crc="497e1740" name="epr-10757.94"/>
+        <part crc="61d61486" name="epr-10758.93"/>
+        <part repeat="0x10000">00</part>
+        <part crc="794e3e8b" name="epr-10763.11" offset="0x0" length="0x8000"/>
+        <part crc="602da5d5" name="epr-10764.18" offset="0x0" length="0x8000"/>
+        <part crc="0a73a057" name="epr-10765.24" offset="0x0" length="0x8000"/>
+        <part repeat="0x8000">00</part>
+        <part crc="794e3e8b" name="epr-10763.11" offset="0x8000" length="0x8000"/>
+        <part crc="602da5d5" name="epr-10764.18" offset="0x8000" length="0x8000"/>
+        <part crc="0a73a057" name="epr-10765.24" offset="0x8000" length="0x8000"/>
+        <part repeat="0x8000">00</part>
+        <part crc="30e2c50a" name="epr-10760.10" offset="0x0" length="0x8000"/>
+        <part crc="6a8b3fd0" name="epr-10761.17" offset="0x0" length="0x8000"/>
+        <part crc="b9de3aeb" name="epr-10762.23" offset="0x0" length="0x8000"/>
+        <part repeat="0x8000">00</part>
+        <part crc="30e2c50a" name="epr-10760.10" offset="0x8000" length="0x8000"/>
+        <part crc="6a8b3fd0" name="epr-10761.17" offset="0x8000" length="0x8000"/>
+        <part crc="b9de3aeb" name="epr-10762.23" offset="0x8000" length="0x8000"/>
+        <part repeat="0x28000">00</part>
+        <part crc="d7f9649f" name="epr-10759.12"/>
+        <part repeat="0x2000">00</part>
+        <part crc="7bdeed05" name="317-0027.key"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 FF 00 FF 00 FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 05 0D 00 00 00 00
+            00 00 00 00 02 01 04 03 0A 09 0C 0B 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 04 07 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>SDI - Strategic Defense Initiative (Japan, Newer, System 16A, FD1089B 317-0027) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

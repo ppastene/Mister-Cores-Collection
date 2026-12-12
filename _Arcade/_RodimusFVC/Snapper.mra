@@ -1,0 +1,69 @@
+<misterromdescription>
+    <name>Snapper</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Snapper</series>
+    <year>1990</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Action</category>
+
+    <setname>snapper</setname>
+    <parent>snapper</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,EF">
+        <dip name="Coin B" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,4,3,7,2,5,1,6"/>
+        <dip name="Coin A" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,4,3,7,2,5,1,6"/>
+        <dip name="Lives" bits="6,7" ids="1,2,3,5" values="3,2,1,0"/>
+        <dip name="Demo Sounds" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="snapper.zip">
+        <part crc="9a9e4ed3" name="snap2.r01"/>
+        <part repeat="0x70000">00</part>
+        <part crc="cd468d6a" name="snap1.r02"/>
+        <part repeat="0x170000">00</part>
+        <part crc="0f848e1e" name="snap4.r03"/>
+        <part repeat="0x38000">00</part>
+        <part crc="c7f8cf0e" name="snap3.r04"/>
+        <part repeat="0x38000">00</part>
+        <part crc="378e08eb" name="snap5.r05"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF EF FF FF FF FF 80 80 00 01
+            80 80 80 80 01 02 03 04 05 06 07 00 11 13 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 50 10 02 80 00 00 0F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Snapper (Korea) (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

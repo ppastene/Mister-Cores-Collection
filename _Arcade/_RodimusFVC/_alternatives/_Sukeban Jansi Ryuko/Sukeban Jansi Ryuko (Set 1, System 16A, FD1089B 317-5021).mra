@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Sukeban Jansi Ryuko (Set 1, System 16A, FD1089B 317-5021)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Sukeban Jansi Ryuko</series>
+    <year>1987</year>
+    <manufacturer>White Board</manufacturer>
+    <category>Action</category>
+
+    <setname>sjryuko1</setname>
+    <parent>sjryuko</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
+
+    <switches default="FF,FB">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,1C/1C, 1 Coin/1 Credit,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,None,None,None,None,None" values="7,8,9,15,0,6,14,13,12,11,10,5,4,3,2,1"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,1C/1C, 1 Coin/1 Credit,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,None,None,None,None,None" values="7,8,9,15,0,6,14,13,12,11,10,5,4,3,2,1"/>
+        <dip name="CPU Level" bits="8,9" ids="Weak,Medium Weak,Medium Strong,Strong" values="3,2,1,0"/>
+        <dip name="Demo Sounds" bits="10" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sjryuko1.zip|sjryuko.zip">
+        <part crc="1af3cd0b" name="epr-12251.43"/>
+        <part crc="7ae309d6" name="epr-12252.42"/>
+        <part repeat="0x10000">00</part>
+        <part crc="743d467d" name="epr-12249.26"/>
+        <part crc="52c40f19" name="epr-12250.25"/>
+        <part repeat="0x10000">00</part>
+        <part crc="eac17ba1" name="12224-95.b9"/>
+        <part repeat="0x8000">00</part>
+        <part crc="2310fc98" name="12225-94.b10"/>
+        <part repeat="0x8000">00</part>
+        <part crc="210e6999" name="12226-93.b11"/>
+        <part repeat="0x18000">00</part>
+        <part crc="286b9af8" name="12236-11.b5" offset="0x0" length="0x8000"/>
+        <part crc="e5058e96" name="12237-18.b6" offset="0x0" length="0x8000"/>
+        <part crc="7ada3304" name="12238-24.b7" offset="0x0" length="0x8000"/>
+        <part crc="91f70c8b" name="12239-30.b8" offset="0x0" length="0x8000"/>
+        <part crc="286b9af8" name="12236-11.b5" offset="0x8000" length="0x8000"/>
+        <part crc="e5058e96" name="12237-18.b6" offset="0x8000" length="0x8000"/>
+        <part crc="7ada3304" name="12238-24.b7" offset="0x8000" length="0x8000"/>
+        <part crc="91f70c8b" name="12239-30.b8" offset="0x8000" length="0x8000"/>
+        <part crc="0adec62b" name="12232-10.b1" offset="0x0" length="0x8000"/>
+        <part crc="3e45969c" name="12233-17.b2" offset="0x0" length="0x8000"/>
+        <part crc="8c8d54ef" name="12234-23.b3" offset="0x0" length="0x8000"/>
+        <part crc="fa45d511" name="12235-29.b4" offset="0x0" length="0x8000"/>
+        <part crc="0adec62b" name="12232-10.b1" offset="0x8000" length="0x8000"/>
+        <part crc="3e45969c" name="12233-17.b2" offset="0x8000" length="0x8000"/>
+        <part crc="8c8d54ef" name="12234-23.b3" offset="0x8000" length="0x8000"/>
+        <part crc="fa45d511" name="12235-29.b4" offset="0x8000" length="0x8000"/>
+        <part crc="6b2e6aef" name="epr-12228.1"/>
+        <part crc="b7aa015c" name="epr-12229.2"/>
+        <part crc="d0f61fd4" name="epr-12230.4"/>
+        <part crc="780bdc57" name="epr-12231.5"/>
+        <part crc="5b12409d" name="epr-12227.12"/>
+        <part crc="6a9534fc" name="7751.bin"/>
+        <part repeat="0x1C00">00</part>
+        <part crc="8e40b2ab" name="317-5021.key"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 FF FF FF FF FF FB FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 11 00 00 05 08 0F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Sukeban Jansi Ryuko (Set 1, System 16A, FD1089B 317-5021) (White Board)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,84 @@
+<misterromdescription>
+    <name>RyuKyu</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>RyuKyu</series>
+    <year>1990</year>
+    <manufacturer>Success / Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>ryukyu</setname>
+    <parent>ryukyu</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FA">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cancel per Credit" bits="9" ids="2,3"/>
+        <dip name="Timer Speed" bits="10" ids="20 seconds,30 seconds" values="1,0"/>
+        <dip name="PCM Voice" bits="11" ids="Off,On"/>
+        <dip name="Omikuji Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ryukyu.zip">
+        <part crc="64f6ada9" name="epr-13348a.a7"/>
+        <part repeat="0x70000">00</part>
+        <part crc="fade1f50" name="epr-13347a.a5"/>
+        <part repeat="0x90000">00</part>
+        <part crc="b83183f8" name="epr-13349.a10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="5e372b89" name="317-5023a.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="a68a4e6d" name="opr-13351.a14"/>
+        <part repeat="0x20000">00</part>
+        <part crc="5e5531e4" name="opr-13352.a15"/>
+        <part repeat="0x20000">00</part>
+        <part crc="6d23dfd8" name="opr-13353.a16"/>
+        <part repeat="0x60000">00</part>
+        <part crc="5498290b" name="opr-13356.b5"/>
+        <part crc="f9e7cf03" name="opr-13357.b6"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="f07aad99" name="opr-13354.b1"/>
+        <part crc="67890019" name="opr-13355.b2"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="3c59a658" name="opr-13350.a11"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF FA FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 00 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 33 03 02 00 00 08 3F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>RyuKyu (Rev A, Japan) (FD1094 317-5023A) (Success / Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

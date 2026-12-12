@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Wrestle War (Set 2, World) (FD1094 317-0102)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Wrestle War</series>
+    <year>1989</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>wrestwar2</setname>
+    <parent>wrestwar</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Round Time" bits="10,11" ids="100,110,120,130" values="0,3,2,1"/>
+        <dip name="Allow Continue" bits="13" ids="No,Yes"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="wrestwar2.zip|wrestwar.zip">
+        <part crc="cb5dbb76" name="epr-12370.a7"/>
+        <part crc="b77ba665" name="epr-12146.a8"/>
+        <part repeat="0x40000">00</part>
+        <part crc="6f47dd2f" name="epr-12369.a5"/>
+        <part crc="ddf075cb" name="epr-12144.a6"/>
+        <part repeat="0x60000">00</part>
+        <part crc="c3609607" name="epr-12147.a10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="28ba1bf0" name="317-0102.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="6a821ab9" name="mpr-12150.a14"/>
+        <part repeat="0x20000">00</part>
+        <part crc="2b1a0751" name="mpr-12151.a15"/>
+        <part repeat="0x20000">00</part>
+        <part crc="f6e190fe" name="mpr-12152.a16"/>
+        <part repeat="0x60000">00</part>
+        <part crc="8d7794c1" name="mpr-12157.b5"/>
+        <part crc="99458d58" name="mpr-12158.b6"/>
+        <part crc="abcf9bed" name="mpr-12159.b7"/>
+        <part crc="97eac164" name="opr-12160.b8"/>
+        <part crc="35a4b1b1" name="opr-12161.b10"/>
+        <part crc="fa06fd24" name="opr-12162.b11"/>
+        <part repeat="0x50000">00</part>
+        <part crc="ffa7d368" name="mpr-12153.b1"/>
+        <part crc="0ed343f2" name="mpr-12154.b2"/>
+        <part crc="3087104d" name="mpr-12155.b3"/>
+        <part crc="41b6068b" name="opr-12156.b4"/>
+        <part crc="260311c5" name="opr-12141.a1"/>
+        <part crc="12e38a5c" name="opr-12142.a2"/>
+        <part repeat="0x50000">00</part>
+        <part crc="fb9a7f29" name="mpr-12148.a11"/>
+        <part crc="d6617b19" name="mpr-12149.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 00 FF FF FF FF FF FD FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 07 05 06 00
+            02 01 04 03 00 00 00 00 00 00 00 00 0F 0D 0E 00
+            0A 09 0C 0B 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 33 03 08 00 00 18 3F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Wrestle War (Set 2, World) (FD1094 317-0102) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

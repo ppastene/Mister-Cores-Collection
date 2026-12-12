@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>Heavyweight Champ (Japan) (FD1094 317-0046)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Heavyweight Champ</series>
+    <year>1987</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>hwchampj</setname>
+    <parent>hwchamp</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
+
+    <switches default="FF,F9">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Start Level Select" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Time Adjust" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="hwchampj.zip|hwchamp.zip">
+        <part crc="8ab0ce62" name="epr-11152.a7"/>
+        <part repeat="0x60000">00</part>
+        <part crc="84a743de" name="epr-11153.a5"/>
+        <part repeat="0x80000">00</part>
+        <part crc="65791275" name="epr-11154.a10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="488b3f8b" name="317-0046.key"/>
+        <part repeat="0xD4000">00</part>
+        <part crc="7c94ede3" name="epr-11202.a14"/>
+        <part crc="aeaaa9d8" name="epr-11213.b14"/>
+        <part crc="327754f7" name="epr-11203.a15"/>
+        <part crc="63a82afa" name="epr-11214.b15"/>
+        <part crc="dfc4cd33" name="epr-11204.a16"/>
+        <part crc="5b8494a8" name="epr-11215.b16"/>
+        <part repeat="0x40000">00</part>
+        <part crc="5db934a8" name="epr-11209.b5" offset="0x0" length="0x10000"/>
+        <part crc="5db934a8" name="epr-11209.b5" offset="0x10000" length="0x10000"/>
+        <part crc="8a6a5cf1" name="epr-11210.b6" offset="0x0" length="0x10000"/>
+        <part crc="8a6a5cf1" name="epr-11210.b6" offset="0x10000" length="0x10000"/>
+        <part crc="d6c7917b" name="epr-11211.b7" offset="0x0" length="0x10000"/>
+        <part crc="d6c7917b" name="epr-11211.b7" offset="0x10000" length="0x10000"/>
+        <part crc="57e8f9d2" name="epr-11212.b8" offset="0x0" length="0x10000"/>
+        <part crc="57e8f9d2" name="epr-11212.b8" offset="0x10000" length="0x10000"/>
+        <part repeat="0x80000">00</part>
+        <part crc="fc098a13" name="epr-11205.b1" offset="0x0" length="0x10000"/>
+        <part crc="fc098a13" name="epr-11205.b1" offset="0x10000" length="0x10000"/>
+        <part crc="1f27ee74" name="epr-11206.b2" offset="0x0" length="0x10000"/>
+        <part crc="1f27ee74" name="epr-11206.b2" offset="0x10000" length="0x10000"/>
+        <part crc="c0b2ba82" name="epr-11207.b3" offset="0x0" length="0x10000"/>
+        <part crc="c0b2ba82" name="epr-11207.b3" offset="0x10000" length="0x10000"/>
+        <part crc="35c9e44b" name="epr-11208.b4" offset="0x0" length="0x10000"/>
+        <part crc="35c9e44b" name="epr-11208.b4" offset="0x10000" length="0x10000"/>
+        <part repeat="0x80000">00</part>
+        <part crc="5c41a68a" name="epr-11200.a11"/>
+        <part crc="9a993120" name="epr-11201.a12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF FF F9 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 23 03 04 00 03 20 7F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Heavyweight Champ (Japan) (FD1094 317-0046) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

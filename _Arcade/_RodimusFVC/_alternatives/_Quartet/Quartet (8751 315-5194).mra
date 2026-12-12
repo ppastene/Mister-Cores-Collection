@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Quartet (8751 315-5194)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Quartet</series>
+    <year>1986</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>quarteta</setname>
+    <parent>quartet</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FE">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Demo Sounds" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Credit Power" bits="9,10" ids="500,1000,2000,9000" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="11,12" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Coin During Game" bits="13" ids="Power,Credit" values="1,0"/>
+        <dip name="Free Play" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="quarteta.zip|quartet.zip">
+        <part crc="0096499f" name="epr-7458.9b"/>
+        <part crc="d130cf61" name="epr-7459.10b"/>
+        <part crc="a444ea13" name="epr-7460.11b"/>
+        <part repeat="0x8000">00</part>
+        <part crc="da934390" name="epr-7455.6b"/>
+        <part crc="7847149f" name="epr-7456.7b"/>
+        <part crc="3b282c23" name="epr-7457.8b"/>
+        <part repeat="0x8000">00</part>
+        <part crc="f6af07f2" name="epr-7461.9c"/>
+        <part repeat="0x8000">00</part>
+        <part crc="7914af28" name="epr-7462.10c"/>
+        <part repeat="0x8000">00</part>
+        <part crc="827c5603" name="epr-7463.11c"/>
+        <part repeat="0x18000">00</part>
+        <part crc="cb65ae4f" name="epr-7469.2b"/>
+        <part crc="16fc67b1" name="epr-7470.3b"/>
+        <part crc="13fad5ac" name="epr-7471.4b"/>
+        <part crc="8e2762ec" name="epr-7472.5b"/>
+        <part repeat="0x20000">00</part>
+        <part crc="8a1ab7d7" name="epr-7465.5c"/>
+        <part crc="b2d3f4f3" name="epr-7466.6c"/>
+        <part crc="0af68de2" name="epr-7467.7c"/>
+        <part crc="ddfd40c0" name="epr-7468.8c"/>
+        <part repeat="0x20000">00</part>
+        <part crc="06ec75fa" name="epr-7473.1c"/>
+        <part crc="7abd1206" name="epr-7475.2c"/>
+        <part crc="dbf853b8" name="epr-7474.3c"/>
+        <part crc="5eba655a" name="epr-7476.4c"/>
+        <part crc="9f291306" name="epr-7464.1b"/>
+        <part crc="6a9534fc" name="7751.bin"/>
+        <part repeat="0x1C00">00</part>
+        <part crc="b7298f66" name="315-5194.mcu"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 FF FF FF FF FF FE FF FF 80 80 80 80
+            00 01 80 80 02 01 04 03 06 05 11 16 0A 09 0C 0B
+            0E 0D 12 16 41 40 43 42 45 44 17 16 49 48 4B 4A
+            4D 4C 54 16 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 11 00 01 00 04 0F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Quartet (8751 315-5194) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

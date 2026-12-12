@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Action Fighter (Unprotected, Analog Controls)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Action Fighter</series>
+    <year>1986</year>
+    <manufacturer>Sega</manufacturer>
+    <category>Action</category>
+
+    <setname>afighterb</setname>
+    <parent>afighter</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SegaSystem16</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,FC">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin B too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit; 5/3; 6/4,2 Coins/1 Credit; 4/3,1C/1C,1 Coin/1 Credit; 5/6,1 Coin/1 Credit; 4/5,1 Coin/1 Credit; 2/3,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play (if Coin A too) or 1/1" values="7,8,9,5,4,15,3,2,1,6,14,13,12,11,10,0"/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,Infinite" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="10000 - 20000,20000 - 40000,30000 - 60000,40000 - 80000" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="14" ids="Normal,Hard" values="1,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="afighterb.zip|afighter.zip">
+        <part crc="7370e889" name="epr10296.bin"/>
+        <part crc="e48c4d80" name="epr10297.bin"/>
+        <part crc="f6bab36e" name="epr10298.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="186ae21a" name="epr10293.bin"/>
+        <part crc="07522474" name="epr10294.bin"/>
+        <part crc="a940fde6" name="epr10295.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="30e92cda" name="epr-10281.95"/>
+        <part crc="b67b8910" name="epr-10282.94"/>
+        <part crc="e7dbfd2d" name="epr-10283.93"/>
+        <part repeat="0x10000">00</part>
+        <part crc="c59d1b98" name="epr-10289"/>
+        <part crc="39354223" name="epr-10290"/>
+        <part crc="6e4b245c" name="epr-10291"/>
+        <part crc="cef289a3" name="epr-10292"/>
+        <part repeat="0x20000">00</part>
+        <part crc="98aa3d04" name="epr-10285"/>
+        <part crc="8da050cf" name="epr-10286"/>
+        <part crc="7989b74a" name="epr-10287"/>
+        <part crc="d3ce551a" name="epr-10288"/>
+        <part repeat="0x40000">00</part>
+        <part crc="8ff09116" name="epr-10284.12"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 00 FF FF FF FF FF FC FF FF 80 80 80 80
+            00 01 80 80 11 12 16 16 13 14 00 00 00 00 00 00
+            05 06 07 08 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 06 04 1F
+        </part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="16384"></nvram>
+
+    <remark>Action Fighter (Unprotected, Analog Controls) (Sega)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
