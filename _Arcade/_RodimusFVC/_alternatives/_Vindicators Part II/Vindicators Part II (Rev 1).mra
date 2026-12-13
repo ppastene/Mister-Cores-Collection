@@ -25,7 +25,7 @@
     <joystick>2-way</joystick>
     <special_controls>twin stick (2-way fire stick)</special_controls>
     <num_buttons>6</num_buttons>
-    <buttons names="P1 Left Stick Fire,P1 Left Stick Thumb,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="R,,A,Y,Select,Start,,L,B,X"/>
+    <buttons names="Left Fire,Left Thumb,Right Fire,Right Thumb,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="A,B,X,Y,Select,Start,R,L"/>
 
     <switches default="48">
         <dip name="Service Mode" bits="3" ids="Off,On" values="1,0"/>
