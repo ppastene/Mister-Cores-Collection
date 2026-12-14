@@ -40,26 +40,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="6,8,10,7,15,9,14,13,12,11,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="dorunrun.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="95c86f8e" name="2764.p1"/>
-        <part repeat="0x2000">00</part>
-        <part crc="e9a65ba7" name="2764.l1"/>
-        <part crc="b1195d3d" name="2764.k1"/>
-        <part crc="6a8160d1" name="2764.n1"/>
-        <part repeat="0x6000">00</part>
-        <part crc="8b06d461" name="27128.p7"/>
-        <part crc="4be96dcf" name="27128.a3"/>
-        <part repeat="0x4000">00</part>
-        <part crc="d5bab5d5" name="dorunrun.clr"/>
-        <part repeat="0x3F00">00</part>
-        <part crc="4bb231a0" name="2764.m4"/>
-        <part crc="0c08508a" name="2764.l4"/>
-        <part crc="79287039" name="2764.j4"/>
-        <part crc="523aa999" name="2764.h4"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -68,6 +48,25 @@
             15 16 16 00 12 11 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dorunrun.zip">
+        <part crc="95c86f8e" name="2764.p1"/>
+        <part repeat="0x2000">00</part>
+        <part crc="e9a65ba7" name="2764.l1"/>
+        <part crc="b1195d3d" name="2764.k1"/>
+        <part crc="4be96dcf" name="27128.a3"/>
+        <part repeat="0x300">00</part>
+        <part crc="d5bab5d5" name="dorunrun.clr"/>
+        <part repeat="0x3C00">00</part>
+        <part crc="8b06d461" name="27128.p7"/>
+        <part crc="6a8160d1" name="2764.n1"/>
+        <part repeat="0x2000">00</part>
+        <part crc="4bb231a0" name="2764.m4"/>
+        <part crc="0c08508a" name="2764.l4"/>
+        <part crc="79287039" name="2764.j4"/>
+        <part crc="523aa999" name="2764.h4"/>
     </rom>
 
     <!-- Index 3: Hiscore -->

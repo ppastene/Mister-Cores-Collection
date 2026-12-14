@@ -40,25 +40,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="6,8,10,7,15,9,14,13,12,11,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="dorunrunca.zip|dorunrun.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="a8d789c6" name="runrunc_p1"/>
-        <part crc="f8c8a9f4" name="runrunc_n1"/>
-        <part crc="223927ca" name="runrunc_l1"/>
-        <part crc="5edd6752" name="runrunc_k1"/>
-        <part repeat="0x8000">00</part>
-        <part crc="6dac2fa3" name="rev-0-2.n7"/>
-        <part crc="e20795b7" name="rev-0-5.a3"/>
-        <part repeat="0x4000">00</part>
-        <part crc="d5bab5d5" name="dorunrun.clr"/>
-        <part repeat="0x3F00">00</part>
-        <part crc="4bb231a0" name="2764.m4"/>
-        <part crc="0c08508a" name="2764.l4"/>
-        <part crc="79287039" name="2764.j4"/>
-        <part crc="523aa999" name="2764.h4"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -67,6 +48,24 @@
             15 16 16 00 12 11 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dorunrunca.zip|dorunrun.zip">
+        <part crc="a8d789c6" name="runrunc_p1"/>
+        <part crc="f8c8a9f4" name="runrunc_n1"/>
+        <part crc="223927ca" name="runrunc_l1"/>
+        <part crc="5edd6752" name="runrunc_k1"/>
+        <part crc="e20795b7" name="rev-0-5.a3"/>
+        <part repeat="0x300">00</part>
+        <part crc="d5bab5d5" name="dorunrun.clr"/>
+        <part repeat="0x3C00">00</part>
+        <part crc="6dac2fa3" name="rev-0-2.n7"/>
+        <part repeat="0x4000">00</part>
+        <part crc="4bb231a0" name="2764.m4"/>
+        <part crc="0c08508a" name="2764.l4"/>
+        <part crc="79287039" name="2764.j4"/>
+        <part crc="523aa999" name="2764.h4"/>
     </rom>
 
     <!-- Index 3: Hiscore -->

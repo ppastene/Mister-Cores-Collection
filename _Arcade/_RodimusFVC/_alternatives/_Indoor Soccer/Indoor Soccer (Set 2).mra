@@ -39,29 +39,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="5,7,9,6,15,8,14,13,12,11,10,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="idsoccera.zip|idsoccer.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="ed086bd1" name="indoor.e10"/>
-        <part crc="54e5c6fc" name="indoor.f10"/>
-        <part repeat="0x2000">00</part>
-        <part crc="f0ca1ac8" name="indoor.h10"/>
-        <part repeat="0x8000">00</part>
-        <part crc="c4bacc14" name="indoor.e2"/>
-        <part crc="a57c7a11" name="indoor.e6"/>
-        <part repeat="0x4000">00</part>
-        <part crc="d9b2550c" name="indoor.d3"/>
-        <part repeat="0x3E00">00</part>
-        <part crc="b42a6f4a" name="indoor.p3"/>
-        <part crc="fa2b1c77" name="indoor.n3"/>
-        <part crc="2663405c" name="indoor.l3"/>
-        <part crc="a2a69223" name="indoor.k3"/>
-        <part crc="3bb65dc7" name="indoor.ic1"/>
-        <part repeat="0x4000">00</part>
-        <part crc="27bebba3" name="indoor.ic3"/>
-        <part crc="dd5ffaa2" name="indoor.ic4"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -70,6 +47,28 @@
             15 16 16 00 12 11 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 04 01 03 02 0C 09 0B 0A
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="idsoccera.zip|idsoccer.zip">
+        <part crc="ed086bd1" name="indoor.e10"/>
+        <part crc="54e5c6fc" name="indoor.f10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="f0ca1ac8" name="indoor.h10"/>
+        <part crc="a57c7a11" name="indoor.e6"/>
+        <part repeat="0x300">00</part>
+        <part crc="d9b2550c" name="indoor.d3"/>
+        <part repeat="0x3B00">00</part>
+        <part crc="c4bacc14" name="indoor.e2"/>
+        <part repeat="0x2C000">00</part>
+        <part crc="b42a6f4a" name="indoor.p3"/>
+        <part crc="fa2b1c77" name="indoor.n3"/>
+        <part crc="2663405c" name="indoor.l3"/>
+        <part crc="a2a69223" name="indoor.k3"/>
+        <part crc="3bb65dc7" name="indoor.ic1"/>
+        <part repeat="0x4000">00</part>
+        <part crc="27bebba3" name="indoor.ic3"/>
+        <part crc="dd5ffaa2" name="indoor.ic4"/>
     </rom>
 
     <remark>Indoor Soccer (Set 2) (Universal)</remark>

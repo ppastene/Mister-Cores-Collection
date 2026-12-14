@@ -35,6 +35,16 @@
         <dip name="Coin B" bits="12,15" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C" values="6,8,10,7,15,9,14,13,12,11"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0A 10 00 00 FF 7F FF C7 FF FC 80 80 80 00 01 80
+            03 02 04 01 05 13 14 00 0B 0A 0C 09 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="zerohour.zip">
         <part crc="0dff4b48" name="ze1_1.c8"/>
@@ -52,16 +62,6 @@
         <part repeat="0xFFA0">00</part>
         <part crc="4c12f59d" name="z7"/>
         <part crc="6b9a6b6e" name="z8"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0A 10 00 00 FF 7F FF C7 FF FC 80 80 80 00 01 80
-            03 02 04 01 05 13 14 00 0B 0A 0C 09 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

@@ -38,6 +38,16 @@
         <dip name="Coin A" bits="12,15" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="6,8,10,7,15,9,14,13,12,11,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 11 00 00 FF FF FF DF FF FF 80 80 80 00 01 80
+            03 02 04 01 05 13 14 15 0B 0A 0C 09 0D 00 11 12
+            00 00 00 00 00 00 00 00 00 00 24 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="mrdoy.zip|mrdo.zip">
         <part crc="d3454e2c" name="dosnow.1"/>
@@ -57,16 +67,6 @@
         <part crc="413f88d1" name="dosnow.6"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 11 00 00 FF FF FF DF FF FF 80 80 80 00 01 80
-            03 02 04 01 05 13 14 15 0B 0A 0C 09 0D 00 11 12
-            00 00 00 00 00 00 00 00 00 00 24 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
-    </rom>
-
     <!-- Index 3: Hiscore -->
     <rom index="3" md5="none">
         <part>
@@ -78,8 +78,8 @@
     <rom index="4"></rom>
     <nvram index="4" size="100"></nvram>
 
-    <!-- Index 5: Artwork -->
-    <rom index="5" md5="none" zip="/mame-artwork/mrdo.zip">
+    <!-- Index 6: Artwork -->
+    <rom index="6" md5="none" zip="/mame-artwork/mrdo.zip">
         <part>
             41 57 05 00 06 00 F0 00 C0 00 01 00 00 00 00 00 B4 02 4E 03 9A 00 FE 00 80 01 00 02 00 63 02 00
             48 03 1C 04 EA 00 86 01 80 01 00 02 02 51 01 00 D2 02 A4 02 A8 00 76 00 80 01 00 02 03 5F 02 00

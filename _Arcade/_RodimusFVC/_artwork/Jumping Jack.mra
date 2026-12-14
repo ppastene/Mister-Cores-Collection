@@ -39,26 +39,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="6,8,10,7,15,9,14,13,12,11,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="jjack.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="87f29bd2" name="j1.bin"/>
-        <part repeat="0x2000">00</part>
-        <part crc="35b0517e" name="j3.bin"/>
-        <part crc="35bb316a" name="j4.bin"/>
-        <part crc="dec52e80" name="j2.bin"/>
-        <part repeat="0x6000">00</part>
-        <part crc="ab042f04" name="j0.bin"/>
-        <part crc="75038ff9" name="j5.bin"/>
-        <part repeat="0x4000">00</part>
-        <part crc="2f0955f2" name="bprom1.bin"/>
-        <part repeat="0x3E00">00</part>
-        <part crc="5937bd7b" name="j6.bin"/>
-        <part crc="cf8ae8e7" name="j7.bin"/>
-        <part crc="84f6fc8c" name="j8.bin"/>
-        <part crc="3f9bb09f" name="j9.bin"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -67,6 +47,25 @@
             15 16 16 00 12 11 00 00 00 00 24 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="jjack.zip">
+        <part crc="87f29bd2" name="j1.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="35b0517e" name="j3.bin"/>
+        <part crc="35bb316a" name="j4.bin"/>
+        <part crc="75038ff9" name="j5.bin"/>
+        <part repeat="0x300">00</part>
+        <part crc="2f0955f2" name="bprom1.bin"/>
+        <part repeat="0x3B00">00</part>
+        <part crc="ab042f04" name="j0.bin"/>
+        <part crc="dec52e80" name="j2.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="5937bd7b" name="j6.bin"/>
+        <part crc="cf8ae8e7" name="j7.bin"/>
+        <part crc="84f6fc8c" name="j8.bin"/>
+        <part crc="3f9bb09f" name="j9.bin"/>
     </rom>
 
     <!-- Index 3: Hiscore -->
@@ -80,8 +79,8 @@
     <rom index="4"></rom>
     <nvram index="4" size="80"></nvram>
 
-    <!-- Index 5: Artwork -->
-    <rom index="5" md5="none" zip="/mame-artwork/jjack.zip">
+    <!-- Index 6: Artwork -->
+    <rom index="6" md5="none" zip="/mame-artwork/jjack.zip">
         <part>
             41 57 01 00 01 00 F0 00 C0 00 01 00 00 00 00 00 B4 02 8E 02 9A 00 3E 00 80 01 00 02 00 62 01 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

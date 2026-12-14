@@ -39,25 +39,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="6,8,10,7,15,9,14,13,12,11,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="docastle.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="17c6fc24" name="01p_a1.bin"/>
-        <part crc="1d2fc7f4" name="01n_a2.bin"/>
-        <part crc="71a70ba9" name="01l_a3.bin"/>
-        <part crc="479a745e" name="01k_a4.bin"/>
-        <part repeat="0x8000">00</part>
-        <part crc="f23b5cdb" name="07n_a0.bin"/>
-        <part crc="0636b8f4" name="03a_a5.bin"/>
-        <part repeat="0x4000">00</part>
-        <part crc="066f52bc" name="09c.bin"/>
-        <part repeat="0x3E00">00</part>
-        <part crc="3bbc9b26" name="04m_a6.bin"/>
-        <part crc="3dfaa9d1" name="04l_a7.bin"/>
-        <part crc="9afb16e9" name="04j_a8.bin"/>
-        <part crc="af24bce0" name="04h_a9.bin"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -66,6 +47,24 @@
             15 16 16 00 12 11 00 00 00 00 24 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="docastle.zip">
+        <part crc="17c6fc24" name="01p_a1.bin"/>
+        <part crc="1d2fc7f4" name="01n_a2.bin"/>
+        <part crc="71a70ba9" name="01l_a3.bin"/>
+        <part crc="479a745e" name="01k_a4.bin"/>
+        <part crc="0636b8f4" name="03a_a5.bin"/>
+        <part repeat="0x300">00</part>
+        <part crc="066f52bc" name="09c.bin"/>
+        <part repeat="0x3B00">00</part>
+        <part crc="f23b5cdb" name="07n_a0.bin"/>
+        <part repeat="0x4000">00</part>
+        <part crc="3bbc9b26" name="04m_a6.bin"/>
+        <part crc="3dfaa9d1" name="04l_a7.bin"/>
+        <part crc="9afb16e9" name="04j_a8.bin"/>
+        <part crc="af24bce0" name="04h_a9.bin"/>
     </rom>
 
     <!-- Index 3: Hiscore -->

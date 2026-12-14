@@ -38,30 +38,6 @@
         <dip name="Coin A" bits="20,23" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="5,7,9,6,15,8,14,13,12,11,10,0"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="asoccer.zip|idsoccer.zip">
-        <part repeat="0x20000">00</part>
-        <part crc="e9d61bbf" name="as1.e10"/>
-        <part crc="62b2e4c8" name="as2.f10"/>
-        <part repeat="0x2000">00</part>
-        <part crc="25bbd0d8" name="as3.h10"/>
-        <part crc="8d8bdc08" name="as4.k10"/>
-        <part repeat="0x6000">00</part>
-        <part crc="05d613bf" name="as0.e2"/>
-        <part crc="430295c4" name="as5-2.e6"/>
-        <part repeat="0x4000">00</part>
-        <part crc="a433ff62" name="3-2d.d3-2"/>
-        <part repeat="0x3E00">00</part>
-        <part crc="ae577023" name="as6.p3-2"/>
-        <part crc="a20ddd9b" name="as7.n3-2"/>
-        <part crc="dafad065" name="as8.l3-2"/>
-        <part crc="3a2ae776" name="as9.j3-2"/>
-        <part crc="3bb65dc7" name="1.ic1"/>
-        <part repeat="0x4000">00</part>
-        <part crc="27bebba3" name="3.ic3"/>
-        <part crc="dd5ffaa2" name="4.ic4"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -70,6 +46,29 @@
             15 16 16 00 12 11 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 04 01 03 02 0C 09 0B 0A
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="asoccer.zip|idsoccer.zip">
+        <part crc="e9d61bbf" name="as1.e10"/>
+        <part crc="62b2e4c8" name="as2.f10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="25bbd0d8" name="as3.h10"/>
+        <part crc="430295c4" name="as5-2.e6"/>
+        <part repeat="0x300">00</part>
+        <part crc="a433ff62" name="3-2d.d3-2"/>
+        <part repeat="0x3B00">00</part>
+        <part crc="05d613bf" name="as0.e2"/>
+        <part crc="8d8bdc08" name="as4.k10"/>
+        <part repeat="0x2A000">00</part>
+        <part crc="ae577023" name="as6.p3-2"/>
+        <part crc="a20ddd9b" name="as7.n3-2"/>
+        <part crc="dafad065" name="as8.l3-2"/>
+        <part crc="3a2ae776" name="as9.j3-2"/>
+        <part crc="3bb65dc7" name="1.ic1"/>
+        <part repeat="0x4000">00</part>
+        <part crc="27bebba3" name="3.ic3"/>
+        <part crc="dd5ffaa2" name="4.ic4"/>
     </rom>
 
     <remark>American Soccer (Japan) (Universal)</remark>

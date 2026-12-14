@@ -37,6 +37,16 @@
         <dip name="Coin A" bits="12,15" ids="4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C" values="6,8,10,7,15,9,14,13,12,11"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 00 00 00 FF 7F FF C7 FF FC 80 80 80 00 01 80
+            03 02 04 01 05 13 14 15 0B 0A 0C 09 0D 00 00 00
+            06 0E 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="cavenger.zip">
         <part crc="9e0cc781" name="1.c4"/>
@@ -53,16 +63,6 @@
         <part crc="42a24dd5" name="10-2.k1"/>
         <part crc="d736b8de" name="10-1.f4"/>
         <part crc="27fa3a50" name="10-3.c4"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 00 00 00 FF 7F FF C7 FF FC 80 80 80 00 01 80
-            03 02 04 01 05 13 14 15 0B 0A 0C 09 0D 00 00 00
-            06 0E 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

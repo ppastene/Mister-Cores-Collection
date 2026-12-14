@@ -38,6 +38,16 @@
         <dip name="Coin B" bits="12,15" ids="6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C,1C/9C" values="4,5,6,8,10,7,15,9,14,13,12,11,3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 10 00 00 FF 7F FF F7 FF FC 80 80 80 00 01 80
+            03 02 04 01 05 13 14 00 0B 0A 0C 09 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="redclashta.zip|redclash.zip">
         <part crc="5b62ff5a" name="rc1.11c"/>
@@ -54,16 +64,6 @@
         <part crc="fce610a2" name="rc5.3d" offset="0x0" length="0x800"/>
         <part crc="64ca8b63" name="rc4.3e" offset="0x800" length="0x800"/>
         <part crc="fce610a2" name="rc5.3d" offset="0x800" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0B 10 00 00 FF 7F FF F7 FF FC 80 80 80 00 01 80
-            03 02 04 01 05 13 14 00 0B 0A 0C 09 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 11 12 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
