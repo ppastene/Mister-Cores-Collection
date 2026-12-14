@@ -1,49 +1,73 @@
 <misterromdescription>
     <name>Kram</name>
-    <setname>kram</setname>
-    <rbf>Qix</rbf>
-    <mameversion>0268</mameversion>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Kram</series>
     <year>1982</year>
     <manufacturer>Taito America Corporation</manufacturer>
-    <players>2</players>
-    <joystick>4-Way</joystick>
-    <rotation>horizontal</rotation>
-    <region>World</region>
-    <category>Maze</category>
+    <category>Breakout</category>
 
+    <setname>kram</setname>
+    <parent>kram</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Qix</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
     <buttons names="Walls,Bustout,Test Advance,-,Coin,Start 1P,Start 2P,Pause,-,-,-,-,Test Next Line,Test Slew Up,Test Slew Down" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="">
+
+    </switches>
 
     <!-- Index 1: Config -->
     <rom index="1">
-        <part>03</part>
+        <part>
+            03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
     </rom>
 
     <!-- Index 0: ROM -->
-    <rom index="0" zip="kram.zip" md5="none">
-        <part name="ks14-1" crc="fe69ac79"/>
-        <part name="ks15"   crc="4b2c175e"/>
-        <part name="ks16"   crc="9500a05d"/>
-        <part name="ks17"   crc="c752a3a1"/>
-        <part name="ks18"   crc="79158b03"/>
-        <part name="ks19-1" crc="759ea6ce"/>
-
-        <part name="ks5"    crc="1c472080"/>
-        <part name="ks6"    crc="b8926622"/>
-        <part name="ks7"    crc="c98a7485"/>
-        <part name="ks8"    crc="1127c4e4"/>
-        <part name="ks9"    crc="d3bc8b5e"/>
-        <part name="ks10"   crc="e0426444"/>
-
+    <rom index="0" md5="none" zip="kram.zip">
+        <part crc="fe69ac79" name="ks14-1"/>
+        <part crc="4b2c175e" name="ks15"/>
+        <part crc="9500a05d" name="ks16"/>
+        <part crc="c752a3a1" name="ks17"/>
+        <part crc="79158b03" name="ks18"/>
+        <part crc="759ea6ce" name="ks19-1"/>
+        <part crc="1c472080" name="ks5"/>
+        <part crc="b8926622" name="ks6"/>
+        <part crc="c98a7485" name="ks7"/>
+        <part crc="1127c4e4" name="ks8"/>
+        <part crc="d3bc8b5e" name="ks9"/>
+        <part crc="e0426444" name="ks10"/>
         <part repeat="0x2800">00</part>
-        <part name="ks27"   crc="c46530c8"/>
+        <part crc="c46530c8" name="ks27"/>
     </rom>
 
     <!-- Index 2: ROM -->
-    <rom index="2" zip="kram.zip" md5="none">
-        <part name="ks101.dat" crc="e53d97b7"/>
+    <rom index="2" md5="none" zip="kram.zip">
+        <part crc="e53d97b7" name="ks101.dat"/>
     </rom>
 
     <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
     <nvram index="4" size="1024"></nvram>
 
+    <remark>Kram (Rev 1) (Taito America Corporation)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

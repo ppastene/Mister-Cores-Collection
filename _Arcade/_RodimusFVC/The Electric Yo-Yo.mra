@@ -1,49 +1,73 @@
 <misterromdescription>
     <name>The Electric Yo-Yo</name>
-    <setname>elecyoyo</setname>
-    <rbf>Qix</rbf>
-    <mameversion>0268</mameversion>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>The Electric Yo-Yo</series>
     <year>1982</year>
     <manufacturer>Taito America Corporation</manufacturer>
-    <players>2</players>
-    <joystick>4-Way</joystick>
-    <rotation>vertical (ccw)</rotation>
-    <region>World</region>
     <category>Maze</category>
 
-    <buttons names="-,-,Test Advance,-,Coin,Start 1P,Start 2P,Pause,-,-,-,-,Test Next Line,Test Slew Up,Test Slew Down"  default="X,Select,Start,R,L"/>
+    <setname>elecyoyo</setname>
+    <parent>elecyoyo</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Qix</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,Test Advance,-,Coin,Start 1P,Start 2P,Pause,-,-,-,-,Test Next Line,Test Slew Up,Test Slew Down" default="X,Select,Start,R,L"/>
+
+    <switches default="">
+
+    </switches>
 
     <!-- Index 1: Config -->
     <rom index="1">
-        <part>06</part>
+        <part>
+            06 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
     </rom>
 
     <!-- Index 0: ROM -->
-    <rom index="0" zip="elecyoyo.zip" md5="none">
-        <part name="yy14"   crc="0d2edcb9"/>
-        <part name="yy15"   crc="a91f01e3"/>
-        <part name="yy16-1" crc="2710f360"/>
-        <part name="yy17"   crc="25fd489d"/>
-        <part name="yy18"   crc="0b6661c0"/>
-        <part name="yy19-1" crc="95b8b244"/>
-
-        <part name="yy5"    crc="3793fec5"/>
-        <part name="yy6"    crc="2e8b1265"/>
-        <part name="yy7"    crc="20f93411"/>
-        <part name="yy8"    crc="926f90c8"/>
-        <part name="yy9"    crc="2f999480"/>
-        <part name="yy10"   crc="b31d20e2"/>
-
+    <rom index="0" md5="none" zip="elecyoyo.zip">
+        <part crc="0d2edcb9" name="yy14"/>
+        <part crc="a91f01e3" name="yy15"/>
+        <part crc="2710f360" name="yy16-1"/>
+        <part crc="25fd489d" name="yy17"/>
+        <part crc="0b6661c0" name="yy18"/>
+        <part crc="95b8b244" name="yy19-1"/>
+        <part crc="3793fec5" name="yy5"/>
+        <part crc="2e8b1265" name="yy6"/>
+        <part crc="20f93411" name="yy7"/>
+        <part crc="926f90c8" name="yy8"/>
+        <part crc="2f999480" name="yy9"/>
+        <part crc="b31d20e2" name="yy10"/>
         <part repeat="0x2800">00</part>
-        <part name="yy27"   crc="5a2aa0f3"/>
+        <part crc="5a2aa0f3" name="yy27"/>
     </rom>
 
     <!-- Index 2: ROM -->
-    <rom index="2" zip="elecyoyo.zip" md5="none">
-        <part name="yy101" crc="3cf13038"/>
+    <rom index="2" md5="none" zip="elecyoyo.zip">
+        <part crc="3cf13038" name="yy101"/>
     </rom>
 
     <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
     <nvram index="4" size="1024"></nvram>
 
+    <remark>The Electric Yo-Yo (Rev 1) (Taito America Corporation)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>
