@@ -36,4 +36,7 @@ Here a list of resources like databases, documentation and repositories
 - [MiSTer-DB9](https://github.com/MiSTer-DB9): MiSTer organization in charge of host, modify and distribute cores with support for DB9 SNAC
 
 ## Credits & Acknowledgments
-Thanks to the Mister FPGA team for their contribution to the Mister Project. Also thanks to everyone who contributed to the Mister FPGA either by developing cores or spreading words of the project.
+Thanks to:
+- The Mster FPGA team, past and present, including the devs of Mist.
+- The core developers
+- The people who spread news about the development, especially [Lu's Retro Source](https://www.youtube.com/@LusRetroSource), [Pixel Cherry Ninja](https://www.youtube.com/@PixelCherryNinja) and [Video Game Esoterica](https://www.youtube.com/@VideoGameEsoterica) which are my sources for new cores and updates.

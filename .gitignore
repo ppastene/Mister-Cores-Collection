@@ -1,2 +1,4 @@
 __pycache__
 .fetch-*
+/games/mame/*.zip
+/games/hbmame/*.zip
