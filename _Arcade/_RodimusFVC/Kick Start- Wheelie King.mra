@@ -6,10 +6,10 @@
     <version></version>
     <alternative></alternative>
     <platform></platform>
-    <series>Kick Start: Wheelie King</series>
+    <series>Kick Start</series>
     <year>1984</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Driving</category>
 
     <setname>kikstart</setname>
     <parent>kikstart</parent>
@@ -43,6 +43,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 03 FF FF CF E7 F7 75 00 7F 80 80 80 80
+            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 02 0A 03 0D 08
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="kikstart.zip">
         <part crc="5810be97" name="a20-01"/>
@@ -60,18 +72,6 @@
         <part crc="3fb6c4fb" name="a20-13.ic91"/>
         <part repeat="0x800">00</part>
         <part crc="b833b5ea" name="eb16.22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 03 FF FF CF E7 F7 75 00 7F 80 80 80 80
-            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
-            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
-            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 08 08 00 08 02 0A 03 0D 08
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

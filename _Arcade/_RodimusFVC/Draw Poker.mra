@@ -25,7 +25,7 @@
     <joystick>buttons only</joystick>
     <special_controls></special_controls>
     <num_buttons>7</num_buttons>
-    <buttons names="Hold 1,Hold 2,Hold 3,Hold 4,Coin,Deal,-,Pause,Hold 5,Stand,Cancel,-" default="A,B,X,Y,Select,Start,L,R"/>
+    <buttons names="Hold 1,Hold 2,Hold 3,Hold 4,Coin,Deal,-,Pause,Hold 5,Stand,Cancel,-,Service Mode,Service,-,Key In,Key Out,Payout,Door 1 Open,Door 1 Lock,Door 2 Open,Door 2 Lock" default="A,B,X,Y,Select,Start,L,R"/>
 
     <switches default="67">
         <dip name="Hopper" bits="0" ids="Miser On,Relay Pulse"/>
@@ -37,6 +37,23 @@
         <dip name="Currency" bits="6" ids="Other Coins,Ike Dollars"/>
         <dip name="Background Color" bits="7" ids="Blue,Green"/>
     </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 00 00 00 FF FF FF 67 FF FF FF FF 80 80 80 00
+            80 80 80 80 11 00 00 00 35 36 12 00 05 06 07 08
+            20 13 33 21 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 37 00 38 39 3A 3B 00 00 16 2F
+            00 00 00 00 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
+            04 05 06 07 00 00 01 03 02 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="dpoker.zip|midssio.zip">
@@ -63,25 +80,8 @@
         <part crc="d76ec7dd" name="vpfg.a1"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            06 00 00 00 FF FF FF 67 FF FF FF FF 80 80 80 00
-            80 80 80 80 11 00 00 00 35 36 12 00 05 06 07 08
-            20 13 33 21 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 37 00 38 39 3A 3B 00 00 16 2F
-            00 00 00 00 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
-            04 05 06 07 00 00 01 03 02 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
-    </rom>
-
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="2048"/>
+    <nvram index="4" size="2048"></nvram>
 
     <remark>Draw Poker (Bally)</remark>
     <mratimestamp>20261018000000</mratimestamp>

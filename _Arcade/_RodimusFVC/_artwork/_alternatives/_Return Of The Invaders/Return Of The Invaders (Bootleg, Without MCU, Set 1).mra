@@ -9,7 +9,7 @@
     <series>Return Of The Invaders</series>
     <year>1985</year>
     <manufacturer>bootleg</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>retofinvb1</setname>
     <parent>retofinv</parent>
@@ -46,6 +46,18 @@
         <dip name="Coinage" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            05 90 00 02 FF FF CF 6F 00 FF FF FF 80 80 80 00
+            01 02 80 80 00 03 00 04 00 00 00 05 00 0B 00 0C
+            00 00 00 0D 13 14 15 16 11 12 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 06 06 02 08 02
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="retofinvb1.zip|retofinv.zip">
         <part crc="d98fd462" name="roi.02"/>
@@ -66,18 +78,6 @@
         <part crc="03b40905" name="a37-15.56"/>
         <part crc="4e3f501c" name="a37-16.61"/>
         <part crc="93c891e3" name="82s191n"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            05 90 00 02 FF FF CF 6F 00 FF FF FF 80 80 80 00
-            01 02 80 80 00 03 00 04 00 00 00 05 00 0B 00 0C
-            00 00 00 0D 13 14 15 16 11 12 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 06 06 02 08 02
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

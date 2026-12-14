@@ -9,7 +9,7 @@
     <series>Intrepid</series>
     <year>1984</year>
     <manufacturer>bootleg (Elsys)</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>intrepidb3</setname>
     <parent>intrepid</parent>
@@ -37,6 +37,18 @@
         <dip name="Lives" bits="5" ids="2,3" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 03 FF 00 4F FF FF FF FF FF 80 80 00 80
+            80 80 80 80 03 04 02 01 05 00 00 00 11 00 13 14
+            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 05 05 01
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="intrepidb3.zip|intrepid.zip">
         <part crc="b23e632a" name="1intrepid.prg"/>
@@ -51,18 +63,6 @@
         <part repeat="0x1FE0">00</part>
         <part crc="8c70d18d" name="9intrepid.prg"/>
         <part crc="04d067d3" name="8intrepid.prg"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 90 00 03 FF 00 4F FF FF FF FF FF 80 80 00 80
-            80 80 80 80 03 04 02 01 05 00 00 00 11 00 13 14
-            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
-            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 05 05 01
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

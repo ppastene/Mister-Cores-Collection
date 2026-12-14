@@ -9,7 +9,7 @@
     <series>Bio Attack</series>
     <year>1983</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>bioatack</setname>
     <parent>bioatack</parent>
@@ -39,6 +39,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 08 FF FF CF FF 0F 3F 00 FF 80 80 80 80
+            80 00 01 02 03 04 02 01 05 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 00 08 01 09 08
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bioatack.zip">
         <part crc="e5abc211" name="aa8-01.69"/>
@@ -60,18 +72,6 @@
         <part crc="ceba4036" name="aa8-16.8"/>
         <part repeat="0x5000">00</part>
         <part crc="b833b5ea" name="eb16.22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 10 00 08 FF FF CF FF 0F 3F 00 FF 80 80 80 80
-            80 00 01 02 03 04 02 01 05 00 00 00 0B 0C 0A 09
-            0D 00 00 00 00 00 00 00 12 11 13 14 00 00 00 00
-            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 08 08 00 08 00 08 01 09 08
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

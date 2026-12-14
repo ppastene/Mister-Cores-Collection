@@ -9,7 +9,7 @@
     <series>Space Seeker</series>
     <year>1981</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>spaceskr</setname>
     <parent>spaceskr</parent>
@@ -38,6 +38,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF FF FF EF 0F E7 00 FF 80 80 80 80
+            80 00 01 02 03 04 02 01 05 06 00 00 0B 0C 0A 09
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 00 08 03 0B 04
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="spaceskr.zip">
         <part crc="92345b05" name="eb01"/>
@@ -57,18 +69,6 @@
         <part crc="cd6c087b" name="eb12"/>
         <part repeat="0x7000">00</part>
         <part crc="b833b5ea" name="eb16.22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 08 FF FF FF EF 0F E7 00 FF 80 80 80 80
-            80 00 01 02 03 04 02 01 05 06 00 00 0B 0C 0A 09
-            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
-            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 08 08 00 08 00 08 03 0B 04
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

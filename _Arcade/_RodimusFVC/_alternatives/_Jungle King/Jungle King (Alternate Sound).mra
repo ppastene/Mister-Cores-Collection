@@ -9,7 +9,7 @@
     <series>Jungle King</series>
     <year>1982</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Platform</category>
 
     <setname>junglekas</setname>
     <parent>junglek</parent>
@@ -41,6 +41,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 0C FF FF FF EF 0F 3F 00 FF 80 80 80 80
+            80 00 01 02 03 04 02 01 05 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 02 0A 03 0D 08
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="junglekas.zip|junglek.zip">
         <part crc="45f55d30" name="kn21-1.bin"/>
@@ -66,18 +78,6 @@
         <part crc="932eb667" name="kn56.bin"/>
         <part repeat="0x1000">00</part>
         <part crc="b833b5ea" name="eb16.22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 0C FF FF FF EF 0F 3F 00 FF 80 80 80 80
-            80 00 01 02 03 04 02 01 05 00 00 00 0B 0C 0A 09
-            0D 00 00 00 00 00 00 00 12 11 13 14 00 00 00 00
-            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 08 08 00 08 02 0A 03 0D 08
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

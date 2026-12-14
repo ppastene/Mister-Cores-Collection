@@ -35,6 +35,18 @@
         <dip name="Invulnerability (Cheat)" bits="7" ids="Off,On"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 06 FF 00 01 FF FF FF FF FF 80 80 00 80
+            80 80 80 80 03 04 02 01 05 00 00 00 11 00 13 14
+            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 05 05 01
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="machomou.zip">
         <part crc="91f116be" name="mm1.2g"/>
@@ -50,18 +62,6 @@
         <part crc="062e77cb" name="mm8.3c"/>
         <part crc="a2f0cfb3" name="mm9.3a"/>
         <part crc="a6f60ed2" name="mm7.3d"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 90 00 06 FF 00 01 FF FF FF FF FF 80 80 00 80
-            80 80 80 80 03 04 02 01 05 00 00 00 11 00 13 14
-            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
-            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 05 05 01
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

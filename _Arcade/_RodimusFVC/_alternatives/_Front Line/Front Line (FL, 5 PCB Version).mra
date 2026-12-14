@@ -9,7 +9,7 @@
     <series>Front Line</series>
     <year>1982</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>frontlina</setname>
     <parent>frontlin</parent>
@@ -42,6 +42,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 01 FF FF FD EF 0F 7F 00 FF 80 80 80 80
+            80 00 01 02 27 26 28 29 05 06 00 00 2B 2A 2C 2D
+            0D 0E 00 00 00 00 00 00 12 11 13 14 03 04 02 01
+            17 15 00 00 0B 0C 0A 09 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 01 09 02 0B 02 0D 08
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="frontlina.zip|frontlin.zip">
         <part crc="93b64599" name="fl69.u69"/>
@@ -68,18 +80,6 @@
         <part crc="7e78bdd3" name="aa1_13.ic24"/>
         <part repeat="0x800">00</part>
         <part crc="b833b5ea" name="eb16.ic22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 10 00 01 FF FF FD EF 0F 7F 00 FF 80 80 80 80
-            80 00 01 02 27 26 28 29 05 06 00 00 2B 2A 2C 2D
-            0D 0E 00 00 00 00 00 00 12 11 13 14 03 04 02 01
-            17 15 00 00 0B 0C 0A 09 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 08 08 01 09 02 0B 02 0D 08
-        </part>
     </rom>
 
     <remark>Front Line (FL, 5 PCB Version) (Taito)</remark>

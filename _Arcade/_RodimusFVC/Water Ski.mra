@@ -9,7 +9,7 @@
     <series>Water Ski</series>
     <year>1983</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Sports</category>
 
     <setname>waterski</setname>
     <parent>waterski</parent>
@@ -40,6 +40,18 @@
         <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 08 FF FF FF EF 0F 3F 00 FF 80 80 80 80
+            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 07 07 00 07 00 07 02 09 05
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="waterski.zip">
         <part crc="322c4c2c" name="a03-01"/>
@@ -58,18 +70,6 @@
         <part crc="27dfd8c2" name="a03-12"/>
         <part repeat="0x8000">00</part>
         <part crc="b833b5ea" name="eb16.22"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 10 00 08 FF FF FF EF 0F 3F 00 FF 80 80 80 80
-            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
-            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
-            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 07 07 00 07 00 07 02 09 05
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
