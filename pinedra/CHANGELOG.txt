@@ -1,0 +1,397 @@
+Pinedra Collection: what's new, release by release, for the players. Pinedra Collection shows this file
+after an update and on its About page (ports/config/README.md, "What's new"). A line that holds
+an ISO date and nothing else starts a release's entry, the newest first; the line right below it
+is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
+
+2026-12-13
+Turning in Hexen after half an hour
+
+- In Hexen, Heretic and Deathkings the right stick stopped turning after about 35 minutes of play, and the view could slowly turn on its own. A counter in the engine ran out of room at that point, and from then on the game swallowed nearly all mouse movement, which is what the right stick sends. Now it keeps turning however long you play. A mouse had the same problem and is fixed too. Thanks to ReadyPlayer29 for reporting it.
+
+2026-12-13
+Game names for the RetroTINK 4K
+
+- MiSTer now sends each game's own name over HDMI, like p_Quake or p_Doom II, instead of Pinedra Collection for all of them. So a RetroTINK 4K can load its own profile for every game, for example one for the 240p games and another for the 480p ones. With Direct Video it sees the first 14 characters of the name. Thanks to dazzer69 for reporting it.
+- This works for Ikaruga, Marvel vs. Capcom 2 and Capcom vs. SNK 2 too, when you start them from Pinedra Collection or its folder in MiSTer's menu. Their own shortcuts under Other still send Pinedra Collection.
+- MiSTer's screenshots of a game now go to a folder with the game's name, like screenshots/p_Quake.
+- The shortcuts in MiSTer's menu change by themselves after the update, there's nothing to do.
+
+2026-12-13
+125 MHz made safer
+
+- Pinedra Collection itself now always runs at 100 MHz, so its settings are always within reach. Only the games run at 125 MHz.
+- The first game at 125 MHz is now a test. If its picture stops in the first half minute, or your MiSTer freezes and you switch it off and on again, Pinedra goes back to 100 MHz by itself and tells you so.
+- After the update, Pinedra Collection explains once what 125 MHz means and how to go back to 100 MHz.
+- What's new now also opens by itself after a second update on the same day. Today's earlier update with Abuse is in there too.
+
+2026-12-13
+Abuse, and a faster GPU
+
+- Abuse, Crack dot Com's side-scrolling action game from 1996, is in Pinedra Collection, ported by Turbochop. Get the game downloads it from the Abuse 1.0.9 release. Move with the left stick and aim with the right one. Its new lights, shadows and other effects can be set in Display Options, under Enhancements.
+- Pinedra's GPU now runs at 125 MHz instead of 100, making the GPU about 20% faster. The start animation shows the clock in its corner, under the core's version. If a game shows wrong pixels or freezes, Settings, General, GPU clock goes back to 100 MHz. Please let me know when that happens, on Patreon (patreon.com/pinedragpu) or GitHub (github.com/pinedra-collection/collection/issues), with your MiSTer's board and the game, so that 125 MHz can work on every MiSTer.
+- Some of Duke Nukem 3D's big views had become slow with an earlier update. They run at full speed again.
+
+2026-12-13
+Voodoo Lights, and Zaparoo cards during games
+
+- Voodoo Lights: Sergio Duarte's 1997 screensaver for 3dfx's Voodoo joins Pinedra Collection, built from his own sources. Sparks, flares and streaks of light drift past in a slow flight, at the Voodoo's 25 frames a second. Get the game downloads its textures from the archive of the CD it came on. Any button ends it. Thanks to jschulbach for the port.
+- Zaparoo now keeps running during Pinedra's games, so you can switch games with a card. While a game runs, Zaparoo only gets the processor when the game doesn't need it. If you'd rather pause it, set Zaparoo to Paused during games in Settings, CPU Activity. That switch now really pauses it. Until now Zaparoo kept running whatever it said. Thanks to Turbochop, who fixed both problems.
+- Programs in the background now wait for the game in every part of them. A program that does most of its work in helper threads, like Zaparoo's service, could take the processor from a game before.
+- Ports that keep their log on the SD card no longer show a frame twice when the driver writes a line to it, like the statistics some ports ask for.
+
+2026-12-10
+Tyrian
+
+- Tyrian: Eclipse Software's 1995 shooter joins Pinedra Collection, through OpenTyrian. Tyrian 2.1 is freeware, so Get the game downloads all of it. Tyrian 2000 from GOG works too: put its folder into the install folder and use Install game files. The game runs at 35 frames a second, so a Frame rate of 70 fps scrolls smoothest if your screen takes it, and 640x240 shows every one of its lines on a 15 kHz CRT.
+- Tyrian breaks one of the holy rules of shmups: it gives your ship inertia. The ship speeds up over a few frames and drifts on after you let go. So we put an override switch into Pinedra Collection: set Ship inertia to Off on Tyrian's Settings, and the ship moves at full speed at once and stops the moment you let go. The game's own demos keep the original movement.
+- The Music Player plays Tyrian's music: all 41 songs, by the names the game gives them, the way the game plays them on the AdLib's FM synthesizer.
+- The driver now reads the GPU's clock from the core, ready for faster cores.
+
+2026-12-10
+Ikaruga's music in the Music Player
+
+- The Music Player now plays Ikaruga's music, the way the arcade's sound chip plays it. It needs hust's Ikaruga 0.2.2. A new install gets it, and if you already have Ikaruga, its page shows UPDATE while Check for updates is On. If you haven't played it yet, start the game once first so it can unpack its disc. Ikaruga 0.2.2 also brings CRT visible area at 640x240. Thanks to hust for adding the music player to the port.
+- The Games page only scrolls when it has to: moving up or down to a row that's already fully in view leaves the page where it is.
+
+2026-12-09
+Ikaruga, Tomb Raider's PlayStation movies, and sharper pictures
+
+- Ikaruga: hust's port of Treasure's 2001 arcade shooter joins Pinedra Collection. Like gibletto's ports, Pinedra Collection downloads it from hust's GitHub and sets it up. You need the arcade's GD-ROM as MAME's ikaruga set has it: gdl-0010.chd and ikaruga.zip. Its options, like the resolution, Rotate and Flip, are on its Settings page too, where a change needs no Reset game. With Rotate on, analog screens show the upright picture in its right shape, with black bars at the sides. Thanks to hust for the port and for bringing it to Pinedra Collection.
+- Tomb Raider: a copy of your USA PlayStation disc now adds its movies, music and loading screens to the PC game from GOG. Put it beside GOG's setup file in the install folder, as a CHD or as a CUE with its BIN files. A CHD needs chdman from MiSTer Disc Tools. Pinedra Collection removes the copy once it is imported, so keep your original elsewhere. If the PC game is already installed, Launch asks whether to import the disc or play now. The wind is back in St. Francis' Folly and the dripping water in the Cistern, and in the other levels that share them. Thanks to Turbochop.
+- Invert look: each shooter's settings now have Invert look, so pushing the right stick up looks down. The mouse isn't affected. In Doom, Heretic and Hexen it works once mouse look (free look) is on in the game's menu. Thanks to TipTop and scalliano for asking for it.
+- The Games page: the pictures are sharper, and the page runs at 60 frames a second. Pictures fade out at the top and bottom edges as you scroll. Games without a picture of their own, like gibletto's ports with only the arcade version, show their title screen from libretro-thumbnails while Check for updates is On. The first start after this update takes a little longer while the pictures are made again.
+- On 15 kHz CRTs, games that set their own refresh rate, like gibletto's Marvel vs. Capcom 2 at its arcade or Dreamcast rate, no longer show wobbly vertical edges at 480i or jagged ones at 240p. Thanks to kimchiman52, who found the cause.
+- The start animation no longer goes black for a moment before the whole logo appears. Thanks to everyone who reported it.
+- Settings, CPU Activity, Processes no longer shows a program like init at thousands of percent right after a background daemon was stopped.
+
+2026-12-07
+Updates for gibletto's ports after an offline install
+
+- Pinedra Collection now offers updates for gibletto's Marvel vs. Capcom 2 and Capcom vs. SNK 2 also when you installed Pinedra with the offline installer and set up his port with his own setup. Thanks to Megahurtz for the bug report.
+- Settings, General, Check for updates: you can now turn off the check for new releases of gibletto's ports. Pinedra Collection then asks GitHub nothing and shows no UPDATE. Thanks to Derek Gee for the suggestion.
+
+2026-12-07
+Smooth games, whatever runs in the background
+
+- Programs that other projects run in the background, like launchers for other cores, NFC services and remote controls, no longer make Pinedra's games stutter. While one of Pinedra's games runs, they only get the processor when the game doesn't need it. They keep working, just more slowly. In a demanding game with a busy launcher in the background, the stutters in 30 seconds went from 138 to 1. Thanks to fabrisco and Emashzed for reporting it.
+- Pinedra Collection 0.33.0, Settings, CPU Activity: four programs that keep working on a timer, the hybrid ports' launcher, MiSTer Frontier, Zaparoo and MisterZine, are paused while one of Pinedra's games runs and carry on when you leave the game. Each one has a switch there. If you switch games with Zaparoo cards, set Zaparoo to Keeps running.
+- Processes, in the same place, shows which programs use the processor right now, like top does, and what happens to each one during games. Programs that could make games stutter are marked in yellow, and bug reports now include the list.
+
+2026-12-07
+Updates for gibletto's ports, and a live System page
+
+- Pinedra Collection now notices new releases of gibletto's Marvel vs. Capcom 2 and Capcom vs. SNK 2 even when you start it right after switching the MiSTer on. It now asks again every minute until GitHub answers, and every 15 minutes while it stays open. Thanks to Megahurtz for reporting it.
+- Pinedra Collection brings its own certificate list for secure downloads, for MiSTers where update_all has never run.
+- The System page shows the uptime, free space and memory as they are now, not as they were when Pinedra Collection started.
+
+2026-12-06
+Pinedra Collection, now open source on GitHub
+
+- Pinedra is now open source, and its releases come from GitHub: Pinedra Collection at github.com/pinedra-collection/collection, the GPU core and the driver at github.com/catallo/pinedra-gpu and github.com/catallo/pinedra-driver. If you installed through update_all, nothing changes for you: the old address keeps working as a mirror.
+- Pinedra Collection 0.32.0: the folder in MiSTer's menu is now called "Pinedra Collection", and your shortcuts move along by themselves. The About and System pages say what's what: Pinedra Collection is the collection of games, apps and demos, Pinedra GPU the core and the driver it runs on.
+- Games and Pinedra Collection start more than a second faster, and while they load the screen shows the Pinedra logo instead of staying black.
+
+2026-12-06
+Sound on the MiSTer Pi, and Tomb Raider's lighting
+
+- Clean sound on I/O boards with their own audio chip, like the MiSTer Pi's AV board and the A/V Pro 9.2: the core now sends them the sound exactly as MiSTer's own framework does, which should fix the static some of you heard on the analog jack since the last update. Thanks to NeoCverA and ThrillhoLTC for reporting it.
+- Tomb Raider (OpenLara) 0.4.1, more improvements by Turbochop: rooms are lit as in the original PC version, Lara no longer turns fully bright in dark corridors, the couches and other props get their shading back, and busy rooms run noticeably faster.
+- For ports: driver 0.5.74 can drop triangles that lie wholly outside the scissor before they reach the GPU (PND_SOA_SCISSOR=cull, by Turbochop), and no longer lists GL_EXT_blend_func_separate, because the GPU has one pair of blend factors for colour and alpha.
+
+2026-12-05
+Sound on the A/V Pro, a TV game mode switch, and Tomb Raider's campaign
+
+- Sound improvements on I/O boards like the A/V Pro 9.2, whose own DAC plays the analog audio. Thanks to ThrillhoLTC for reporting it.
+- Settings, Display, TV game mode: Pinedra asks a TV with a game mode (Auto Low Latency Mode on HDMI) to switch to it for the shortest delay. You can now turn that off, for Pinedra Collection and all games.
+- Tomb Raider (OpenLara) 0.4.0, more improvements by Turbochop: the Damocles swords swing and only hurt where the blade falls, bears and the T. rex find their way around obstacles, and Pierre retreats as in the original. Water bends the view at its surface and casts caustics on what's under it. Rooms and props are shaded better, and muzzle flashes light doors and models. Missing bat and trap sounds play again, Lara shimmies along uneven ledges, and the thin lines beside letters in menus and captions are gone.
+
+2026-12-04
+Lightning in Tomb Raider
+
+- Tomb Raider (OpenLara) 0.3.1, more improvements by Turbochop: the lightning bolts in Thor's room in St. Francis' Folly and in the Great Pyramid can be seen again, not just the room's flash.
+
+2026-12-04
+Fixed frame rates keep your video mode
+
+- A game with a fixed frame rate, like Marvel vs. Capcom 2 and Capcom vs. SNK 2 with their 59.79 Hz, switched HDMI to 1080p whatever video mode you had set in MiSTer.ini. Now it does that only when your screen supports 1080p. Other screens, such as a VGA monitor behind an HDMI adapter, keep your video mode and show the game at their own refresh rate.
+
+2026-12-04
+Game files off the SD card
+
+- Pinedra Collection 0.30.2: if your games folder is on a USB drive and a game you installed before November 21 still keeps its files on the SD card, "Move game files" in its settings can now take them to the USB drive. Thanks to GreyAreaUK for reporting it.
+
+2026-12-04
+Brighter Heretic and Hexen
+
+- Heretic, Hexen and Hexen Deathkings were rather dark, so they now start at brightness level 2. If you already picked a different level with F11, it stays.
+
+2026-12-04
+Up to six players, and a better Tomb Raider
+
+- Pinedra now passes all of MiSTer's controllers to the games, up to six players. A game sees them as "MiSTer gamepad 2" to "MiSTer gamepad 6", and each one shows up as soon as its player presses a button.
+- Tomb Raider (OpenLara) 0.3.0, thanks to Turbochop: water fog and the shimmer of wet rooms, the reflections of the save crystals and Midas, the muzzle flash lighting up the room, the coloured health bar and much more of the original look. A second player joins in split-screen with Start on the second controller.
+- Scenes with lighting and fog draw faster.
+
+2026-12-03
+Capcom vs. SNK 2 0.7
+
+- Capcom vs. SNK 2 0.7: you can now also play netplay against a New 3DS. A coin you put in while the game waits for the other player is no longer lost. Both players need 0.7, it won't play against 0.6. Update it from the game's page in Pinedra Collection. Your saves are kept.
+- Pinedra Collection 0.30.0: when gibletto releases a new version of Marvel vs. Capcom 2 or Capcom vs. SNK 2, Collection finds it by itself, without waiting for a new Pinedra release. The game's picture says UPDATE, and its page gets an Update button. Afterwards you can launch the game right away or read gibletto's release notes. Your saves are kept.
+
+2026-12-03
+Netplay for Capcom vs. SNK 2
+
+- Capcom vs. SNK 2 0.6: netplay! Play against another MiSTer or a Windows or Linux PC over your home network or the internet, with rollback. Host or join from the Netplay page in the OSD. Both players need 0.6 and the same game data. Only play with people you trust. Update it from the game's page in Pinedra Collection. Your saves are kept.
+- Marvel vs. Capcom 2 0.8.2: after a rollback in netplay, the music could start over or get quieter and sound effects could go missing. That's fixed, and both players need 0.8.2. It also runs faster on busy stages. Update it from the game's page in Pinedra Collection. Your saves are kept.
+
+2026-12-02
+Marvel vs. Capcom 2 0.8.1
+
+- Marvel vs. Capcom 2 0.8.1: netplay fixes. Laggy matches stay in sync better, and if the two games ever get out of sync, the match now stops and says so. Both players need 0.8.1, it won't play against 0.8. Update it from the game's page in Pinedra Collection. Your saves are kept.
+
+2026-12-02
+Netplay for Marvel vs. Capcom 2
+
+- Marvel vs. Capcom 2 0.8: netplay! Play against another MiSTer or a Windows or Linux PC over your home network or the internet, with rollback. Host or join from the Netplay page in the OSD. Only play with people you trust. Update it from the game's page in Pinedra Collection. Your saves are kept.
+
+2026-12-01
+Controller fixes for Heretic and Hexen
+
+- Heretic and Hexen: the d-pad no longer jumps around in the menus. Pressing down used to land on Save Game and right on Quit Game.
+- Heretic and Hexen: the controller answers the game's questions now, A for yes and B for no, so you can quit with it too.
+- Pinedra Collection: the Y hint on the Games page now says which games you're looking at, "Showing all" or "Showing installed only".
+
+Thanks again to Zaspath for reporting all three!
+
+2026-12-01
+Hexen, Heretic and Super Geometry Dust
+
+- New titles: Hexen, its expansion Deathkings of the Dark Citadel, and Heretic. The game files come from GOG's or Steam's Heretic + Hexen. Get the demo downloads Heretic's shareware episode.
+- New title: Super Geometry Dust, wermy's twin-stick shooter for the OpenPandora, ported by Turbochop. Get the game downloads it from their GitHub.
+- Quitting a game you started from Pinedra Collection now takes you back to Pinedra Collection instead of the MiSTer menu.
+- Doom's and Cave Story's video menus now show the resolution the game is actually running at.
+- Marvel vs. Capcom 2 has a Region setting for the arcade game: USA, Japan, Export, Korea or Australia.
+- Capcom vs. SNK 2 0.5: the game can send the fight's state (health, meters, rounds, timer) over the network to a scoreboard or stage lights. Set osc = HOST:PORT in cvs2.cfg. It's off by default.
+
+2026-12-01
+Capcom vs. SNK 2 0.4.1
+
+- Capcom vs. SNK 2 0.4.1: sound now runs on its own CPU core, so busy fights have fewer slowdowns. Update it from the game's page in Pinedra Collection. Your saves are kept.
+
+2026-12-01
+gibletto's new versions
+
+- Marvel vs. Capcom 2 0.7.5: each start in the arcade game costs a credit, and credits left after a game over stay for the next game. In mvc2.cfg, region = japan runs it as a Japanese board, with its own unlock order, difficulty and some names and pictures.
+- Capcom vs. SNK 2 0.4: London's stage is lit by the stage's coloured lights, as on the arcade.
+- Each game's page says Update. That downloads the new version from gibletto's GitHub, and your saves stay.
+
+2026-11-30
+Analog video for each game
+
+- Each game's settings have a new Analog video row: 15 kHz, 31 kHz (480p), or As in Settings. No more switching Settings, Display between games. With direct video it also changes the HDMI signal.
+- 640 x 240 (240p) games now always run progressive.
+
+2026-11-30
+gibletto's games keep their OSD settings
+
+- Marvel vs. Capcom 2 and Capcom vs. SNK 2 started from gibletto's own menu entries under _Other keep what you set in their OSD after a restart. Pinedra Collection no longer writes its Display settings into their files. Started from Pinedra Collection, they follow its Settings, Display as before.
+
+2026-11-30
+Full screen and GLExcess
+
+- Aspect ratio in Pinedra Collection's Settings, Display: Original keeps each game's shape, Full screen stretches the picture over the whole screen, like the Full Screen option of other cores. It works on HDMI, and on the analog output with vga_scaler=1 in MiSTer.ini. Pinedra's own analog video isn't affected.
+- GLExcess, Paolo Martella's OpenGL demo from 2001, is now a title in Pinedra Collection. Get the game downloads it from glexcess.com together with its original soundtrack.
+- The Music Player shows each track's format: OGG, MP3, WAV, MIDI, ADX or OPL.
+- gibletto's games: when a newer version is out, the game's page says Update with the new version number and tells you that it downloads it from gibletto's GitHub. update_all brings the news, Pinedra Collection does the update, and your saves stay.
+- Doom II with the doom2.wad of Doom 3: BFG Edition shows a picture on its tile again. That WAD has no title picture, so the tile shows the BFG Edition's menu picture.
+- For ports and emulators: core 1.5.0 and driver 0.5.68. Programs of your own get a Video page in the OSD with the aspect ratio, the analog video settings and the CRT's position, visible area and flicker filter, saved per program. Fog now runs on the driver's fast path.
+
+2026-11-29
+gibletto's new versions
+
+- Marvel vs. Capcom 2 0.7.4 and Capcom vs. SNK 2 0.3.2: MiSTer.ini's spd_quirk now also works while the games run, for a MiSTer whose HDMI chip makes the OSD or the core lag. It stays off unless you set it. Each game shows Install and launch once: that updates it with gibletto's own setup, and your saves stay.
+- Capcom vs. SNK 2: after a switch between the arcade and the Dreamcast version, the Dreamcast's memory card message no longer flickers with another text.
+- pinedra_setup in the Scripts menu now names both ways to install when Pinedra's files are missing, update_all and the offline installer, and tells you when update_all isn't set up to update Pinedra.
+
+2026-11-29
+Overlay fix and 60 Hz for the fighting games
+
+- The performance overlay stays whole on 15 kHz CRTs: with Pinedra Collection's CRT visible area below 100 %, it sits inside the picture now.
+- Marvel vs. Capcom 2 and Capcom vs. SNK 2: 60 Hz as a Frame rate too, the speed the games ran at before gibletto added the arcade's own.
+- For ports and emulators: new driver 0.5.66.
+
+2026-11-28
+Settings for the fighting games
+
+- Marvel vs. Capcom 2 and Capcom vs. SNK 2: a Resolution setting, 640 x 480 or 640 x 240 (240p) for 15 kHz CRTs.
+- Started from gibletto's own menu entries under _Other, both games have the OSD's analog video settings again, as before. Started from Pinedra Collection, they follow its Settings, Display.
+
+2026-11-28
+gibletto's new versions
+
+- Marvel vs. Capcom 2 0.7.3 and Capcom vs. SNK 2 0.3: gibletto's newest versions have fewer slow frames in the busiest fights, the game's own thread now gets the processor first. Each game shows Install and launch once: that updates it with gibletto's own setup, and your saves stay.
+- Capcom vs. SNK 2 runs at the arcade board's own speed now, like Marvel vs. Capcom 2: Frame rate in its settings, 59.79 Hz (Arcade 31kHz, the arcade discs' default), 59.01 Hz (Arcade 15kHz) or 59.94 Hz (the Dreamcast version's default). Each frame's sound is as long as the frame, so voices and effects land on the same frames at every rate.
+- Capcom vs. SNK 2's Unlock all works in every version now: on the arcade Evil Ryu, Orochi Iori, Shin Akuma and God Rugal, on the Dreamcast Shin Akuma, God Rugal, the hidden stages and the options' secrets. The memory card keeps only what you really won.
+- Marvel vs. Capcom 2: the game's own timers follow the chosen frame rate too.
+
+2026-11-28
+A fix for the fighting games' install
+
+- Marvel vs. Capcom 2 and Capcom vs. SNK 2: without any of their files on the card, Install game files said that all files were already in place, and the game still couldn't start. It now says which files the game needs and where to put them.
+
+2026-11-28
+Marvel vs. Capcom 2 and Capcom vs. SNK 2
+
+- Marvel vs. Capcom 2 and Capcom vs. SNK 2 join, through gibletto's ports: his byte-matching decompilations of the NAOMI arcade games, with their Dreamcast versions. You need your own game files: for Marvel vs. Capcom 2 the arcade's ROM set (MAME's mvsc2.zip) or your USA Dreamcast disc, for Capcom vs. SNK 2 the arcade's GD-ROM (gdl-0007a.chd with cvs2gd.zip) or your Japanese Dreamcast disc. Put them into the install folder and choose Install game files on the game's page: Pinedra Collection installs gibletto's port from his GitHub along with them. The game's picture in Pinedra Collection and its music in the Music Player come from the Dreamcast disc, as a .gdi, .cue or .iso image or its files (not a .chd). Two players with two pads. Set the buttons once in the OSD, as for any core. Thanks to gibletto for his ports!
+- Already installed gibletto's port yourself? Pinedra Collection finds it and your game files. A version older than Marvel vs. Capcom 2 0.7.2 or Capcom vs. SNK 2 0.2 gets updated by gibletto's own setup when you choose Install and launch, and your saves stay. Your menu entries under _Other keep working.
+- Marvel vs. Capcom 2 runs at the arcade board's own speed: its settings have a Frame rate for each version, 59.79 Hz (Arcade 31kHz, the arcade game's default), 59.01 Hz (Arcade 15kHz) or 59.94 Hz (Dreamcast, the Dreamcast version's default). At 59.79 and 59.94 Hz, HDMI runs at the same rate on any TV, so every frame is shown exactly once. 59.01 Hz is a little far from 60 for many TVs, which then stutter now and then. A few show no picture at all: hold Start and Coin to quit, then choose another.
+- Both games' settings have Free play for the arcade game, and Unlock all: every character, colour and stage in Marvel vs. Capcom 2, Shin Akuma, God Rugal and the hidden stages in Capcom vs. SNK 2's Dreamcast version. The unlocks the games save stay their own.
+- Games page: Y on the controller (F on the keyboard) switches between all games and only the installed ones. Pinedra Collection remembers your choice.
+- Settings, General, Start animation: switch off the Pinedra logo's seven seconds before every game, and games show their picture as soon as they're ready.
+- Better MIDI music for Doom's games and Duke Nukem 3D: the first time one of them plays, or the Music Player plays a MIDI tune, Pinedra Collection downloads the EAWPats instruments (38 MB), which have every instrument the music asks for. Thanks to Zaspath for noticing Duke's tracks with parts missing!
+- Duke Nukem 3D: the sky no longer looks hugely stretched when Pinedra Collection's CRT visible area is below 100 %. Thanks again, Zaspath!
+- Cave Story: the music and the sound effects play at the right pitch now. They were about 9 % too fast. Thanks to Resident Emil for pointing it out!
+- Fixed: on MiSTers whose startup file was saved with Windows line endings, Pinedra Collection stayed black after every reboot. If that happened to you, run pinedra_setup once after this update, and it repairs the file for good.
+- For ports and emulators: point sprites and point size arrays (GL_OES_point_sprite), windows without alpha (PND_ALPHA_BITS=0), PND_HZ with decimals for a game's own frame rate, and the sound's queue length by PND_AUDIO_MS (audio_ms= in a game's settings file). New driver 0.5.65.
+
+2026-11-27
+Faster GPU for sprite games
+
+- GPU Core 1.4.1: The texture cache no longer crowds textures into a few of its slots, and it keeps twice as many memory reads going at once. Games that draw lots of separate sprites gain the most: Marvel vs. Capcom 2 needs 22 % less GPU time in the character select and 10 % less in fights.
+
+2026-11-26
+A faster MiSTer and a performance overlay
+
+- Make your MiSTer faster: Pinedra's games can now run your MiSTer's processor at 1000 MHz instead of 800, a quarter more speed, and the more demanding titles coming soon will need it. Most boards handle 1000 MHz without trouble, and Pinedra Collection makes it safe to try: after this update it asks once and tests the clock for half a minute before it keeps it. If your MiSTer should freeze during the test, just turn it off and on again, and Pinedra Collection goes back to 800 MHz by itself. The higher clock only applies while one of Pinedra's games runs. Nothing on your MiSTer is changed for good, and your other cores aren't affected. So give 1000 MHz a try! Boards that won the silicon lottery and have good cooling (a heatsink with a fan) can even go for 1200 MHz. You can change it any time in Settings, General, Processor clock.
+- Performance overlay: Settings, General can show the frame rate and where each frame's time goes (processor, driver, GPU) in the top right corner of every game. Detailed adds each processor core's load, the clock, the free memory and the busiest other programs. Alt + Print Screen switches it in a game.
+- The install folder now takes .7z archives too. Pinedra Collection unpacks them while it installs.
+- Duke Nukem 3D: the controller now works the menus (the left stick or the d-pad to move, A to choose, B to go back), and strafing with the left stick is no longer all or nothing.
+- Doom's games: the controller answers the game's questions now, A for yes and B for no, so you can quit with it too. Thanks to Zaspath for pointing out Duke's menus and quitting Doom with the controller!
+- For ports and emulators: Alt + Print Screen switches the driver's overlay in every program, also in those without SDL, and steps through compact and detailed (PND_HUD=5 starts with the detailed one). New driver 0.5.59.
+
+2026-11-26
+Duke Nukem 3D, Cave Story and a music player
+
+- Duke Nukem 3D joins, through EDuke32, with its music. Get the demo: Pinedra Collection downloads the shareware episode for you. For the full game, put GOG's setup file (Atomic Edition) or the game's DUKE3D.GRP into the install folder.
+- Cave Story joins, through NXEngine-evo: the first 2D game in Pinedra Collection, drawn with the GPU's 2D acceleration. It's freeware: Get the game downloads all of it, with Aeon Genesis' English translation.
+- Music Player: Pinedra Collection's Settings now have a music player for the music of your installed games, played from their own files as the games play it. Pick a game, then a track, and it keeps playing while you browse Pinedra Collection.
+- Visualizer: right from a game's tracks, the music's pictures full screen, through projectM with more than 1,300 Milkdrop presets. On a TV with HDR over HDMI it switches the TV to HDR for stronger colours.
+- Tomb Raider: the music of GOG's version now plays where it belongs, in the title, the ambience and the cut scenes. Already installed games get fixed at their next start.
+- Fixed: leaving a game with "Quit to Pinedra Collection" in the OSD, or by loading another game, let the game run on for a few seconds, its sound included, before Pinedra Collection or the next game came up. Now the game ends right away.
+- For ports and emulators: a program can switch the TV to HDR (HLG), and the runtime's SDL2_mixer plays MP3. New driver 0.5.53.
+
+2026-11-25
+Doom add-ons
+
+- Doom's games take add-ons now, map packs and mods. Put a .wad file (with a .deh file of the same name if it comes with one), or a folder with one add-on's files, into games/pinedra/doom/addons, then pick it in the game's settings under "Selected Add-on". Doom lists the add-ons with maps for Doom, while Doom II, Plutonia and TNT list those with maps for Doom II. Each add-on keeps its own saves. Classic, Boom and MBF map packs work, mods made only for GZDoom don't. Thanks to GreyAreaUK on the MiSTer FPGA forum for pointing it out!
+- Installing from GOG's or Steam's DOOM + DOOM II now also brings the official add-ons: Sigil and Sigil II for Doom, No Rest for the Living and the Master Levels for Doom II. Already installed Doom before? Put the setup file (or the game's folder) into the install folder again, and the game's settings show "Add-ons" with Install now.
+- Tomb Raider now syncs to the display (VSync) by default. If you saved Tomb Raider's settings before, your choice stays.
+
+2026-11-25
+Doom's light and screenshots fixed
+
+- Fixed: with Doom's light diminishing, floors and ceilings could show long dark wedges, from right in front of you into the distance. Thanks again to scott64 on the MiSTer FPGA forum for pointing it out!
+- Fixed: MiSTer's screenshots (Win + Print Screen) in the games saved noise instead of the game's picture since all games share one core. They show the game again, in a folder named after the game in "screenshots".
+- Quake II's multisampling setting in its video options now works. It stays on by default, as before.
+- For ports and emulators: SDL's audio thread moves to the other CPU core when that one has room, a fullscreen SDL2 window can change its size, and a game can switch multisampling on and off. New driver 0.5.50.
+
+2026-11-24
+Filters, 240p everywhere and fixes
+
+- MiSTer's HDMI filters are back: the filter files (sharp, soft, scanlines) and the shadow masks, in each game's OSD under video processing. I had to take them out to make room when I added the second texture unit, and now they're back in.
+- Every game's Resolution menu now offers 640 x 240 (240p) for 15 kHz CRTs, without the extra switch in Settings. Games still default to 640 x 480.
+- Fixed: changing "VSync follows" while a game ran could end the game.
+- Game files in games/pinedra on a USB drive are found on whichever drive holds them, also when MiSTer numbers the drives differently after a restart.
+- Long game descriptions in Pinedra Collection scroll (up and down on the game's page).
+- Fixed: "Quit to Pinedra Collection" right after a game's start could leave a black screen.
+- Fixed: the install progress counted some files twice when a game went to another drive.
+- For ports and emulators: a program can now set the analog output's refresh rate, 47 to 63 Hz, for example a Naomi's 59.94, and HDMI follows. The driver's sorting of see-through triangles comes closer to the PowerVR2's, and 2D drawing through SDL2 is faster. New GPU core 1.4.0, driver 0.5.48.
+
+2026-11-23
+Doom's light diminishing
+
+- Doom, Doom II, Plutonia and TNT now darken into the distance like the original game, through PrBoom+'s fog-based light mode. It is the new default, your saved Doom settings are switched over once, and it costs no frames. Thanks to scott64 on the MiSTer FPGA forum for pointing it out!
+- Doom's menu now names OpenGL as its video mode, the renderer it actually uses. It said 8bit before, which was never in use.
+
+2026-11-23
+Sharp 4:3 on HDMI
+
+- Four new 4:3 resolutions in each game's settings, for HDMI, with black bars at the sides. Each fits one of the MiSTer's HDMI output modes exactly (the video_mode line in MiSTer.ini), so every game pixel becomes a clean block of screen pixels and the picture is sharper than 640 x 480, which is stretched unevenly on both. On 1080p output: 480 x 360, 720 x 540 and 1440 x 1080. On 720p output, the MiSTer's default: 480 x 360 and 960 x 720. 480 x 360 runs about 10 to 15 % faster than 640 x 480 and 720 x 540 about 10 % slower; 960 x 720 and 1440 x 1080 are for lighter games (Doom keeps 100 fps at 960 x 720, Quake III 50).
+- The driver has new features for ports of Naomi/Dreamcast games (their PowerVR2 GPU sorted see-through triangles itself): the driver can now do that sorting, which takes several milliseconds a frame off the game's own CPU thread in busy scenes.
+
+2026-11-22
+Doom
+
+- Doom joins, with Doom II and Final Doom (The Plutonia Experiment and TNT: Evilution), through PrBoom+ with its music. Get the demo: Pinedra Collection downloads Doom's shareware episode for you.
+- Pinedra Config is now called Pinedra Collection. Your shortcuts and settings carry over.
+- In a game's OSD, "Quit to Pinedra Collection" ends the game and takes you straight back to Pinedra Collection. Thanks to Yuriy for the idea!
+- The analog video settings (the signal, the 15 kHz lines and refresh, and which screen the frame rate follows) are now set once for every game, in Pinedra Collection under Settings, Display, and stay set. Before, each game had its own in the OSD, and they were not always kept.
+- New GPU core 1.3.0.
+- The driver covers more of OpenGL, for the games still to come: reading and copying pixels while a frame is drawn, bitmaps, dashed lines, stippled polygons and the accumulation buffer.
+
+2026-11-21
+Tomb Raider, FreeSync and a second texture unit
+
+- Tomb Raider joins, through OpenLara: install it from GOG's setup file or the game's folders.
+- FreeSync: on a TV with FreeSync over HDMI, each game's settings can fix its frame rate between 25 and 100 frames a second, so fast games like Tomb Raider are shown at up to 100. Config offers only the rates your TV takes.
+- New GPU core 1.1.0 with a second texture unit: two textures a clock, Quake II up to 18 % faster at 800 x 600 and above (edges are now smoothed with 2 samples instead of 4).
+- Pinedra Config has a new Games page: each game as a picture made from the game's own files, and a page per game with Launch, Settings and a description of the game.
+- A setting in Pinedra Config opens a menu of its choices when you press A.
+- Your games get a folder of their own: games/pinedra on the card. This update moves the files you have there by itself, saves and settings included. Settings, Storage, "Default games folder" lets you choose another place for new games, such as a USB drive. In a game's settings, Move takes its files to another drive, like in Steam, and Delete removes them.
+- Settings, General, "Menu folder" lets you choose where the "Pinedra GPU" folder sits in MiSTer's menu: at the top, or inside one of its folders.
+- All games now share one core file, so Pinedra takes about 37 MB less on the card. Each game's shortcut gives the core its own name, p_Quake, p_Quake II and so on, so other projects' cores with the same name can no longer take its settings (the cause of the Quake sound reports). Your shortcuts, MiSTer settings and controller maps carry over. If you made your own [Pinedra GPU] block in MiSTer.ini, add the line +p_* to it.
+- update_all restarts your MiSTer once after this update, so that your game shortcuts point to the new core.
+- The start animation shows the core's and the driver's version.
+
+2026-11-15
+CRT Update
+
+For players with a 15 kHz CRT.
+
+- 240p mode (experimental): "Enable 240p mode" in Settings makes 640 x 240 selectable in each game's Resolution. A 15 kHz CRT shows it without interlace: no flicker and more frames a second, at half the vertical detail. Small text can be hard to read.
+- CRT flicker filter: a new Settings row (Off, Light, Full) that softens interlace flicker.
+- Composite and S-Video: the picture now has colour (vga_mode=cvbs or svideo in MiSTer.ini). New and untested on real sets: tell us how it looks.
+- New GPU core 0.12.0
+
+2026-11-12
+Quake: sound and install
+
+- Quake: sound now runs at 44.1 kHz, which might fix the muffled or echoing effects some of you reported. It also enables Quake's low-pass filter, making it sound closer to the original.
+- Pinedra Config now finds Quake's files (PAK0.PAK and PAK1.PAK) in the install folder even when they are not inside a folder named id1. The same goes for the two mission packs.
+- If you copied the files of Quake's 2021 re-release by mistake (the folder "rerelease"), Config tells you which folder to take instead.
+
+2026-11-11
+Smoothness Update
+
+A faster driver and smoother frames.
+
+- Good news! After another round of driver optimization, the occasional stutters in Quake and Quake II are finally gone.
+- Quake II runs up to 30 % faster (timedemo q2demo1): 107 FPS instead of 82 at 640 x 480, 53 instead of 48 at 1024 x 768.
+- Quake runs up to 19 % faster (timedemo demo1): 92 FPS instead of 78 at 640 x 480.
+- Pinedra Config opens with the game you played last.
+- What's new: this page, after every update, and under Changelog on the About page.
+
+For more details, visit my Patreon: patreon.com/pinedragpu
+
+2026-11-09
+Quake III Arena and Team Arena
+
+- Quake III Arena and Team Arena join, with the gamepad in the game and in its menus.
+- Get the demo: Pinedra Config downloads Quake III's demo for you.
+- Auto download: a server's maps and mods come by themselves when you join it.
+- Shorter delay between your input and the screen in heavy scenes.
+- Pinedra Config tells how much room a game takes on the card before it installs.
+
+2026-11-08
+Quake, and the picture on a CRT
+
+- Quake joins with both mission packs, the gamepad as in Quake II.
+- Get the demo: Pinedra Config downloads Quake's shareware episode for you.
+- CRT visible area: a picture that fits a CRT that hides the edges, set in Settings.
+- The analog picture's position can be moved, set in Settings.
+- Pinedra installs and updates through update_all.
+
+2026-11-06
+The first release
+
+Quake II with The Reckoning and Ground Zero, its demo, and Pinedra Config.

@@ -1,0 +1,1 @@
+https://github.com/gibletto/mvc2-naomi-dc/releases/download/0.8.2/mvc2-mister-0.8.2.tar.gz 89b4c09a900f005dadca17c94a1fb61a046d2f41f6875c1892717ae553cfa4b3 3624150

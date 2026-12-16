@@ -1,0 +1,34 @@
+# The cores Pinedra's daemon (pinedrad.sh) starts a program for: the core's name (/tmp/CORENAME:
+# every game runs on Pinedra Collection's core, named by its shortcut's <setname>, Config 0.13.0), the
+# directory below /media/fat/pinedra and the script there without .sh. Installed as
+# /media/fat/pinedra/cores.txt. The games' core names are p_ and the game's name: their shortcuts in
+# the menu folder have the game's name. Programs of others: pinedra/cores.d/*.txt (pinedrad.sh).
+# Script "main": the game's own MiSTer main starts it (gibletto's ports: his setup's MiSTer.ini section
+# names it), the daemon starts nothing; their core names are his shortcuts' setnames.
+Pinedra Collection|config|run
+p_Doom|doom|run
+p_Doom II|doom|doom2
+p_Doom Plutonia|doom|plutonia
+p_Doom TNT|doom|tnt
+p_Duke Nukem 3D|duke3d|run
+p_Heretic|hexen|heretic
+p_Hexen|hexen|run
+p_Hexen Deathkings|hexen|deathkings
+p_Quake|quake|run
+p_Quake Armagon|quake|armagon
+p_Quake Dissolution|quake|dissolution
+p_Quake II|q2|run
+p_Q2 Reckoning|q2|reckoning
+p_Q2 Ground Zero|q2|groundzero
+p_Quake III Arena|q3|run
+p_Q3 Team Arena|q3|teamarena
+p_Tomb Raider|openlara|run
+p_Cave Story|cavestory|run
+MVC2 Pinedra|mvc2|main
+CVS2 Pinedra|cvs2|main
+Ikaruga Pinedra|ikaruga|main
+p_GLExcess|glexcess|run
+p_Super Geometry Dust|super-geometry-dust|run
+p_Abuse|abuse|run
+p_Tyrian|tyrian|run
+p_Voodoo Lights|voodoo-lights|run

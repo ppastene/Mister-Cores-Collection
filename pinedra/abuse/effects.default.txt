@@ -1,0 +1,33 @@
+# Display Options > Enhancements applies changes live. Relaunch after manual edits.
+enhancements=on
+projectiles=on
+explosions=on
+trail=on
+recorder=off
+environment=on
+emissive=on
+particles=on
+haze=on
+transparency=on
+persistence=on
+# Phase 2B. Turn off the group or any part of it. Screen movement is opt-in.
+phase2b=on
+sprite_lighting=on
+occlusion=on
+explosion_dynamics=on
+environment_motion=on
+screen_kick=off
+# Phase 2C
+contact_shadows=on
+cast_shadows=on
+reflections=on
+wall_reflections=on
+background_lighting=on
+material_impacts=on
+scorch_marks=on
+lit_smoke=on
+light_shafts=on
+spark_showers=on
+heat_distortion=on
+# Heat strength accepts 1, 1.5, 2, 2.5 or 3.
+heat_strength=3

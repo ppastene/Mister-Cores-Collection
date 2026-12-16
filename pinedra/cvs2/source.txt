@@ -1,0 +1,1 @@
+https://github.com/gibletto/cvs2-naomi-dc/releases/download/0.7/cvs2-mister-0.7.tar.gz fdc0c684f3d1bae1d40ab3b4c30e8e98a3fd6f3d20c2919eb4ca62c480265c7e 3653798

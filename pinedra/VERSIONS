@@ -1,0 +1,21 @@
+release 20261213g
+core 1.6.3
+driver 0.5.81
+config 0.39.3
+collection v20261213g 17fa2b24e008
+abuse 0.1.0
+cavestory 0.1.2
+cvs2 0.7
+doom 0.3.4
+duke3d 0.2.4
+glexcess 0.1.0
+hexen 0.4.4
+ikaruga 0.2.2
+mvc2 0.8.2
+openlara 0.4.2
+q2 0.2.2
+q3 0.2.1
+quake 0.2.1
+super-geometry-dust 20261128
+tyrian 0.1.0
+voodoo-lights 0.1.0
