@@ -1,8 +1,8 @@
-release 20261217d
+release 20261218
 core 1.6.3
-driver 0.5.81
+driver 0.5.82
 config 0.40.1
-collection v20261217d 59eba9282960
+collection v20261218 cb11781275da
 abuse 0.1.0
 cavestory 0.1.2
 cvs2 0.7

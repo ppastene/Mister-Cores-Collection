@@ -268,7 +268,22 @@ others_idle() {
 # a game's load: the daemons of HOLD_DAEMONS held, every other program at the lowest priority; any other
 # load: both undone (WAIT: this daemon's end, before it goes)
 background_hold() { others_hold; others_idle hold; }
-background_go() { others_go; others_idle go "${1:-}"; }
+background_go() { others_go; others_idle go "${1:-}"; usb_irq_home; }
+# The USB controller's interrupt back where the system has it. The kernel allows it on both cores (mask 3)
+# and delivers it to the first. The driver (0.5.82 on) moves it to core 1 while a game's own thread fills
+# core 0 and writes the mask again when the game ends, but a game that is killed cannot: so at the next
+# load of Pinedra Collection or of another core, and at this daemon's end, a mask that is not the
+# system's is written again. Nothing is read or written where the kernel has no such interrupt
+usb_irq_home() {
+    local n f m
+    n=$(sed -n 's/^ *\([0-9][0-9]*\):.*dwc2_hsotg.*/\1/p' /proc/interrupts 2> /dev/null | head -n 1)
+    f=/proc/irq/$n/smp_affinity
+    [ -n "$n" ] && [ -w "$f" ] && read -r m < "$f" || return 0
+    m=${m##*,}
+    [[ $m =~ ^[0-9a-fA-F]+$ ]] && [ $((16#$m)) != 3 ] || return 0
+    echo 3 > "$f" 2> /dev/null && log "the USB interrupt back on both cores (its mask was $m)"
+    return 0
+}
 
 # the table's line for a core name, or for "DIR SCRIPT" (by=game): "Name|DIR|SCRIPT"; by name also
 # the programs of others (cores.d/*.txt): "Name|-|PROGRAM". A table line whose script is not there
