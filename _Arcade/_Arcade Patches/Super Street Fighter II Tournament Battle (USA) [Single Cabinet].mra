@@ -1,0 +1,3468 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<!--
+    Super Street Fighter II: Tournament Battle, English restoration patch (rc2)
+    An unofficial fan translation of Super Street Fighter II: Tournament Battle (Japan 931005).
+
+    Patch by Steve Gordon (https://x.com/strygo).
+
+    This is a patch-overlay MRA: it references the ORIGINAL, unmodified
+    MAME romset (ssf2tbj.zip) and applies the restoration in memory
+    while the game loads. It contains no ROM data. Settings and saves use
+    the name 'ssf2tbre'.
+
+    Base MRA and jtcps2 core by Jose Tejada (jotego); see his header below.
+    Not affiliated with or endorsed by Capcom. Free patch; do not sell.
+-->
+<misterromdescription>
+    <about author="jotego" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>horizontal</rotation>
+    <name>Super Street Fighter II: Tournament Battle (USA) [Single Cabinet]</name>
+    <setname>ssf2tbre</setname>
+    <mameversion>0282</mameversion>
+    <year>1993</year>
+    <manufacturer>Capcom</manufacturer>
+    <players>2</players>
+    <rbf>jtcps2</rbf>
+    <joystick>8</joystick>
+    <region>USA</region>
+    <platform>CPS-2</platform>
+    <category>Fighting</category>
+    <catver>Fighter / Versus</catver>
+    <mraauthor>jotego,strygo</mraauthor>
+    <rom index="0" zip="ssf2tbj.zip|ssf2.zip|qsound.zip" md5="None" address="0x30000000" asm_md5="b3c90dde41870797fc64e3089ae7c6a0">
+        <!--  -->
+        <part>
+            00 0A 80 0A 80 1A 80 4A
+            FF FF FF FF FF FF FF FF
+            32 FF 00 02 04 06 26 28
+            2A 2C 2E 00 00 30 02 04
+            08 30 FF FF FF FF FF FF
+            FC FF FF FF </part>
+        <!-- key - starts at 0x0 - length 0x14 (5 bits) -->
+        <part name="ssf2tbj.key" crc="bcc2e017"/>
+        <!-- maincpu - starts at 0x14 - length 0x280000 (22 bits) -->
+        <part name="ssftj.03b" crc="e78a3433"/>
+        <part name="ssftj.04t" crc="b4dc1906"/>
+        <part name="ssftj.05" crc="a7e35fbc"/>
+        <part name="ssfj.06tb" crc="0737c30d"/>
+        <part name="ssfj.07t" crc="1f239515"/>
+        <!-- audiocpu - starts at 0x280014 - length 0x20000 (17 bits) -->
+        <part name="ssf.01" crc="eb247e8c"/>
+        <!-- qsound - starts at 0x2A0014 - length 0x400000 (22 bits) -->
+        <part name="ssf.q01" crc="a6f9da5c"/>
+        <part name="ssf.q02" crc="8c66ae26"/>
+        <part name="ssf.q03" crc="695cc2ca"/>
+        <part name="ssf.q04" crc="9d9ebe32"/>
+        <part name="ssf.q05" crc="4770e7b7"/>
+        <part name="ssf.q06" crc="4e79c951"/>
+        <part name="ssf.q07" crc="cdd14313"/>
+        <part name="ssf.q08" crc="6f5a088c"/>
+        <!-- gfx - starts at 0x6A0014 - length 0xC00000 (24 bits) -->
+        <interleave output="64">
+            <part name="ssf.13m" crc="cf94d275" map="00000021"/>
+            <part name="ssf.15m" crc="5eb703af" map="00002100"/>
+            <part name="ssf.17m" crc="ffa60e0f" map="00210000"/>
+            <part name="ssf.19m" crc="34e825c5" map="21000000"/>
+        </interleave>
+        <interleave output="64">
+            <part name="ssf.14m" crc="b7cc32e7" map="00000021"/>
+            <part name="ssf.16m" crc="8376ad18" map="00002100"/>
+            <part name="ssf.18m" crc="f5b1b336" map="00210000"/>
+            <part name="ssf.20m" crc="459d5c6b" map="21000000"/>
+        </interleave>
+        <!-- firmware - starts at 0x12A0014 - length 0x2000 (13 bits) -->
+        <part name="dl-1425.bin" crc="d6cf5ef5" length="0x2000"/>
+        <!-- Total 0x12A2014 bytes - 19080 kBytes -->
+        <patch offset="0xb0">
+            02 00 D6 1C
+        </patch>
+        <patch offset="0x1996">
+            76 A7 F5 BC
+        </patch>
+        <patch offset="0x19dc">
+            E2 6B E3 F2
+        </patch>
+        <patch offset="0x1bd6">
+            E1 C7 A1 D2 34 4A 66 33 3C D1 E8 A3 59 4A 65 AB
+            6C 19 47 3B 6A 96 4D E7
+        </patch>
+        <patch offset="0x1ccc">
+            D8 54 D4 77 3B 7E 97 A4
+        </patch>
+        <patch offset="0x6cfa">
+            4B 7A F1 6C F6 69 0C 06 8F D2
+        </patch>
+        <patch offset="0x84ce">
+            C3 AA 9C 9C
+        </patch>
+        <patch offset="0x8506">
+            88 26 91 61
+        </patch>
+        <patch offset="0x881c">
+            88 AD 8D 42 97 16 72 BE 5A 83 29 C1
+        </patch>
+        <patch offset="0x8944">
+            BA 87 76 EE 5E 53 E9 00 56 AC 77 89
+        </patch>
+        <patch offset="0xa356">
+            BA 24
+        </patch>
+        <patch offset="0xb074">
+            C0 F1
+        </patch>
+        <patch offset="0xc9a0">
+            29 C4 42 B6 32 09
+        </patch>
+        <patch offset="0xc9ca">
+            3B 16
+        </patch>
+        <patch offset="0xd028">
+            6F 84 F3 F3
+        </patch>
+        <patch offset="0xe6d2">
+            E2 F3
+        </patch>
+        <patch offset="0xe70a">
+            48 0E
+        </patch>
+        <patch offset="0x1506c">
+            2F 2F 2A 2F 20 04 20 20 20 20 20 20 45 52 54 53
+            52 4F 54 41 4F 49 20 4E 20 20 2A 2F 20 03 20 20
+            20 20 54 53 56 45 20 45 4F 47 44 52 4E 4F 20 20
+            20 20 2F 2F 2F 2F 2A 2F 20 04 20 20 20 20 50 53
+            43 45 41 49 20 4C 48 54 4E 41 53 4B 20 20 2F 2F
+            20 20 2F 20 2A 2F 20 03 20 20 20 20 20 20 20 20
+            4E 20 4E 49 20 20 2F 20 20 2F 20 20 20 20 20 20
+            20 20 4B 41 4D 49 4E 41 20 20 2F 20 20 2F 20 20
+            20 20 20 20 20 20 43 20 58 42 20 20 2F 20 20 2F
+            20 20 20 20 20 20 44 20 2E 72 44 20 56 41 20 45
+        </patch>
+        <patch offset="0x157ad">
+            12 53 01 55 20 50 20 45 20 52 20 09 2F 01 34 20
+            53 20 54 20 52 20 45 20 45 20 54 20 20 20 46 20
+            49 20 47 20 48 20 54 20 45 20 52 32 20 0F 2F 01
+            3C 20 54 20 4F 20 55 20 52 20 4E 20 41 20 4D 20
+            45 20 4E 2F 54 44 11 39 01 33 20 31 20 30 20 30
+            20 35 20 14 2F 01 4C 20 55 20 53 2F 41 58 0C 52
+            01 45 20 53 20 54 20 4F 20 52 20 41 20 54 20 49
+            20 4F 20 4E 20 11 2F 01 60 20 32 20 36 20 31 20
+            32 20 30 00 32 00 00 00 00 00 00 00 00 00
+        </patch>
+        <patch offset="0x170da">
+            40 01 5A 01 84 01 A6 01 DA 01 00 02 1A 02 3A 02
+            56 02 88 02 98 02 A6 02 B4 02 E4 02 26 03 3C 03
+            7A 03 A8 03 F0 03 28 04 58 04 78 04 94 04 B6 04
+            DC 04 FA 04 1C 05 44 05 66 05 A4 05 BE 05 FA 05
+            40 06 82 06 B2 06 EE 06 10 07 30 07 92 07 A6 07
+            BC 07 FE 07 20 08 50 08 6C 08 A4 08 B6 08 DC 08
+            F8 08 60 09 7A 09 BE 09 DC 09 00 0A 20 0A 60 0A
+            A0 0A 08 0B 38 0B 7E 0B DE 0B 5C 0C 82 0C C0 0C
+            D4 0C 0E 0D 52 0D 70 0D B4 0D C8 0D FA 0D 3C 0E
+            76 0E 96 0E D2 0E 20 0F 6E 0F CC 0F 0A 10 2C 10
+            88 10 BE 10 DC 10 18 11 3C 11 4E 11 8A 11 9C 11
+            02 12 20 12 82 12 B8 12 CA 12 F8 12 1A 13 42 13
+            8C 13 D4 13 10 14 86 14 A0 14 C6 14 06 15 48 15
+            8A 15 B0 15 0C 16 76 16 DA 16 32 17 60 17 78 17
+            D0 17 14 18 4A 18 66 18 82 18 B4 18 E6 18 20 19
+            44 19 66 19 98 19 D8 19 EC 19 1C 1A 70 1A C6 1A
+            72 1B E8 1B 8A 1C 0E 1D B6 1D 10 1E 48 1E EA 1E
+            48 1F 32 20 50 20 70 80 88 00 3F 00 54 0D E5 E8
+            E1 20 61 F7 E4 F2 00 2F 00 5E 0D 2F E5 63 65 F2
+            EF ED F9 6E 62 A0 E7 E5 EE 69 AC F3 00 00 70 80
+            52 00 37 00 57 0D E1 E8 BF F4 52 A0 F5 F9 E9 A0
+            20 F3 EF E7 E5 EE 00 A1 70 80 6A 00 3F 00 57 0D
+            E5 68 E5 72 E3 20 F5 6F E4 6C E8 20 2F 65 70 00
+            2F 00 E8 0D F6 61 A0 65 EF 67 E5 6E AC 2C BF 2C
+            00 00 70 80 28 00 37 00 54 0D 20 EF 65 E2 6F E3
+            65 ED 61 A0 74 A0 75 F2 20 E5 69 E6 68 E7 65 F4
+            AE F2 00 00 70 80 34 00 3F 00 68 0D 20 E5 65 F3
+            20 F4 F5 EF A0 74 EE 69 F3 20 61 E5 63 F2 20 E8
+            E6 EF 00 2F 00 6A 0D 2F A0 61 E5 6E A0 77 69 E6
+            68 E7 2C F4 AC AC 00 00 70 80 0A 00 2F 00 4F 0D
+            A1 E8 C3 A0 F5 6F E4 EC 79 A0 F5 EF E2 A0 A0 65
+            F9 ED 63 A0 E9 E8 E4 EC AC 2C BF AC 00 A1 70 80
+            52 00 2F 00 57 0D E1 E8 BF F4 D7 A0 EF E8 E1 20
+            E5 F2 F9 A0 F5 EF 00 BF 70 80 34 00 2F 00 4D 0D
+            79 E1 E5 E2 C9 20 F7 20 73 E1 6D A0 F3 E9 E1 74
+            E5 6B 2C EE AC AC 00 00 70 80 46 00 35 00 57 0D
+            E9 E1 A1 F4 54 A0 E1 E8 A0 F4 EE E1 EC 6B F4 E5
+            AC AC 00 AC 70 80 52 00 3F 00 49 0D E7 20 F6 61
+            A0 65 E8 74 F4 61 F4 20 A0 6F EF 79 2F 75 58 00
+            2F 00 EF 0D A0 6E EF 79 F2 75 E2 20 F2 69 E8 74
+            E1 64 A1 79 00 00 70 80 9A 00 37 00 CD 0D ED EF
+            ED 80 A1 F9 00 80 70 80 9A 00 37 00 CA 0D ED E9
+            F9 ED 00 A1 70 80 A6 00 35 00 CB 0D 80 E5 A1 EE
+            00 80 70 80 82 00 3F 00 4F 0D 2E E8 C5 A0 E9 6C
+            E1 7A 2F AC 2E 00 2F 00 57 0D E1 E8 A0 74 F2 61
+            20 E5 6F F9 A0 F5 EF 64 6E E9 20 E7 E5 E8 E5 72
+            00 BF 70 80 34 00 3F 00 49 0D 63 20 6D E1 A0 65
+            65 68 E5 72 74 20 20 EF E9 66 64 6E F9 20 75 6F
+            00 2F 00 16 0D 2F 6F F3 77 20 20 E5 E1 63 20 6E
+            65 E2 74 20 67 EF F4 65 65 68 A0 72 67 61 69 E1
+            AC 6E 00 00 70 80 8E 00 35 00 C5 0D 80 EC 80 E9
+            80 FA AC E1 AC 80 AC 80 00 80 70 80 10 00 3F 00
+            46 0D 74 E1 65 E8 2E F2 74 A0 65 E8 E5 A0 E9 76
+            A0 6C F2 6F E1 67 E9 6E 61 FA 69 F4 6E EF 00 2F
+            00 4C 0D 2F 61 E8 20 F3 65 E2 EE E5 E4 20 F3 65
+            F2 74 F9 6F E4 65 00 AC 70 80 5E 00 3F 00 46 0D
+            EE 69 EC 61 F9 6C 20 2E 6F F9 20 F5 61 E3 2F EE
+            5E 00 2F 00 72 0D F3 65 A0 74 EE 69 70 20 61 E5
+            65 E3 2C AC 00 AC 70 80 7C 00 47 00 45 0D 65 E5
+            6B E5 A0 A1 F5 52 A1 6E 00 2F 00 3A 0D 37 6F D9
+            20 F5 E9 F7 EC 6C EE 20 F4 6F 67 A0 74 E5 E1 A0
+            E1 77 A1 79 00 2F 00 52 0D 27 72 D0 70 E5 72 E1
+            A0 E5 EF 79 F2 75 65 F3 66 EC A1 A1 00 00 70 00
+            40 00 50 00 0D 00 36 00 E0 10 E1 10 81 81 88 81
+            A9 81 A5 81 A3 81 A0 81 C4 81 18 85 C4 81 F1 10
+            94 81 A9 81 84 81 7D 81 C8 81 A0 81 0A 00 C3 81
+            16 00 38 00 00 00 70 80 40 00 3F 00 49 0D 63 A0
+            6E E1 E6 A0 EE 69 EC 61 79 EC 67 A0 A0 EF EF 68
+            E5 6D 00 2F 00 70 0D 2F EF 74 6D A0 20 F9 E1 E6
+            E9 6D F9 6C 00 AC 70 80 34 00 37 00 49 0D 20 F4
+            E1 F7 A0 73 A0 61 6F EC 67 EE E2 A0 F4 61 EC 74
+            2C E5 AC AC 00 00 70 80 46 00 4F 00 54 0D F2 68
+            65 65 79 A0 E1 65 73 72 6C A0 F4 61 72 65 2C AC
+            00 AC 70 80 28 00 37 00 44 0D 64 E1 20 AE 68 F7
+            F4 E1 F3 27 F4 20 E1 68 A0 74 69 F0 74 E3 72 F5
+            BF E5 00 00 70 80 0A 00 37 00 54 0D 61 E8 3F F4
+            4C A0 6E EF 20 E7 67 E1 AE EF F9 20 F5 6F A0 72
+            E1 66 E8 74 F2 65 AC 2C 00 AC 70 80 40 00 37 00
+            4C 0D 64 E1 E5 E9 A0 73 EE 61 20 E4 E5 E7 F4 6E
+            E5 6C 65 ED A1 EE 00 00 70 80 22 00 35 00 53 0D
+            76 EF E5 E9 A0 74 72 D0 F3 E5 E4 69 6E E5 A0 F4
+            EF 47 62 F2 E3 E1 E5 68 00 F6 70 80 04 00 37 00
+            68 0D 73 E1 6A A0 73 F5 20 F4 F2 E1 E9 72 E5 76
+            A0 64 F9 62 E8 20 6C E5 63 E9 70 EF 65 F4 A1 F2
+            00 00 70 80 28 00 37 00 43 0D ED EF E1 F2 E5 E4
+            5A A0 EE E1 E9 E7 E6 E5 20 AE EF F9 A0 F5 E1 E8
+            E5 F6 00 00 70 80 0A 00 3F 00 68 0D EC 65 65 70
+            20 E4 EE 69 65 74 6E F2 F4 61 EF 69 61 6E 20 EC
+            E5 72 61 6C 69 F4 EE 6F 2F 73 52 00 2F 00 74 0D
+            72 E8 75 EF E8 67 77 20 65 F2 F4 73 69 6C 67 EE
+            00 AC 70 80 52 00 37 00 4E 0D F7 EF ED A0 A0 F9
+            E5 F0 E5 F2 F4 F3 EF F2 EB E9 00 E1 70 80 28 00
+            3F 00 77 0D 6C E9 20 EC 75 F3 65 F2 79 EC 62 A0
+            A0 E5 EE 75 E5 64 F3 72 EF 74 E4 6F 00 2F 00 46
+            0D 2F F9 62 ED 20 6E E1 20 F9 6F ED 65 F2 70 A0
+            6F E5 6C F0 AC E5 00 00 70 80 22 00 3D 00 4E 0D
+            F7 6F E9 20 A7 74 20 73 69 F4 65 ED 74 A0 A0 6F
+            E5 63 E5 6C F2 62 74 61 2F E5 10 00 2D 00 69 0D
+            20 EE 68 F4 A0 65 F3 75 E1 75 A0 6C 75 52 73 F3
+            61 E9 20 EE E1 66 E8 73 EF 69 A1 6E 00 00 70 00
+            30 00 50 00 0D 00 A9 81 A9 81 A9 81 A9 81 A9 81
+            A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 A9 81
+            A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 A9 81
+            A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 A9 81 00 00
+            70 80 6A 00 3F 00 4D 0D AC 72 D0 20 E5 72 E9 73
+            E5 64 F4 6E 2F 2E 46 00 2F 00 F9 0D F5 6F 64 20
+            6E E1 65 E3 76 A0 72 E5 20 F9 65 F7 6C EC 00 AC
+            70 80 28 00 3F 00 48 0D A0 61 E1 68 68 20 21 E1
+            57 A0 EC 65 AE 6C F9 20 75 6F 6B A0 6F EE AE 77
+            00 2F 00 40 0D 2F F4 69 6B 20 65 E5 73 F0 6D A0
+            A0 65 EE 69 73 20 61 E8 65 F0 00 AC 70 80 28 00
+            37 00 43 0D ED EF 20 E5 EE EF 20 A1 F6 C5 72 E5
+            E2 F9 64 EF A0 F9 61 E4 E3 EE A1 E5 00 00 70 80
+            2E 00 2F 00 48 0D F9 E5 A0 AE E9 C2 EF F3 AE EE
+            72 A0 ED E5 ED E5 E5 E2 A0 F2 E5 ED 00 BF 70 80
+            10 00 3F 00 49 0D F2 20 ED 65 6D 65 65 E2 2E F2
+            C7 20 E9 75 65 6C 20 AC 6F D9 27 F5 E5 72 EE 20
+            74 6F 00 2F 00 34 0D 2F 68 F4 20 E5 F5 72 F4 6E
+            F9 20 75 6F 77 A0 72 E5 A0 65 E8 74 6E 65 2F AC
+            22 00 1F 00 47 0D 20 EF E8 61 E1 65 AE 64 6B 20
+            6C E9 20 EC E5 6D F1 20 69 75 6B E3 79 EC 00 AC
+            70 80 76 00 2F 00 48 0D EE EF F9 E5 A0 AE F4 F3
+            F0 EF 00 A1 70 80 9A 00 2D 00 CA 0D E1 80 EE 80
+            80 80 80 E5 80 BF 80 A1 00 80 70 80 1C 00 3F 00
+            50 0D 65 EC 73 E1 2E E5 64 A0 61 E5 2C F2 4B A0
+            6C E9 69 EC 67 EE 42 A0 73 E9 6E EF 00 2F 00 28
+            0D 2F 6F F7 27 EE 20 F4 72 E2 6E E9 20 E7 68 C3
+            72 E1 69 EC 20 E5 61 E2 6B E3 00 AC 70 80 28 00
+            37 00 4C 0D EF EF AC 6B 54 A0 E9 E8 A0 73 73 E9
+            F9 A0 F5 6F 20 F2 E8 E3 EC 69 AC E4 00 00 70 80
+            58 00 3D 00 50 0D 65 EC F3 E1 A0 65 EF 63 65 ED
+            E8 A0 ED 6F AC 65 00 2F 00 58 0D 2D 65 CC 27 F4
+            A0 F3 F4 73 72 E1 20 F4 F6 EF F2 65 00 AC 70 80
+            4C 00 37 00 C2 0D F4 F5 C9 A0 E4 A0 F3 E5 F2 E5
+            E5 F4 A0 E4 EF F9 A1 F5 00 00 70 80 6A 00 3F 00
+            50 0D E5 EC F3 61 2E E5 C4 A0 64 E1 F9 E4 2F 21
+            1C 00 2F 00 CD 0D ED EF F9 6D 61 A0 E4 EE C9 20
+            F3 A0 E9 74 6C EC EC A0 76 EF A0 E5 EF 79 AC F5
+            00 00 70 80 9A 00 35 00 C7 0D 80 E8 AC E8 AC 80
+            80 AC 00 00 70 80 0A 00 37 00 57 0D F5 6F E4 6C
+            F9 20 75 6F 6C A0 6B E9 20 E5 EF 73 E5 6D F4 20
+            61 65 20 AE 65 E4 72 E1 00 BF 70 80 46 00 37 00
+            48 0D EE EF 79 E5 A0 AE 68 F7 F4 E1 73 A7 F7 A0
+            6F F2 E7 EE 00 BF 70 80 04 00 47 00 48 0D 68 75
+            2C AC 20 2C 68 CF 20 2E 6F EE 68 74 6E E9 AE 67
+            73 20 E5 77 74 65 E5 68 72 61 AC 74 00 2F 00 0A
+            0D 37 20 49 75 EA 74 73 66 A0 65 65 20 EC 69 6C
+            65 EB 49 20 6D A7 F7 20 6B 61 EE 69 20 67 F0 75
+            00 2F 00 3A 0D 27 72 66 ED 6F 61 20 6C A0 6E 6F
+            20 E7 69 6E 68 E7 6D 74 72 E1 AC 65 00 00 70 80
+            58 00 35 00 44 0D F3 EF EB F5 E9 6F A0 A1 EF C4
+            F5 73 EF EB A1 E9 00 00 70 80 34 00 3D 00 45 0D
+            E5 76 A0 6E F3 61 F7 20 F2 6F E4 6C E3 20 E1 68
+            70 6D 6F E9 2E EE 00 2F 00 0A 0D 2D 6F C8 64 EE
+            20 E1 72 F4 69 E1 65 EE A0 64 F3 61 E8 20 F2 61
+            A0 64 F3 61 E5 20 E5 76 AC 72 00 00 70 80 40 00
+            35 00 54 0D 6D E9 20 E5 6F E6 20 F2 68 E3 6E E1
+            6F EB 73 A0 65 F4 A1 F7 00 00 70 80 16 00 37 00
+            45 0D 65 F6 F9 F2 EE 6F 2E E5 E6 A0 EC 69 20 EC
+            70 F5 EF A0 A0 6E 68 E3 EE E1 EF 6B 00 A1 70 80
+            2E 00 37 00 54 0D E5 E8 A0 EE F2 E7 F7 EF E5 A0
+            65 F6 A0 EE F4 F3 EF F2 E7 EE F2 E5 00 A1 70 80
+            1C 00 3F 00 53 0D F2 75 EF 72 EE 75 E5 64 20 64
+            79 E2 68 A0 73 E9 73 A0 F5 74 E5 64 F4 6E AE 73
+            00 2F 00 3A 0D 2F EF 48 64 6E 20 E1 61 F7 20 F3
+            20 E1 E1 68 F0 70 A0 79 E1 6D AC 6E 00 00 70 80
+            16 00 3F 00 49 0D 6D A0 64 E1 20 E5 74 E9 20 A1
+            27 C9 20 ED E8 F4 A0 65 F4 73 EF 72 E7 6E F3 65
+            2F 74 40 00 2F 00 E6 0D E7 69 F4 68 72 E5 69 A0
+            20 EE 68 F4 20 E5 6F F7 6C F2 A1 E4 00 00 70 80
+            22 00 4D 00 54 0D 75 F2 74 F3 6E E9 20 E7 69 E8
+            20 F3 69 E6 74 F3 2E F3 68 A0 20 E5 6F F7 2F EE
+            4C 00 3D 00 74 0D 65 E8 41 A0 65 ED 69 F2 61 E3
+            20 EE 72 C4 61 E5 2C ED 00 2F 00 3A 0D 2D 65 C8
+            63 A0 75 EF 64 EC 6E A0 74 EF 68 A0 6C EF 20 E4
+            61 E2 6B E3 00 2F 00 82 0D 1D 69 E8 20 F3 65 F4
+            72 E1 AC F3 00 00 70 80 88 00 3F 00 44 0D E9 F2
+            EB 6E 75 A0 A1 F0 00 2F 00 28 0D 2F 6F D4 E9 EE
+            E8 67 AE F4 E9 20 20 F4 F3 E9 E1 20 EC EC EF 20
+            20 EE E5 ED 00 A1 70 80 22 00 3D 00 41 0D 20 F4
+            E1 EC F4 73 A0 2E 65 E8 68 A0 E4 E1 E5 20 E5 76
+            79 F2 68 F4 EE E9 2F 67 10 00 2D 00 E8 0D A0 65
+            61 E8 20 E4 F2 E4 E1 65 E5 6D 20 E4 66 EF E1 A0
+            A0 73 A0 61 68 E3 6C E9 AC E4 00 00 70 80 3A 00
+            45 00 56 0D F3 61 20 74 65 F7 6C E1 E8 74 E1 20
+            64 6E 67 A0 6F EC F9 72 2F 2E 28 00 35 00 E1 0D
+            64 6E 66 A0 72 EF EF 20 E5 6E 62 20 69 F2 66 E5
+            ED 20 6D 6F 6E E5 2E F4 00 2F 00 10 0D 25 E8 74
+            A0 65 69 74 6C F4 20 E5 E6 6F F7 20 72 6F 64 EC
+            73 A7 E2 20 F3 65 2C 74 2C AC 00 A1 70 80 1C 00
+            4F 00 48 0D A0 61 61 68 68 A0 A1 61 CE 20 77 6F
+            49 A0 ED 27 74 20 65 E8 67 A0 E1 72 64 6E 00 2F
+            00 22 0D 3F 68 E3 ED 61 E9 70 6E 6F 2C AC A0 2C
+            6F 6E 20 F4 6F F4 ED 20 6E 65 69 F4 EE 6F 00 2F
+            00 22 0D 2F E8 74 20 65 6F ED F4 73 62 20 61 E5
+            74 F5 E6 69 6C 75 66 A0 E7 69 F4 68 72 65 00 2F
+            00 46 0D 1F 6E EF F4 20 65 68 70 A0 61 EC E5 6E
+            20 74 61 C5 F4 72 A1 68 00 00 70 80 0A 00 37 00
+            CE 0D A0 EF EE EF A0 E5 E1 E3 A0 EE E9 F2 E1 F6
+            A0 EC F9 ED E2 A0 E1 E5 F4 F5 AC F9 AC AC 00 A1
+            70 80 46 00 3F 00 42 0D E3 61 20 6B 74 E1 68 A0
+            F3 69 6D 20 6E E1 69 F3 EE 6F 2F 2E 16 00 2F 00
+            68 0D 20 E5 65 EB F0 65 20 73 69 E6 68 E7 E9 74
+            67 6E 65 A0 65 F6 F9 72 64 20 79 E1 00 AC 70 80
+            76 00 35 00 57 0D EF E8 F3 A7 6E A0 F8 E5 BF F4
+            00 A1 70 80 16 00 3D 00 59 0D F5 6F A0 72 EC 62
+            EF 6F A0 64 61 70 6E E9 73 F4 6D A0 20 F9 69 F6
+            F4 63 F2 6F 2F 79 5E 00 2D 00 E1 0D E2 20 E9 72
+            6C 6C 61 E9 74 EE 72 A0 64 E5 00 AC 70 80 22 00
+            3F 00 46 0D F2 6F 6F 20 65 EE 61 A0 A0 73 65 62
+            75 E1 69 F4 F5 66 20 6C 73 E1 49 A0 2F 2E 1C 00
+            2F 00 EF 0D 6C 6E 20 F9 63 F3 F2 61 65 6C 20 F4
+            6C E2 EF 6F 20 64 69 F7 6C EC E4 20 A1 6F 00 00
+            70 80 38 00 37 00 27 0D 68 D4 20 E5 6D C5 65 F0
+            6F F2 27 F2 2C AC 20 AC 6D C8 68 F0 00 AC 70 80
+            16 00 3F 00 49 0D F2 20 ED 65 ED 65 65 62 20 F2
+            68 F7 6E E5 C9 20 EF 20 E3 6E 20 65 61 E3 65 F2
+            2F E4 28 00 2F 00 61 0D 6F E2 F4 75 E8 20 EC 6F
+            69 64 67 EE 74 A0 69 E8 A0 73 E9 74 EC 74 AC 65
+            00 00 70 80 82 00 35 00 C2 0D F4 F5 EE A0 EF 80
+            AC F7 AC AC 00 80 70 80 7C 00 3D 00 48 0D A0 E5
+            EE 6B F7 E5 E9 20 AC F4 00 2F 00 2E 0D 2D E8 54
+            F4 E1 ED 20 EE E1 F7 20 F5 EF E4 6C F2 A0 F4 65
+            F2 F5 AC 6E AC AC 00 00 70 80 34 00 3F 00 57 0D
+            65 E8 A0 EE E5 68 E4 20 65 EF 2E F3 C9 A0 ED 20
+            F3 75 20 F4 65 E2 00 2F 00 16 0D 2F F6 E5 EE 65
+            73 A0 72 F4 EE EF E5 67 A0 72 68 F4 6E E1 C9 A0
+            E1 20 A0 6D 6F EE AC F7 00 00 70 80 28 00 3F 00
+            49 0D 6C A0 6F EF 20 EB 6F E6 F7 F2 F2 61 A0 64
+            EF 74 F4 20 E5 68 64 A0 79 E1 00 2F 00 4C 0D 2F
+            65 F7 63 A0 6E E1 E6 A0 E7 69 F4 68 E1 20 E1 67
+            EE 69 00 AC 70 80 34 00 2F 00 53 0D 6D EF 64 E5
+            79 E1 20 AE 6E EF 65 E3 61 A0 61 E7 6E E9 2C AC
+            A1 AC 00 00 70 80 1C 00 3F 00 4E 0D A0 6F EE 6F
+            A0 65 73 69 6C A0 66 E5 20 F4 EF 74 E9 20 F4 6E
+            F2 65 65 66 65 F2 00 2F 00 4C 0D 2F 69 F7 68 F4
+            ED 20 A0 79 E3 73 65 68 65 ED 6E A0 77 EF 00 AC
+            70 80 58 00 45 00 4B 0D E5 EE 6C E5 E1 A0 A0 F4
+            F9 6D E6 A0 65 E5 A1 F4 00 2F 00 4C 0D 35 E8 D4
+            A0 65 EF F7 6C F2 A0 E4 F3 E9 ED 20 EE E9 A1 65
+            2F A1 3A 00 25 00 C8 0D 20 E1 E1 E8 E8 A0 A0 61
+            E1 E8 68 A0 A0 E1 E1 E8 E8 20 A1 E1 00 A1 70 80
+            3A 00 45 00 46 0D EF 72 20 6D 68 F4 F4 61 64 20
+            79 E1 66 A0 F2 6F 61 77 64 F2 2F 2E 34 00 35 00
+            E1 0D EC 6C 6F 20 20 E6 F5 68 61 6D 69 EE 79 F4
+            F3 27 68 20 70 EF F3 65 00 2F 00 70 0D 25 E5 77
+            65 72 63 A0 F5 72 68 73 64 E5 00 AC 70 80 4C 00
+            3D 00 55 0D 64 6E 72 65 C2 20 73 69 6E 6F 73 27
+            72 A0 6C 75 2E 65 00 2F 00 2E 0D 2D E8 74 20 65
+            6F 77 EC 72 20 64 61 77 20 73 72 F7 70 61 65 70
+            A0 64 6E 69 00 2F 00 04 0D 1D 68 74 20 65 61 E4
+            6B 72 65 6E 73 F3 6F 20 20 66 EE 6F 20 65 61 6D
+            27 6E 20 F3 76 65 6C 69 00 AC 70 80 2E 00 3F 00
+            42 0D 73 E9 6E EF 20 AE 69 EB 67 EE EF A0 A0 66
+            E9 66 E8 67 E5 74 F3 72 2F AC 2E 00 2F 00 43 0D
+            6E E1 6E A0 20 EF 6E EF 20 E5 F4 F3 F0 6F E8 20
+        </patch>
+        <patch offset="0x180da">
+            ED 69 AC 2C BF 2C 00 A1 70 80 28 00 2F 00 42 0D
+            F3 E9 EE 6F A0 AE A0 49 61 E8 E5 F6 61 A0 F1 A0
+            E5 75 F4 F3 EF 69 AC EE 00 00 70 80 16 00 3F 00
+            49 0D F7 20 EC 69 A0 6C 65 74 6C EC 79 A0 75 EF
+            A0 2C E8 54 E5 72 A0 65 65 79 72 E1 2F F3 0A 00
+            2F 00 61 0D 6F E7 A0 2E F5 6F A0 72 F2 6F 61 67
+            69 EE 61 FA 69 F4 EE 6F F3 20 EE 65 A0 74 6F 79
+            2F F5 70 00 1F 00 6F 0D 74 F5 61 A0 A0 73 A0 61
+            F0 73 AC 79 00 00 70 80 34 00 37 00 49 0D EE 20
+            F6 65 F2 65 F4 20 6F 68 67 F5 74 E8 79 A0 75 EF
+            68 A0 E4 61 00 2F 00 58 0D 27 EF 6C F4 73 F9 20
+            75 6F 20 F2 65 ED 6F ED 79 F2 00 AC 70 80 40 00
+            2D 00 4E 0D 2C EF AC AC D4 20 E1 68 20 F4 F3 E9
+            E1 20 EC 20 65 E9 A1 A1 00 00 70 80 16 00 37 00
+            49 0D E8 A0 F6 61 20 E5 EF EE F2 20 61 E5 EF F3
+            A0 6E 6F F4 E8 A0 F2 61 20 ED EF F9 2F 75 52 00
+            27 00 EE 0D 77 EF A0 AC EF 59 20 F5 E1 ED A0 79
+            6F E7 AC AC 00 AC 70 80 16 00 37 00 57 0D 61 E8
+            20 F4 ED E1 C9 20 F3 20 F0 75 6F F0 65 F3 20 E4
+            EF F4 E4 20 AC 6F AC 2C 00 BF 70 80 88 00 37 00
+            45 0D E5 F6 F9 72 6E EF A1 E5 00 00 70 80 04 00
+            3F 00 4F 0D F2 75 ED 20 F3 69 E9 73 6E 6F 68 A0
+            73 E1 62 A0 65 E5 A0 6E EF 63 F0 6D E5 6C 65 74
+            2C E4 00 2F 00 6A 0D 2F 65 CC 27 F4 20 F3 EF 67
+            E8 20 ED 6F AC 65 00 00 70 80 8E 00 35 00 C2 0D
+            F4 F5 80 A0 AC C9 AC AC 00 80 70 80 22 00 46 00
+            59 0D 75 EF 20 F2 61 F0 74 F3 64 A0 65 EF 20 F3
+            6F EE 20 F4 61 ED 74 F4 72 E5 2F AC 10 00 36 00
+            CF 0D EC 6E A0 79 E8 77 F4 61 E3 20 ED 6F F3 65
+            EE 20 F8 65 A0 74 E1 6D F4 74 F2 65 21 F3 00 2F
+            00 22 0D 26 65 D7 61 A0 65 F2 61 A0 74 A0 61 E5
+            2E ED 61 A0 65 F2 77 A0 20 E5 6F EE BF F4 00 00
+            70 80 3A 00 37 00 45 0D 65 F6 F9 F2 EE 6F 2C E5
+            AC AC D4 20 E1 68 6B EE F9 A0 F5 6F 00 AC 70 80
+            1C 00 45 00 54 0D E5 68 77 20 72 E1 E9 72 72 6F
+            20 F3 E5 72 75 74 6E F2 E4 65 68 20 6D EF AE 65
+            00 2F 00 2E 0D 35 6F 74 74 A0 E5 68 72 69 68 A0
+            ED 6F 6C 65 6E E1 AE 64 77 20 65 E8 E5 72 00 2F
+            00 22 0D 25 68 74 69 E5 A0 72 6F 6C 65 F6 A0 64
+            6E 6F 73 E5 F7 20 69 61 65 F4 AC 64 AC 2C 00 00
+            70 80 4C 00 35 00 59 0D F5 6F E4 20 EF 72 E5 76
+            ED 20 A0 79 65 70 70 EF 65 EC 00 2F 00 46 0D 25
+            72 E6 6D EF 74 A0 65 E8 F2 69 E8 20 ED 6F EC 65
+            EE 61 A1 64 00 00 70 80 8E 00 2F 00 D7 0D F9 E8
+            80 AC AC AC A1 BF 00 80 70 80 3A 00 35 00 59 0D
+            75 EF 20 F2 E1 EC E4 6E E9 20 A0 73 65 E2 75 E1
+            E9 F4 F5 66 2F 6C 88 00 25 00 E1 0D E4 6E 72 A0
+            63 E9 AC E8 00 00 70 80 28 00 2F 00 42 0D 74 F5
+            6D A0 20 F9 E9 F4 E5 6D E9 20 A0 73 F4 61 61 A0
+            20 EE 6E E5 AC E4 00 00 70 80 04 00 35 00 54 0D
+            69 E8 20 F3 F3 E9 E9 20 AC 74 AC 2C 41 A0 66 A0
+            ED E1 EC 69 E1 69 A0 72 63 F3 6E E5 AC F4 00 00
+            70 80 16 00 3F 00 42 0D 6C E5 77 EF 68 A0 6D E9
+            6C A0 79 E1 61 A0 62 A0 72 E1 E5 F2 A0 6E E1 6C
+            E4 6E 2F 2C 04 00 2F 00 CE 0D A0 6F E9 73 EE 67
+            EF 20 A0 66 75 E8 61 ED 20 EE 69 EC 65 E6 72 A0
+            6D E5 69 E1 65 EE AC E4 00 00 70 80 16 00 3F 00
+            42 0D 74 F5 68 A0 20 E5 E5 E6 F4 6C E8 20 F3 69
+            73 A0 63 E1 65 F2 A0 E4 EC 62 EF 6F 2F 64 0A 00
+            2F 00 E2 0D 69 EF 69 EC 67 EE E4 A0 E5 65 A0 70
+            E9 77 68 F4 6E E9 68 A0 F3 E9 E8 20 E1 65 F4 72
+            00 AC 70 80 28 00 3D 00 49 0D 6C A7 20 EC 72 E2
+            6E E9 20 E7 E8 F4 F3 69 EC 20 EE 61 A0 64 E1 62
+            6B E3 00 2F 00 40 0D 2D 6F F4 6C A0 66 E9 20 E5
+            F4 E1 E1 20 EC 6C E3 20 F3 6F F3 74 00 AC 70 80
+            22 00 4D 00 4E 0D A0 6F EE 6F A0 65 68 73 6C E1
+            20 EC 76 E5 F2 65 E4 20 F3 69 72 67 63 E1 2F E5
+            28 00 3D 00 6D 0D 20 F9 E1 6C E4 6E E1 20 64 6E
+            70 A0 6F E5 6C F0 A0 65 E7 61 E9 61 21 6E 00 2F
+            00 2E 0D 2D 20 C9 77 F3 61 E5 A0 72 F4 69 EF 20
+            20 6E 79 ED 74 A0 69 F2 E5 62 F3 27 00 2F 00 5E
+            0D 1D EF 68 6F 6E 20 F2 6E E1 20 E4 EC 62 EF 6F
+            A1 64 00 00 70 80 70 00 2F 00 D9 0D F5 EF 80 A7
+            E5 F2 80 A0 F2 E7 80 E5 F4 E1 80 A1 00 00 70 80
+            10 00 2F 00 59 0D F5 6F 20 72 6B F3 EC 69 20 6C
+            73 E9 F4 20 65 68 72 A0 E1 65 20 6C 68 F4 EE 69
+            A1 67 00 00 70 80 34 00 37 00 4E 0D 2C EF AC AC
+            C9 20 75 A0 E4 EE F2 65 74 F3 EE E1 A0 64 6F EE
+            AC F7 00 2F 00 22 0D 27 E8 57 F4 61 49 A0 F7 A0
+            EE 61 20 F4 F3 E9 EE 20 74 EF E1 A0 F4 63 6E E9
+            AC E7 00 00 70 80 22 00 37 00 57 0D E1 68 A0 74
+            F2 61 A0 65 EF 79 A0 75 E1 73 E9 79 67 6E 20 BF
+            20 C9 61 E3 2F EE 28 00 27 00 70 0D 79 E1 61 A0
+            79 EE 61 A0 F0 70 E1 65 E1 72 E3 6E A0 65 E5 66
+            AC 65 AC 2C 00 00 70 80 1C 00 5D 00 48 0D 6E EF
+            20 E7 6F CB 67 EE 73 A7 74 A0 70 EF 61 A0 74 E3
+            6F E9 20 EE 74 F3 F2 E1 00 2F 00 28 0D 4D E1 76
+            E9 6E E8 73 E4 65 E6 20 EF 72 A0 6D E8 74 A0 65
+            E3 73 E5 72 EE 65 00 AC 70 80 10 00 4F 00 54 0D
+            E5 77 74 6E 20 F9 E5 79 72 61 20 F3 E1 68 65 76
+            6E A0 F7 6F 70 20 73 E1 E5 73 AC 64 00 00 70 80
+            16 00 45 00 54 0D E4 6F 79 61 20 AE EC 46 69 79
+            67 EE C8 20 61 65 65 F6 20 EE F5 4B 67 6E 46 A0
+            2F 75 22 00 35 00 E8 0D 73 61 74 A0 F2 68 E5 65
+            6D 20 6C E9 E9 6C 6E 6F 73 A0 F5 74 65 64 74 EE
+            2F F3 58 00 25 00 61 0D EF 72 6E 75 20 E4 E8 74
+            20 65 6F F7 EC 72 AC 64 00 00 70 80 04 00 47 00
+            41 0D A0 74 68 74 20 E5 EF 6D 75 6E 65 ED F4 6E
+            74 20 20 EF F4 69 20 73 6F E6 EE 75 65 64 2E F2
+            00 2F 00 0A 0D 37 F4 73 64 75 6E E5 F3 74 73 20
+            69 F4 6C EC E7 20 74 61 65 E8 A0 72 6F 74 74 A0
+            E1 72 6E 69 00 2F 00 2E 0D 27 72 E6 ED 6F 65 20
+            72 E1 F9 6C 65 20 63 E1 A0 68 6F 6D 6E F2 EE 69
+            AC 67 00 00 70 80 20 00 45 00 27 0D E5 44 E1 6D
+            64 6E 6D A0 72 EF 20 E5 E6 6F F9 20 75 6F 73 F2
+            6C E5 2C E6 2F 27 16 00 35 00 D2 0D F6 65 72 65
+            64 E5 62 A0 20 F9 EC 61 A0 6C 69 68 20 F3 74 F3
+            64 F5 EE 65 F3 74 2F 2E 28 00 25 00 74 0D 65 E8
+            72 E9 6D A0 F3 61 E5 74 27 72 20 F3 61 EE 65 ED
+            E9 20 AC 73 AC 2C 00 00 70 80 40 00 47 00 49 0D
+            E7 20 74 6F 69 A0 A1 74 54 20 69 E8 A0 73 F3 69
+            69 20 21 F4 00 2F 00 28 0D 37 EF 47 20 74 68 F4
+            A0 65 77 74 2D EF 6E E9 EF 2D 65 6E 72 A0 F9 68
+            68 74 2F ED 3A 00 27 00 49 0D F6 27 A0 65 65 62
+            6E E5 EC 20 6F 6F 69 EB E7 6E 66 20 72 EF 00 A1
+            70 80 70 00 3D 00 54 0D E9 E8 A0 F3 75 F3 E7 F2
+            EE E9 2E E7 00 2F 00 52 0D 2D E8 F7 F4 E9 2D E5
+            EF E8 A0 F4 65 E2 F4 E1 AC AC A1 AC 00 00 70 80
+            64 00 35 00 49 0D E3 A0 EE 61 66 A0 E5 E5 A0 6C
+            74 E9 A1 A1 00 00 70 80 46 00 45 00 48 0D F3 69
+            E4 20 6E 61 65 E3 61 A0 64 EE F2 20 F9 68 68 74
+            2F ED 16 00 35 00 67 0D 76 E1 20 E5 EF 79 EE 75
+            20 67 65 F0 70 EF 65 EC E5 20 E5 76 79 72 68 F7
+            72 E5 2F E5 4C 00 25 00 61 0D E2 20 E1 72 64 6E
+            6E AD 77 E5 74 A0 F2 68 EC 69 AC 6C 00 00 70 80
+            28 00 3F 00 54 0D 69 E8 A0 F3 E5 6E 20 F7 EF F3
+            E7 6E 69 A0 A0 F3 E1 6A 6D ED EE E9 A1 27 00 2F
+            00 16 0D 2F 20 C9 E5 E6 EC 65 6C A0 EB E9 A0 65
+            20 C9 E9 ED E8 67 20 F4 EF EC E5 73 69 A0 A1 F4
+            00 00 70 80 40 00 3F 00 54 0D E5 E8 F3 20 61 F4
+            E9 E4 ED 75 E9 A0 A0 73 61 F0 EB E3 E4 65 00 2F
+            00 52 0D 2F 68 F7 F2 E5 76 E5 F2 E5 E8 20 20 E5
+            EC F0 F9 61 AC F3 00 00 70 80 46 00 37 00 44 0D
+            E5 E5 E5 E5 A0 E5 E1 CA 79 F9 F9 F9 F9 F9 F9 F9
+            A1 F9 00 A1 70 80 4C 00 2F 00 49 0D A0 74 F3 69
+            E1 20 F2 20 E1 65 A0 6C E9 66 E8 67 AC 74 00 00
+            70 80 52 00 35 00 42 0D 63 E5 F5 E1 E5 73 C9 20
+            63 A0 6E E1 F4 A0 EB 61 2F E5 52 00 25 00 77 0D
+            61 E8 E5 F4 E5 76 A0 72 20 C9 61 F7 F4 EE AC 2C
+            00 AC 70 80 3A 00 37 00 47 0D A0 EF E5 73 A0 E5
+            EF 66 20 F2 EF F9 72 F5 E5 F3 66 EC AC AC 2F 2C
+            6A 00 27 00 F9 0D F5 EF A0 72 6F E8 E5 ED 61 EC
+            E4 EE 00 AC 70 80 1C 00 37 00 48 0D 77 EF E1 A0
+            EF 62 74 F5 69 A0 BF F4 D7 20 6C E9 20 EC EF F9
+            A0 75 74 F3 72 E1 00 2F 00 5E 0D 27 EE E9 ED 20
+            20 F9 65 EE F4 F8 E6 20 6C E9 BF ED 00 00 70 80
+            1C 00 2F 00 48 0D 68 AD F9 E5 A0 21 68 D7 72 E5
+            A0 E5 F2 61 20 E5 6F F9 A0 F5 EF 67 6E E9 BF E7
+            00 00 70 80 22 00 2F 00 59 0D 75 EF EB A0 EF 6E
+            20 F7 F9 ED F0 20 73 E1 AC F4 AC 2C 52 A0 E7 E9
+            F4 68 00 BF 70 80 0A 00 3D 00 48 0D F9 E5 20 AE
+            EF F9 20 F5 E1 E8 65 F6 E1 A0 70 A0 E5 F2 74 F4
+            A0 F9 69 E7 EC F2 2C AC 2F AC 9A 00 2D 00 D7 0D
+            61 E8 A1 ED 00 A1 70 80 3A 00 3F 00 54 0D F5 EF
+            E8 E3 ED A0 A0 F9 E5 EE 20 F7 EF E2 E6 F9 E9 F2
+            EE E5 2F E4 1C 00 2F 00 E1 0D 64 EE F9 A0 F5 EF
+            F7 A0 EC E9 A0 EC 6E E1 F7 F3 F2 E5 F4 A0 A0 EF
+            E5 ED A1 A1 00 00 70 80 7C 00 35 00 C5 0D E5 E5
+            EB E5 A0 A1 F5 D2 A1 EE 00 80 70 80 4C 00 3F 00
+            43 0D ED EF A0 E5 EE EF 20 AE E5 EC A0 F4 F3 F5
+            E7 A0 A1 6F 00 2F 00 64 0D 2F F5 C8 BF E8 A0 A1
+            AD 4F EB EF F9 E1 AC AC 00 AC 70 80 1C 00 45 00
+            48 0D 79 E5 A0 AE E8 77 20 EF E8 F4 A0 65 65 E8
+            EC EC E1 20 65 F2 79 A0 F5 EF A1 3F 00 2F 00 0A
+            0D 35 20 C1 EF F7 E1 6D 20 EE E1 E3 E5 6D 68 A0
+            72 E5 A0 E5 EC 61 20 EC EC E1 EE 6F 2C E5 AC AC
+            00 2F 00 9A 0D 25 E8 57 6D E1 A1 A1 00 00 70 80
+            58 00 47 00 49 0D E1 A0 A0 6D 20 E1 E5 E4 E5 74
+            F4 E3 F6 69 21 E5 00 2F 00 0A 0D 37 EF D9 F2 75
+            63 A0 E9 F2 65 ED A0 F3 E1 68 65 F6 E2 A0 E5 65
+            A0 EE F8 65 6F F0 E5 F3 AC 64 00 2F 00 52 0D 27
+            6F CE A0 F7 6F E3 E5 ED F1 20 69 F5 F4 E5 F9 6C
+            A1 A1 00 00 60 84 46 00 B5 00 54 0D F5 EF 6E F2
+            ED E1 EE E5 A0 74 E1 C2 74 F4 E5 EC E9 A0 2F 73
+            46 00 A5 00 E1 0D A0 EE AD 38 EC F0 79 E1 F2 E5
+            EB A0 EF 6E EB E3 75 EF 2F F4 58 00 95 00 EF 0D
+            20 EE EF E6 F2 F5 ED 20 EE EF 74 E9 F2 EF AC F3
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            60 84 46 00 B4 00 45 0D E3 E1 A0 68 61 E7 E5 ED
+            A0 3A 20 B3 E1 ED E3 74 65 E8 2F F3 4C 00 A4 00
+            E1 0D E1 67 6E E9 F4 F3 6E A0 F7 E5 F2 20 76 E9
+            EC E1 AC 73 00 2F 00 58 0D 94 61 D2 EB EE A0 73
+            73 B1 A0 F4 EF 74 38 A0 E8 F4 00 AC 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 60 84 52 00 B0 00 4F 0D 65 EE
+            E6 A0 F3 61 A0 74 6F F2 EE F5 A0 64 E5 70 2F F2
+            46 00 A0 00 6D 0D F4 E1 E8 63 A0 2C 63 D3 F2 EF
+            A0 65 E5 64 69 E3 65 E4 2F F3 46 00 90 00 F4 0D
+            E5 69 20 F3 6E E1 A0 E4 EF 64 62 F5 65 EC CB A0
+            F3 4F 00 AC 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 60 04 20 00 D1 00 0D 00
+            88 89 6D 81 89 89 05 8A D6 8A 88 89 FF FF 68 00
+            D0 00 0D 00 3F 81 FF FF 74 00 D1 00 0D 00 CA EF
+            88 89 8B 8A FF FF 98 00 D0 00 0D 00 C4 81 C3 81
+            A1 81 93 81 06 00 A0 81 E3 EF 80 81 A8 81 10 00
+            FF FF 20 00 C1 00 0D 00 01 89 6D 81 88 89 78 89
+            32 00 D6 8A E6 EF FF FF 74 00 C0 00 0D 00 94 81
+            A3 81 90 81 B3 81 B2 81 A3 81 B6 81 90 81 92 81
+            86 81 92 81 06 00 A0 81 12 00 00 00 60 04 20 00
+            D0 00 0D 00 80 81 84 81 83 81 C0 EF A2 81 89 81
+            A8 81 FF FF 74 00 D1 00 0D 00 01 89 6D 81 88 89
+            FF FF 98 00 D0 00 0D 00 94 81 85 81 10 00 FF FF
+            BC 00 D1 00 0D 00 01 89 6D 81 88 89 89 89 D6 8A
+            CA EF 6D 81 FF FF 20 00 C0 00 0D 00 C0 EF A3 81
+            B1 81 88 81 B8 81 B3 81 90 81 86 81 A2 81 CE 81
+            B7 EF FF FF A4 00 C1 00 0D 00 7D 81 FF FF B0 00
+            C0 00 0D 00 BE EF C0 82 12 00 FF FF 20 00 B0 00
+            0D 00 9F 82 B6 EE C4 81 B5 EE 3C 82 94 81 95 81
+            06 00 A0 81 D1 EF 92 81 B3 81 90 81 86 81 A2 81
+            12 00 00 00 60 84 58 00 B1 00 41 0D 74 E6 72 E5
+            E5 A0 E3 61 A0 68 E1 6D 63 F4 2E E8 00 2F 00 46
+            0D A1 68 E3 EE E1 E5 67 F3 20 E1 65 73 F4 74 A0
+            20 EF E1 E6 E5 63 00 2F 00 4C 0D 91 EF 79 F2 75
+            6E A0 78 E5 20 F4 F0 EF EF 70 E5 6E F4 6E 00 AC
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 04
+            20 00 D0 00 0D 00 C1 81 B8 81 C0 EF FF FF 44 00
+            D1 00 0D 00 01 89 6D 81 88 89 78 89 32 00 D6 8A
+            E6 EF FF FF 98 00 D0 00 0D 00 9F 82 B6 EE E3 EF
+            A2 81 12 00 00 00 60 04 20 00 D0 00 0D 00 C1 81
+            C4 81 C7 81 A0 81 94 81 10 00 A3 81 C1 EF 94 81
+            80 81 84 81 83 81 C0 EF FF FF BC 00 D1 00 0D 00
+            DC EF A4 8A 01 88 FF FF E0 00 D0 00 0D 00 A2 81
+            A8 81 F0 EF 92 81 06 00 FF FF 20 00 C0 00 0D 00
+            B9 81 6E 82 B0 81 B3 81 A1 81 B8 81 86 81 A2 81
+            12 00 FF FF 20 00 B0 00 0D 00 92 81 B6 81 82 81
+            B8 81 83 81 FF FF 5C 00 B1 00 0D 00 01 89 6D 81
+            88 89 89 89 D6 8A CA EF 6D 81 FF FF B0 00 B0 00
+            0D 00 94 81 A0 81 A3 81 0A 00 B3 81 A1 81 E0 EF
+            82 81 90 81 12 00 00 00 60 04 20 00 D0 00 0D 00
+            36 00 C1 81 C4 81 86 81 86 81 C0 81 A4 82 93 81
+            A1 81 E0 EF 82 81 90 81 38 00 C3 81 E3 EF 83 81
+            AF 82 29 83 85 81 10 00 FF FF 20 00 C1 00 0D 00
+            01 89 6D 81 88 89 FF FF 44 00 C0 00 0D 00 C4 81
+            90 81 E4 EF A0 81 85 81 80 81 98 81 86 81 B2 81
+            C9 81 12 00 00 00 60 04 20 00 D0 00 0D 00 B7 EF
+            FF FF 2C 00 D1 00 0D 00 D8 EF 6D 81 CC 89 FF FF
+            50 00 D0 00 0D 00 EE 84 10 00 FF FF 68 00 D1 00
+            0D 00 01 89 6D 81 88 89 78 89 32 00 D6 8A E6 EF
+            FF FF BC 00 D0 00 0D 00 85 81 B8 EF FF FF D4 00
+            CF 00 0D 00 D8 82 FF FF E0 00 D0 00 0D 00 80 81
+            98 81 86 81 A2 81 12 00 FF FF 20 00 C0 00 0D 00
+            F8 88 D6 8A FF FF 38 00 BF 00 0D 00 DB EF FF FF
+            44 00 C0 00 0D 00 1C 00 6D 81 45 89 DC EF A4 8A
+            01 88 07 8A 6D 81 C0 EF 86 81 D1 EF 0A 00 B3 81
+            90 81 A8 81 AF 82 29 83 85 81 10 00 FF FF 20 00
+            B0 00 0D 00 5F 85 C4 81 FF FF 38 00 B1 00 0D 00
+        </patch>
+        <patch offset="0x190da">
+            01 89 6D 81 88 89 FF FF 20 00 B0 00 0D 00 94 81
+            A2 81 89 81 88 81 84 81 90 81 C7 81 A0 81 C4 EF
+            C8 EA 67 85 A1 81 E0 EF 82 81 90 81 12 00 00 00
+            60 04 20 00 D0 00 0D 00 89 81 83 81 92 81 85 81
+            A9 81 89 81 83 81 98 81 E3 EF A2 81 00 00 70 80
+            9E 00 2D 00 AC 0D AC AC A1 80 80 A1 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00
+        </patch>
+        <patch offset="0x19c60">
+            78 01 BE 01 12 02 5E 02 9A 02 C0 02 FA 02 3E 03
+            74 03 C8 03 00 04 34 04 88 04 B8 04 EE 04 30 05
+            72 05 C4 05 22 06 52 06 A2 06 F0 06 22 07 60 07
+            7E 07 BA 07 D2 07 E4 07 20 08 52 08 8E 08 CC 08
+            F0 08 14 09 54 09 92 09 CA 09 00 0A 32 0A 6A 0A
+            B4 0A F6 0A 44 0B A0 0B FE 0B 40 0C 7E 0C E8 0C
+            48 0D 96 0D DA 0D 18 0E 54 0E 72 0E B4 0E D8 0E
+            1C 0F 7C 0F B8 0F F2 0F 36 10 8E 10 8E 10 8E 10
+            8E 10 8E 10 8E 10 8E 10 8E 10 8E 10 8E 10 8E 10
+            E0 10 2C 11 7C 11 B8 11 FE 11 48 12 9E 12 E0 12
+            24 13 54 13 A0 13 C6 13 F4 13 40 14 70 14 86 14
+            C4 14 08 15 48 15 86 15 D8 15 18 16 3E 16 B0 16
+            16 17 54 17 84 17 AA 17 EA 17 20 18 60 18 AC 18
+            F6 18 3A 19 72 19 B4 19 EE 19 2E 1A 88 1A BE 1A
+            00 1B 44 1B 88 1B D2 1B 5A 1C 9A 1C C8 1C 00 1D
+            46 1D 6C 1D B6 1D EA 1D 1C 1E 60 1E B2 1E E8 1E
+            4A 1F A2 1F DA 1F 1E 20 6A 20 AA 20 E4 20 22 21
+            7E 21 CC 21 C0 80 2E 00 48 00 49 0D EE 20 76 65
+            72 E5 ED 20 F3 69 20 73 6E E1 EF 20 E5 70 69 6E
+            67 EE 2F 2C 10 00 38 00 D9 0D F5 6F 6C 20 61 E5
+            E5 76 F9 20 75 6F 73 F2 EC 65 20 66 69 F7 65 E4
+            EF 20 65 70 2C EE 00 2F 00 28 0D 28 6F D9 A0 75
+            6F 64 27 EE 20 F4 F4 73 6E 61 20 E4 20 E1 E8 63
+            6E 61 65 E3 00 A1 C0 80 22 00 40 00 4F 0D AE 68
+            E7 20 E5 72 F4 61 E7 20 61 75 64 F2 61 E9 20 EE
+            70 F3 72 E9 F4 69 2F 2E 10 00 30 00 E7 0D E1 72
+            F4 6E ED 20 20 65 74 F3 6C E9 20 EC 72 E7 61 E5
+            E5 74 A0 72 EF 70 E5 77 A1 72 00 00 C0 80 10 00
+            48 00 4D 0D 20 F9 72 E1 73 ED 63 A0 6E E1 73 A0
+            61 EE 20 F0 72 E7 61 E5 20 F4 72 F4 65 E5 2C F3
+            00 2F 00 82 0D 38 65 CC F6 E1 A0 65 EF 6E AE 77
+            00 2F 00 28 0D 28 F2 6F C9 20 EC 27 A0 6C F2 62
+            E1 65 A0 6B EF 79 A0 75 EE 69 F4 20 EF 77 00 A1
+            C0 80 58 00 48 00 57 0D 79 E8 64 A0 20 EF 6F F9
+            20 F5 69 E6 68 E7 3F F4 00 2F 00 40 0D 38 E9 D7
+            E8 74 F5 6F A0 74 F2 74 E5 75 F2 20 F3 65 EC 6F
+            E5 76 2F AE 58 00 28 00 79 0D 75 EF 6C A7 20 EC
+            65 EE 65 F6 20 F2 69 F7 A1 EE 00 00 C0 80 16 00
+            40 00 59 0D F5 6F ED 20 F3 75 A0 74 E5 64 65 66
+            74 E1 6D A0 20 F9 68 D3 72 EF F5 79 E5 6B 2F 6E
+            52 00 30 00 F4 0D A0 6F F4 73 6E 61 20 E4 20 E1
+            68 E3 6E E1 65 E3 00 A1 C0 80 10 00 38 00 45 0D
+            73 E1 65 E9 20 F2 68 F4 EE E1 ED 20 F2 6F E9 6E
+            E7 6E 70 A0 61 F2 74 E3 63 E9 A1 E5 00 00 C0 80
+            40 00 40 00 57 0D F4 69 A0 68 EF 6D E5 76 A0 73
+            E9 6C E5 6B F4 20 E1 68 AE 74 00 2F 00 34 0D 30
+            6F 79 27 F5 6C EC 6E A0 76 E5 72 E5 64 A0 66 E5
+            61 E5 20 F4 65 ED 00 A1 C0 80 0A 00 40 00 48 0D
+            E8 65 A0 21 6F 59 27 F5 65 F2 EE 20 F7 6F 65 68
+            65 F2 6E A0 E1 65 A0 72 E5 72 64 61 2F F9 2E 00
+            30 00 74 0D 20 EF E9 70 EB 63 61 20 66 A0 67 E9
+            F4 68 F7 20 74 69 20 E8 65 ED 00 A1 C0 80 3A 00
+            40 00 41 0D 74 F4 E3 E1 A0 6B E5 6D 69 A0 A0 E6
+            EF 79 A0 75 61 E4 65 F2 2F A1 58 00 30 00 C9 0D
+            F7 20 6C E9 20 EC F2 E3 F3 75 A0 68 6F F9 A1 F5
+            00 00 C0 80 58 00 48 00 48 0D F0 6D AC 68 C9 20
+            A0 6E E8 74 20 65 6E E5 2E E4 00 2F 00 34 0D 38
+            6F F9 27 F5 65 F2 6E A0 A0 6F E1 6D E3 74 A0 68
+            EF 66 A0 72 65 6D 2F AC 34 00 28 00 47 0D 20 EF
+            61 E2 6B E3 61 A0 64 EE F3 20 E1 74 F4 72 EF 20
+            E5 76 A1 72 00 00 C0 80 58 00 40 00 49 0D F4 20
+            E1 72 EE 69 E4 65 ED 20 A0 79 EF 62 F9 64 00 2F
+            00 2E 0D 30 E1 66 A0 72 E1 68 E4 72 F2 65 F4 20
+            E1 68 A0 6E EF 79 A0 75 E9 64 A1 64 00 00 C0 80
+            5E 00 40 00 4E 0D F7 6F F9 20 F5 6F 6B 20 6F EE
+            20 F7 6F E8 2F 77 40 00 30 00 E6 0D E1 65 F3 72
+            6D 6F 20 E5 6F D9 61 E7 E3 20 EE 61 E2 20 A1 65
+            00 00 C0 80 28 00 48 00 48 0D 68 E5 68 A0 E8 E5
+            AC 2C A0 2C 6F D9 20 F5 6F E4 A7 EE A0 74 F6 65
+            6E E5 00 2F 00 58 0D 38 6F E3 E5 ED E3 20 EF 6C
+            E5 73 74 A0 20 EF E5 ED 2F 21 40 00 28 00 C8 0D
+            A0 61 61 E8 68 A0 20 E1 E1 E8 E8 20 A0 61 61 E8
+            68 A0 A1 E1 00 00 C0 80 5E 00 40 00 59 0D 75 EF
+            72 A7 20 E5 6F F4 A0 EF E5 77 EB 61 2F 21 58 00
+            30 00 D9 0D F5 6F ED 20 6B E1 20 E5 65 ED 79 A0
+            77 E1 A1 EE 00 00 C0 80 28 00 40 00 4D 0D 20 F9
+            E9 E6 F4 73 A0 73 61 E8 E5 F6 F9 20 F5 6F 20 F2
+            69 E6 F4 EC F9 68 00 2F 00 6A 0D 30 6C E2 6F EF
+            A0 E4 EE 6F F4 20 65 E8 AC ED 00 00 C0 80 34 00
+            40 00 48 0D E8 65 E8 20 E8 65 68 20 68 E5 2C AC
+            20 AC E1 48 E4 6E EF 73 65 6D 00 2F 00 16 0D 30
+            69 E6 68 E7 65 F4 F3 72 EE 20 F6 65 72 65 6C A0
+            73 EF 20 E5 E1 62 F4 74 E5 6C AC 73 00 00 C0 80
+            34 00 40 00 49 0D E8 20 F6 61 A0 65 EF 6C F4 73
+            E5 20 E5 76 F9 72 E8 74 EE 69 AC 67 00 2F 00 16
+            0D 30 A0 49 E1 68 E5 76 EE 20 F4 6F E9 68 E7 6E
+            EC 20 E6 65 A0 74 EF 74 E6 20 E1 65 AC 72 00 00
+            C0 80 52 00 48 00 4D 0D A0 79 EF 62 F9 64 E9 20
+            A0 73 EF 74 E7 75 E5 68 2F 72 58 00 38 00 F4 0D
+            E1 68 A0 6E F4 73 E5 65 A0 6C F2 61 6F 6D 2C F2
+            00 2F 00 1C 0D 28 6F D9 72 F5 61 A0 74 F4 63 E1
+            73 EB 63 A0 6E E1 74 A7 6D A0 76 EF 20 E5 65 ED
+            00 A1 C0 80 28 00 48 00 49 0D E6 20 E7 69 74 68
+            66 A0 72 EF 6E A0 E9 65 E8 74 72 65 61 A0 67 EE
+            72 E5 00 2F 00 1C 0D 38 EF 6E A0 72 6F 73 72 F2
+            77 EF 20 AC F9 4D F3 20 E3 61 65 72 20 E4 6C E2
+            EF 6F 2F 64 3A 00 28 00 E7 0D E9 75 65 64 20 F3
+            65 ED E9 20 F4 6E A0 6F 61 62 74 F4 65 EC 00 A1
+            C0 80 2E 00 40 00 41 0D F7 A0 E3 69 65 EB A0 E4
+            E5 68 72 E1 A0 F4 E1 63 20 EE E5 EE E5 76 2F F2
+            82 00 30 00 64 0D E6 E5 E1 65 20 F4 E5 ED 00 A1
+            C0 80 10 00 48 00 54 0D 69 E8 20 F3 75 F3 E7 F2
+            EE 69 A0 67 EF 70 E5 77 20 F2 6F F7 27 EE 20 F4
+            E1 E6 E5 64 00 2F 00 64 0D 38 EE 75 E9 74 20 EC
+            20 C9 65 F2 6C E3 E9 E1 2F 6D 64 00 28 00 ED 0D
+            A0 79 E1 73 F2 63 64 E5 6C A0 6E E1 A1 E4 00 00
+            C0 80 3A 00 48 00 49 0D E6 20 67 69 74 E8 F7 20
+            74 69 20 E8 E8 74 20 65 72 F0 E4 69 2F 65 46 00
+            38 00 6F 0D 20 E6 F9 6D F7 20 72 61 69 F2 F2 6F
+            74 20 69 F2 E5 62 2F 2C 5E 00 28 00 49 0D 77 A0
+            EC 69 20 6C 6F EE A0 74 6F 6C 65 F3 00 A1 C0 80
+            40 00 40 00 47 0D F4 65 79 20 75 EF A0 72 63 61
+            20 F4 6F F4 E5 67 68 74 72 E5 00 2F 00 64 0D 30
+            EE 61 A0 64 74 73 72 E1 A0 74 76 6F 72 E5 00 A1
+            C0 80 34 00 40 00 57 0D A0 65 65 77 65 F2 E5 20
+            65 76 6C EE 20 F9 E1 6D 63 74 65 E8 AE 64 00 2F
+            00 2E 0D 30 F5 62 20 74 75 EC EB 63 77 20 73 E1
+            6F A0 A0 6E 79 6D 73 A0 E4 69 A1 65 00 00 C0 80
+            3A 00 38 00 4B 0D EE 75 A0 67 F5 66 E9 20 A0 73
+            6E 69 69 F6 63 EE 62 E9 65 EC 00 A1 C0 80 58 00
+            40 00 57 0D 61 68 20 F4 EF 64 79 20 75 EF F4 20
+            69 68 EB 6E 00 2F 00 16 0D 30 66 6F 6D A0 A0 79
+            61 72 6F FA AD 72 68 73 F2 61 20 70 65 F4 E8 63
+            69 6E 75 F1 BF 65 00 00 C0 80 5E 00 38 00 54 0D
+            E1 68 A0 74 E5 73 74 74 65 EC 20 F3 74 E9 00 A1
+            C0 80 88 00 38 00 D9 0D F5 EF EC A0 F3 EF A1 E5
+            00 00 C0 80 28 00 40 00 54 0D 61 E8 20 F4 61 F7
+            20 F3 6F F9 72 F5 66 A0 6C F5 20 EC 6F F0 65 F7
+            3F F2 00 2F 00 46 0D 30 6F C4 27 EE 20 F4 61 ED
+            65 EB 6D A0 20 E5 61 EC 67 F5 A1 E8 00 00 C0 80
+            5E 00 40 00 59 0D 75 EF E1 A0 E5 72 27 EE A0 F4
+            E5 77 EB 61 2F AC 46 00 30 00 49 0D ED A7 EA 20
+            73 F5 20 F4 EF F4 A0 6F 74 F3 EF F2 E7 6E 00 A1
+            C0 80 1C 00 40 00 4E 0D 77 EF 79 A0 75 EF 66 A0
+            6E E9 6C E1 F9 EC F3 20 E5 65 E9 20 BA 74 C9 20
+            ED 27 00 2F 00 52 0D 30 A0 61 69 E6 68 E7 69 F4
+            67 EE 67 A0 6E E5 75 E9 A1 F3 00 00 C0 80 3A 00
+            40 00 44 0D EE 6F F4 27 F4 20 EB 61 A0 65 F4 69
+            F3 20 A0 6F E1 68 E4 72 2F 2C 22 00 30 00 CD 0D
+            20 79 69 F7 20 EE 61 F7 20 F3 65 EE 65 F6 20 F2
+            6E E9 64 A0 75 EF 74 E2 00 A1 C0 80 1C 00 38 00
+            49 0D 6C A7 A0 EC E5 6C 20 F4 6F F9 A0 F5 E6 6F
+            20 E6 6F E6 A0 F2 EF 74 61 E4 A1 F9 00 00 C0 80
+            16 00 38 00 42 0D 61 F2 6F F6 A0 A1 E8 57 F4 61
+            E1 20 67 A0 65 F2 74 E1 E6 A0 E5 65 E9 6C E7 6E
+            00 A1 C0 80 22 00 40 00 48 0D 79 E5 20 AE 6F E7
+            EE E9 A0 67 EF 74 E2 20 E4 65 73 A0 20 EF 6F F3
+            EE EF 2F 3F 2E 00 30 00 D7 0D E5 68 E5 72 F3 27
+            74 A0 65 E8 66 A0 6E F5 E9 A0 A0 6E E8 74 F4 61
+            00 BF C0 80 46 00 40 00 45 0D 65 F6 20 EE 20 C9
+            61 ED A0 F9 E1 68 E5 76 E7 20 EE 6F 2F E5 1C 00
+            30 00 61 0D 6C A0 74 E9 6C F4 A0 E5 EF 74 A0 6F
+            E1 66 A0 72 68 F4 73 E9 74 A0 6D E9 AC E5 00 00
+            C0 80 70 00 40 00 48 0D 79 E5 A0 AE EF 63 65 ED
+            6F A0 A1 EE 00 2F 00 16 0D 30 A7 49 6C EC E4 A0
+            EE 61 E5 63 77 A0 F4 E9 A0 68 6F F9 20 F5 EE E1
+            F4 79 6D E9 A1 E5 00 00 C0 80 28 00 40 00 48 0D
+            F9 E5 A0 2E E9 E4 A0 64 E8 F4 F4 61 E6 A0 E5 69
+            E3 F2 A0 65 E5 E2 F4 61 00 2F 00 6A 0D 30 EE EB
+            E3 6F A0 EB EF 79 A0 F5 F5 6F BF F4 00 00 C0 80
+            3A 00 40 00 53 0D 61 E8 EC EC C9 20 73 A0 EE E9
+            A0 67 20 E1 E5 F2 F5 71 65 E9 2F ED 70 00 30 00
+            EA 0D F3 75 20 F4 EF E6 A0 72 6F F9 BF F5 00 00
+            C0 80 64 00 40 00 59 0D 75 6F 20 F2 72 70 62 EF
+            65 6C 20 ED F3 69 00 2F 00 22 0D 30 6F 79 A0 75
+            6F 64 A7 6E 20 74 E1 68 65 76 61 A0 79 6E 72 A0
+            79 68 68 F4 A1 6D 00 00 C0 80 46 00 48 00 54 0D
+            61 E8 A0 F4 E1 77 A0 73 72 F0 74 E5 F9 F4 E6 20
+            EE 75 2F AC 2E 00 38 00 43 0D 6D EF A0 E5 EC 70
+            F9 61 61 A0 61 E7 EE E9 E1 20 F9 6E 69 F4 65 ED
+            2F A1 88 00 28 00 C8 0D A0 61 E1 68 68 A0 A1 E1
+            00 00 C0 80 16 00 40 00 59 0D 75 EF A0 F2 F4 61
+            61 F4 6B E3 A0 F3 E1 68 20 E4 A0 E1 EF 68 A0 74
+            65 E2 F4 E1 2F 21 2E 00 30 00 D7 0D 6C E9 20 EC
+            EF F9 A0 75 69 E6 E8 E7 A0 74 E5 6D 61 A0 E1 E7
+            EE 69 00 BF C0 80 3A 00 48 00 57 0D 6F E8 64 A0
+            20 EF 6F F9 20 F5 68 F4 6E E9 20 EB 20 C9 6D E1
+            2F BF 28 00 38 00 59 0D 75 EF 61 A0 65 F2 75 A0
+            74 F4 72 E5 79 EC 70 A0 77 EF 72 E5 65 EC 73 F3
+            00 2F 00 82 0D 28 65 E2 6F E6 65 F2 6D A0 AC E5
+            00 00 C0 80 16 00 48 00 4C 0D E1 65 EE 72 E8 20
+            77 6F 70 A0 77 EF 72 E5 E5 6C F3 73 F9 20 75 6F
+            61 A0 65 F2 2F A1 2E 00 38 00 49 0D A0 6E E8 74
+            A0 65 6E 65 2E E4 61 A0 6C EC E6 20 E7 69 F4 68
+            72 65 2F F3 46 00 28 00 61 0D 65 F2 6D A0 F2 65
+            A0 65 ED 69 74 69 74 E1 6F E9 73 EE 00 A1 C0 80
+            2E 00 48 00 44 0D E2 61 EC 62 EE 69 A0 67 6E 69
+            6D A0 72 E1 69 F4 6C E1 61 A0 F4 72 2F 73 28 00
+            38 00 F7 0D EC 69 A0 6C E5 62 74 20 65 E8 64 A0
+            61 E5 68 F4 EF 20 A0 66 EF 79 AC 75 00 2F 00 2E
+            0D 28 EF 4E 20 77 65 E7 20 F4 75 EF 20 F4 66 EF
+            ED 20 A0 79 E9 73 E8 67 A1 74 00 00 C0 80 28 00
+            40 00 42 0D A0 E5 F2 67 74 E1 E6 E5 EC 75 C9 A0
+            F3 20 61 F0 E5 F2 A0 64 6F F9 AC F5 00 2F 00 1C
+            0D 30 65 D7 E1 A0 E5 72 6F A0 A0 EE E9 64 E6 E6
+            F2 65 6E E5 A0 F4 E5 6C 65 F6 F3 EC 00 AC C0 80
+            34 00 40 00 57 0D ED EF EE 61 EF A0 A0 72 6F EE
+            AE F4 6E A0 A0 EF 65 ED E3 F2 A1 79 00 2F 00 2E
+            0D 30 A0 C9 F2 63 73 F5 A0 E8 6C E1 A0 EC 68 F7
+            A0 EF E5 64 F9 E6 ED 20 A1 E5 00 00 C0 80 1C 00
+            50 00 48 0D F7 6F 64 20 65 EF 20 F3 F2 74 E5 75
+            74 20 72 E5 6F F2 A0 72 E1 74 74 73 3F E5 00 2F
+            00 3A 0D 40 F2 46 ED 6F 6E 20 77 EF 6F A0 AE 6E
+            C9 20 6C 27 20 EC 61 ED E5 6B 00 2F 00 46 0D 30
+            EF 79 72 75 6C A0 E6 69 A0 65 6E 61 65 A0 65 F4
+            EE 72 EC 61 00 2F 00 82 0D 20 69 6E 68 E7 6D F4
+            F2 61 A1 65 00 00 C0 80 16 00 48 00 59 0D 75 EF
+            64 A7 6D A0 6B E1 20 E5 20 E1 6F E7 64 EF F5 A0
+            E4 6E F2 65 E9 6C E7 6E 2F 2E 40 00 38 00 E2 0D
+            F4 75 C9 20 E8 20 F4 61 20 E5 68 F4 74 E1 6C A0
+            6F EF 2C EB 00 2F 00 1C 0D 28 65 CE 65 F6 20 F2
+            E8 F3 F7 6F F9 20 F5 6F A0 72 E1 66 E5 63 E1 20
+            E1 67 EE 69 00 A1 C0 80 22 00 48 00 59 0D 75 EF
+            E4 A0 E4 69 77 A0 EC E5 A0 6C EF 74 63 A0 F2 EF
+            E5 6E 20 F2 65 ED 2F AC 64 00 38 00 C2 0D F4 75
+            69 A0 A0 EE E8 74 A0 65 6E E5 AE E4 00 2F 00 58
+            0D 28 F6 65 6C E9 61 A0 F7 EC F9 61 20 F3 E9 F7
+            F3 6E 00 A1 C0 80 0A 00 40 00 49 0D 76 A7 20 E5
+            E5 E2 F4 61 EE 65 68 A0 6E F5 72 E4 E4 E5 A0 73
+            E9 6C 65 EB 79 A0 75 EF 2F AC 34 00 30 00 C4 0D
+            EE 6F F4 27 75 A0 64 EE 72 E5 F3 E5 E9 74 E1 6D
+            65 F4 6D A0 A1 E5 00 00 C0 80 34 00 40 00 43 0D
+            72 E1 20 E5 EF E6 A0 72 EE 61 74 EF 65 E8 A0 F2
+            E9 66 E8 67 3F F4 00 2F 00 2E 0D 30 27 C9 A0 ED
+            F5 73 E5 72 49 A0 6C A7 A0 EC E9 77 A0 6E 67 E1
+            69 E1 AC EE 00 00 C0 80 52 00 40 00 57 0D 61 E8
+            20 F4 6E E1 75 A0 6C E7 20 F9 61 E6 65 E3 2F AC
+            16 00 30 00 42 0D 61 EC 65 ED 79 A0 75 EF 20 F2
+            77 EF 20 EE 6E E9 78 E5 65 F0 69 F2 6E E5 65 E3
+            00 AC C0 80 3A 00 38 00 4F 0D BF E8 C7 A0 F6 E9
+            EE E9 A0 E7 F0 75 F3 A0 A0 EF EF F3 EE EF 00 BF
+            C0 80 16 00 40 00 59 0D 75 EF 63 A0 6C E1 A0 EC
+            EF 79 F2 75 E5 73 E6 6C 61 A0 66 A0 67 E9 74 E8
+            F2 E5 2F 3F 2E 00 30 00 C6 0D E7 69 F4 68 F7 20
+            74 E9 20 E8 6F F3 65 ED E4 A0 E7 69 E9 6E F9 74
+            00 A1 C0 80 16 00 38 00 47 0D EF 6C F9 72 F4 20
+            20 6F 68 F4 20 E5 72 C2 F4 69 F3 69 A0 68 6D 45
+            69 F0 65 F2 00 A1 C0 80 28 00 40 00 59 0D 75 EF
+            6C A0 63 E1 20 EB 68 F4 20 E5 69 F7 6C EC F4 A0
+            A0 6F E9 77 AC 6E 00 2F 00 16 0D 30 EF 59 F2 75
+            EE 20 E9 61 E5 76 79 F4 6D A0 6B E1 73 E5 79 A0
+            75 EF 77 A0 61 E5 AC EB 00 00 C0 80 34 00 48 00
+            49 0D F6 27 A0 65 F5 73 76 72 76 E9 64 E5 63 A0
+            75 EF F4 6E E5 6C F3 73 00 2F 00 3A 0D 38 E9 6C
+            65 66 6F AD 2D F2 65 E4 F4 61 A0 68 E1 62 F4 74
+            65 6C 2C F3 00 2F 00 0A 0D 28 65 D7 6B E1 61 A0
+            F4 74 E3 61 F3 6B 77 20 6E EF 74 A7 77 A0 72 EF
+            A0 6B EE 6F ED 20 A1 65 00 00 C0 80 16 00 40 00
+            49 0D F4 A0 EF 68 E7 F5 F4 68 79 A0 F5 EF 68 A0
+            E4 E1 ED 20 F2 EF A0 65 72 E7 F4 E9 2F AC 52 00
+            30 00 59 0D F5 EF F2 27 A0 E5 EC 61 20 EC E8 F3
+            77 EF AC AC 00 AC C0 80 2E 00 40 00 54 0D 61 E8
+            20 F4 61 F7 A0 F3 A0 61 EF 67 E4 6F 77 A0 72 E1
+            2D ED F0 F5 2F 2C 46 00 30 00 C9 0D EC 27 A0 6C
+            61 E6 65 E3 79 A0 F5 EF E1 20 E1 67 EE 69 00 AC
+            C0 80 10 00 40 00 59 0D 75 EF 74 A0 6F E8 67 F5
+        </patch>
+        <patch offset="0x1ac60">
+            74 E8 49 A0 77 A0 73 E1 EA A0 F3 75 A0 74 A0 61
+            E9 6B AC 64 00 2F 00 2E 0D 30 E8 54 F4 61 F3 27
+            77 A0 79 E8 79 A0 75 EF 67 A0 74 EF 68 A0 72 F5
+            A1 F4 00 00 C0 80 5E 00 48 00 48 0D E8 65 20 2C
+            6F D9 20 F5 EF 6C F4 73 74 20 2F EF 2E 00 38 00
+            61 0D EC 20 F4 69 6C 74 20 E5 69 E7 EC 72 EC 20
+            6B 69 20 E5 E5 6D AC 2C 2F 2C 1C 00 28 00 44 0D
+            65 EF 6E F3 F4 27 F4 20 61 68 20 F4 F2 66 F3 75
+            72 74 74 E1 20 E5 EF 79 BF 75 00 00 C0 80 40 00
+            48 00 4E 0D F4 6F E2 20 E4 61 A0 2E F5 62 20 74
+            6F F9 20 F5 61 E8 65 F6 00 2F 00 58 0D 38 20 E1
+            6F EC E7 6E F7 20 F9 61 F4 20 A0 6F 6F 67 2F AC
+            34 00 28 00 59 0D 75 EF 6E A0 65 E5 20 E4 6F ED
+            E5 72 F4 20 E1 72 EE 69 EE 69 A1 67 00 00 C0 80
+            34 00 48 00 49 0D A0 73 E8 74 F4 61 E1 20 EC 6C
+            F9 20 F5 6F A0 72 EF 70 E5 77 BF 72 00 2F 00 40
+            0D 38 E6 49 F9 20 F5 6F E4 20 EE 6F F4 27 EC 20
+            EB 69 A0 65 F4 69 2F 2E 7C 00 28 00 E3 0D ED 6F
+            A0 65 F4 61 ED 20 A1 65 00 00 C0 80 28 00 48 00
+            59 0D F5 6F E8 20 76 61 20 E5 20 E1 6F EC E7 6E
+            F7 20 F9 61 74 20 20 EF 6F E7 00 2F 00 46 0D 38
+            73 E1 E1 20 ED 20 72 61 69 F4 6C E1 61 A0 F4 72
+            F3 69 AC 74 00 2F 00 6A 0D 28 65 4B 70 E5 74 A0
+            61 F2 EE 69 EE 69 A1 67 00 00 C0 80 3A 00 40 00
+            54 0D E1 68 A0 74 E1 77 20 73 20 E1 6F E7 64 EF
+            E6 20 E7 69 F4 68 2F 2C 2E 00 30 00 C6 0D 67 69
+            74 E8 6D A0 20 E5 E7 61 E9 61 A0 6E 6F 73 65 ED
+            69 F4 65 ED 00 A1 C0 80 1C 00 40 00 57 0D 20 E5
+            6F E2 E8 F4 E7 20 F6 61 20 E5 74 E9 E5 A0 E5 76
+            F9 72 E8 74 6E E9 2C E7 00 2F 00 10 0D 30 E9 C5
+            E8 74 F2 65 6F A0 20 E6 73 F5 E3 A0 F5 6F E4 6C
+            68 A0 76 E1 A0 E5 EF 6C F4 73 00 AC C0 80 34 00
+            48 00 45 0D 65 F6 A0 EE E9 74 65 E7 F3 F2 E2 20
+            63 E5 ED EF A0 65 E1 63 73 F4 00 2F 00 82 0D 38
+            E5 E2 EF 66 65 F2 ED A0 AC 65 00 2F 00 40 0D 28
+            68 D4 74 E1 ED A0 EB 61 73 E5 F9 A0 F5 6F 61 A0
+            F2 A0 F4 61 00 A1 C0 80 2E 00 48 00 45 0D E5 76
+            A0 6E A0 61 E1 62 F9 62 F7 20 75 6F 64 EC 70 A0
+            74 F5 75 A0 2F F0 5E 00 38 00 6D 0D 72 EF A0 65
+            E6 6F E1 20 E6 20 E7 69 F4 68 2F 21 28 00 28 00
+            54 0D 65 E8 70 A0 77 EF 72 E5 65 EC 73 F3 E4 20
+            F3 69 F5 67 F4 73 ED 20 A1 65 00 00 C0 80 76 00
+            48 00 4D 0D A0 79 F5 73 EF 6D F3 20 E1 6C 2F 70
+            46 00 38 00 69 0D 20 F3 68 F4 20 E5 6F F7 6C F2
+            A7 64 A0 73 E5 62 F4 73 2F 21 6A 00 28 00 C7 0D
+            61 77 20 E8 61 E8 68 A0 20 E1 61 E8 00 A1 C0 80
+            16 00 40 00 54 0D E1 68 A0 74 EF 77 EB 72 E4 65
+            F5 20 A0 70 A0 61 EF 67 E4 6F F3 20 E5 77 F4 61
+            2F 2C 22 00 30 00 4C 0D 74 E5 73 A7 73 A0 61 F0
+            20 F2 67 E1 69 E1 20 EE 6F F3 65 ED 69 F4 65 ED
+            00 A1 C0 80 1C 00 40 00 41 0D 6D A0 76 EF A0 E5
+            E9 6C E5 6B F4 20 61 E8 20 F4 6F F7 A7 EE A0 74
+            EF 77 EB 72 00 2F 00 9A 0D 30 6E EF 6D A0 A1 E5
+            00 00 C0 80 5E 00 48 00 53 0D E9 74 EC 6C F7 20
+            6E 61 20 F4 6F ED 65 F2 2F 3F 58 00 38 00 D4 0D
+            E5 68 A0 6E A7 49 6C 6C 75 A0 65 F3 79 A0 F5 6F
+            00 2F 00 3A 0D 28 EF 66 A0 72 E5 68 64 61 75 E2
+            74 F4 70 A0 E1 72 F4 63 E3 69 A1 65 00 00 C0 80
+            10 00 38 00 53 0D F2 74 EE 65 74 67 20 E8 73 E9
+            E1 20 EC 6C F4 20 61 68 20 F4 61 ED F4 74 F2 65
+            A1 73 00 00 C0 80 76 00 40 00 4A 0D 70 E1 6E E1
+            73 A7 62 A0 73 E5 2F F4 46 00 30 00 69 0D 20 F3
+            E8 F4 A0 65 EF 77 EC 72 A7 64 A0 73 E5 62 F4 73
+            00 A1 C0 80 52 00 48 00 57 0D 6E E1 20 F4 EF F4
+            F3 20 E1 74 74 F2 6F A0 E5 F6 2F 72 2E 00 38 00
+            E1 0D A0 73 F9 6D 6C A0 69 EF E3 EE EF 6C E8 74
+            63 A0 72 E1 69 F2 F2 E5 2F 3F 6A 00 28 00 C7 0D
+            E1 77 20 E8 61 E8 E8 A0 A0 61 E1 68 00 A1 C0 80
+            76 00 40 00 4E 0D F7 6F 79 20 75 EF 6B A0 EF 6E
+            2F 77 3A 00 30 00 74 0D 65 E8 70 A0 F7 6F F2 65
+            6F 20 20 E6 E8 74 A0 65 69 77 64 EC 00 A1 C0 80
+            6A 00 38 00 57 0D EF EF 20 A1 EF D7 A1 EF D7 20
+            EF EF 00 A1 C0 80 2E 00 40 00 47 0D A0 6F EF 68
+            E5 6D F4 20 A0 6F EF 79 F2 75 E3 20 F5 6F F4 6E
+            F9 72 2F 2C 2E 00 30 00 59 0D 75 EF 68 A0 76 E1
+            20 E5 20 E1 61 E6 69 ED 79 EC 74 A0 6F EF 2C AC
+            00 AC C0 80 1C 00 40 00 54 0D 65 E8 65 F2 73 A7
+            6E A0 20 EF 65 ED 63 F2 20 F9 6E E9 62 A0 74 E1
+            6C F4 AC E5 00 2F 00 1C 0D 30 F5 42 A0 74 A0 49
+            E1 63 A7 6E A0 74 E6 61 EF 66 E4 72 F4 20 A0 6F
+            EF 6C E5 73 00 AC C0 80 28 00 40 00 49 0D 73 A0
+            77 E1 74 A0 72 E8 75 EF 68 E7 65 A0 65 F6 79 F2
+            6D A0 76 EF AC E5 00 2F 00 28 0D 30 EF 59 A0 75
+            E5 77 E5 72 EE 20 A0 6F E1 6D E3 74 A0 68 EF 66
+            A0 72 E5 6D 00 A1 C0 80 34 00 40 00 48 0D F9 65
+            A0 2E 65 68 21 F9 44 A0 6E EF F4 27 F4 20 EC 65
+            20 6C 65 ED 00 2F 00 2E 0D 30 6F F9 27 F5 E5 72
+            E6 20 EE 69 73 69 65 E8 20 E4 6C E1 E5 72 E4 61
+            A1 79 00 00 C0 80 28 00 48 00 4E 0D A0 6F 61 6D
+            74 F4 F2 65 E8 20 77 6F 6D A0 EE 61 A0 79 66 6F
+            79 A0 F5 6F 00 2F 00 6A 0D 38 E1 62 64 6E 74 A0
+            E7 6F 74 65 65 E8 2E F2 00 2F 00 34 0D 28 EF 79
+            27 75 65 F2 6E A0 A0 6F 61 6D 63 F4 20 E8 EF 66
+            20 72 65 ED 00 A1 C0 80 1C 00 40 00 59 0D 75 EF
+            72 A7 A0 E5 EF 6E E3 20 61 E8 6C EC EE E5 E5 67
+            E1 20 20 F4 6C E1 2C EC 00 2F 00 3A 0D 30 F3 C9
+            A7 6E A0 74 6E E1 6F F9 E5 EE F3 20 F2 74 6E EF
+            65 E7 BF F2 00 00 C0 80 0A 00 38 00 48 0D F0 ED
+            2C E8 C1 A0 6C EC ED A0 6E E5 EB A0 E5 EE EC 65
+            E2 A0 E6 65 F2 EF A0 65 E5 ED 00 A1 C0 80 40 00
+            50 00 59 0D F5 6F 75 20 64 EE 72 E5 F3 65 69 74
+            61 ED 65 F4 A0 64 65 6D 00 2F 00 28 0D 40 75 EA
+            74 F3 E2 20 E3 65 75 61 65 F3 C9 20 ED 27 61 20
+            77 A0 ED 6F EE 61 2F 2C 2E 00 30 00 54 0D 6F EF
+            E2 20 E4 61 20 21 27 C9 20 ED E8 74 20 65 6F F7
+            6C F2 A7 64 2F 73 58 00 20 00 67 0D 65 F2 74 E1
+            F3 65 20 74 69 E6 68 E7 E5 74 A1 72 00 00 C0 80
+            0A 00 50 00 59 0D 75 EF 74 A0 6F E8 67 F5 F4 E8
+            F9 20 F5 6F A0 72 F5 70 F9 6E 73 A0 72 F4 6E E5
+            74 E7 2F E8 6A 00 40 00 63 0D F5 EF E4 6C E2 20
+            E1 65 A0 74 E5 6D 2F BF 40 00 30 00 4E 0D 78 E5
+            20 F4 69 F4 65 ED A0 AE A7 49 EC 6C E2 20 E5 72
+            EB 61 00 2F 00 82 0D 20 6F F9 72 F5 61 A0 6D F2
+            A1 F3 00 00 C0 80 22 00 40 00 48 0D F7 6F E1 20
+            EF 62 F4 75 49 20 73 A0 61 F4 6E E9 52 A0 F3 75
+            E9 73 A7 61 2F 73 40 00 30 00 F3 0D 69 6F 20 EC
+            69 F7 68 F4 79 A0 F5 6F A0 72 EC 62 EF 6F BF 64
+            00 00 C0 80 28 00 40 00 44 0D F3 E5 E9 74 79 EE
+            AC AC A0 2C 6F D9 A0 F5 E5 77 65 F2 E6 A0 F4 61
+            64 E5 00 2F 00 8E 0D 30 EF F4 EC 20 73 EF AC E5
+            00 00 C0 80 0A 00 38 00 44 0D 20 EF EF F9 A0 75
+            61 E8 65 F6 E1 A0 F7 20 72 E1 E9 F2 F2 6F F3 27
+            70 A0 E9 F2 E5 64 00 BF C0 80 22 00 40 00 45 0D
+            6C EE 67 E9 F4 E8 EE 65 E5 6D 74 EE 20 A1 E9 D7
+            E8 74 F5 6F 20 F4 74 E9 2F AE 34 00 30 00 76 0D
+            E3 E9 EF 74 F9 72 77 A0 6C E9 A0 EC EC 65 E4 75
+            20 E5 6F F9 A1 F5 00 00 C0 80 52 00 40 00 4D 0D
+            20 F9 69 E6 74 F3 20 F3 6E EB F7 EF EF 20 EC 6E
+            2F 79 40 00 30 00 F4 0D E5 68 F4 20 F3 61 65 F4
+            6F A0 20 E6 69 F6 74 E3 72 EF A1 F9 00 00 C0 80
+            1C 00 40 00 49 0D 77 A0 73 E1 EA A0 F3 75 A0 74
+            65 E7 74 F4 EE E9 A0 67 EE 69 6F F4 69 A0 2C F4
+            00 2F 00 3A 0D 30 EE C1 A0 64 F4 69 73 A7 6F A0
+            E5 F6 A0 72 EC 61 65 F2 64 E1 A1 F9 00 00 C0 80
+            28 00 48 00 57 0D E1 65 EC 6B EE 69 73 67 62 A0
+            6C E5 6E EF A0 67 EE 69 E8 20 6C 65 21 EC 00 2F
+            00 40 0D 38 68 D4 20 E5 F4 73 EF 72 E7 6E 61 20
+            65 F2 61 A0 77 EC F9 61 2F 73 82 00 28 00 E2 0D
+            E1 65 74 75 66 E9 6C F5 00 A1 C0 80 5E 00 48 00
+            48 0D E8 65 E8 20 E8 65 E8 20 E8 65 E8 20 E8 65
+            2F 21 46 00 38 00 D9 0D F5 6F E7 20 F6 61 A0 65
+            E5 6D E1 20 ED 20 ED 6F EE 65 2F 74 58 00 28 00
+            EF 0D A0 66 F5 70 E5 72 E5 20 E5 6C E1 67 E3 6E
+            AC 65 00 00 C0 80 16 00 40 00 56 0D E3 69 EF 74
+            F9 72 69 20 73 F4 6C E5 20 E6 F3 69 E2 20 E1 65
+            74 75 66 E9 6C F5 2F AC 28 00 30 00 4F 0D 20 E6
+            EF 63 F2 75 E5 73 79 20 75 EF 6C A0 73 EF A0 74
+            EF 74 ED 20 A1 65 00 00 C0 80 40 00 40 00 57 0D
+            74 E9 A0 E8 EB 73 EC 69 20 EC E9 EC E5 6B F4 20
+            61 E8 AE F4 00 2F 00 40 0D 30 EF 79 A7 75 6C EC
+            6E A0 F6 E5 F2 65 73 A0 61 E3 A0 F2 E5 6D 00 A1
+            C0 80 16 00 40 00 59 0D F5 6F A0 72 E5 74 E8 63
+            E9 6E F5 71 A0 65 F3 69 73 20 69 F4 6C EC 72 A0
+            77 E1 2F AC 34 00 30 00 47 0D 20 EF 61 E2 6B E3
+            E1 20 E4 6E F3 20 E1 74 F4 72 EF 20 E5 76 A1 72
+            00 00 C0 80 16 00 40 00 48 0D 77 EF F6 E5 F2 65
+            ED 20 6E E1 20 F9 E3 F3 F2 61 20 F3 20 C9 E5 E2
+            F2 61 A0 2E 2F C9 5E 00 30 00 77 0D EC E9 A0 6C
+            EC 61 61 F7 73 F9 F7 A0 EE 69 00 A1 C0 80 22 00
+            40 00 55 0D 74 EE EC E9 C9 20 ED 27 74 A0 65 E8
+            F7 A0 F2 6F E4 6C 73 A7 62 A0 F3 E5 2F 74 2E 00
+            30 00 E1 0D E1 67 6E E9 20 AE A0 C9 E5 72 F5 66
+            65 F3 74 A0 A0 EF EF 6C E5 73 00 A1 C0 80 40 00
+            48 00 59 0D F5 6F 64 20 72 E1 A0 65 68 63 6C E1
+            E5 6C 67 6E 20 E5 E5 6D 00 2F 00 22 0D 38 E9 77
+            68 74 73 A0 E9 6B 6C 6C 20 F3 E8 74 74 61 70 A0
+            F4 61 65 68 69 F4 3F E3 00 2F 00 3A 0D 28 EF 59
+            20 75 6E F5 E5 64 65 72 74 F3 ED 69 74 61 64 E5
+            ED 20 AC 65 00 00 C0 80 4C 00 40 00 44 0D E1 65
+            E8 74 E1 20 E1 77 74 69 20 F3 6E E1 6F F9 65 EE
+            00 2F 00 40 0D 30 68 F7 A0 6F F4 73 EE 61 F3 64
+            69 20 20 EE 79 ED 77 A0 79 E1 00 A1 C0 80 1C 00
+            40 00 59 0D 75 EF 20 F2 EF ED E5 76 A0 73 72 E1
+            20 E5 E8 E3 EC 69 A7 64 20 F3 6C F0 F9 E1 00 2F
+            00 28 0D 30 E7 61 E9 61 73 EE 20 F4 F9 ED E2 20
+            E4 6F 20 F9 66 EF F3 A0 E5 74 EC 65 00 A1 C0 80
+            16 00 40 00 59 0D F5 EF E3 20 75 EF E4 EC A7 6E
+            A0 F4 E5 62 74 E1 ED A0 A0 65 E9 E5 E8 74 72 E5
+            2F AC 28 00 30 00 C9 0D A0 73 E8 F4 F2 65 20 E5
+            EF EE EF 20 E5 EE F3 20 72 F4 EE EF E5 67 BF F2
+            00 00 C0 80 10 00 40 00 57 0D 65 E8 AE F7 F4 20
+            61 E8 A0 F4 E1 77 A0 73 20 E1 EF F4 E7 75 20 E8
+            E9 E6 E8 67 AC 74 00 2F 00 2E 0D 30 6F D9 A0 F5
+            E1 6D 65 E4 ED A0 A0 65 EF 77 6B F2 E6 A0 F2 6F
+            69 A0 A1 F4 00 00 C0 80 70 00 48 00 57 0D 61 E8
+            A7 F4 A0 73 F2 77 6E EF BF E7 00 2F 00 46 0D 38
+            EC 53 E5 65 69 F0 E7 EE E4 20 F7 6F 20 EE E8 F4
+            F2 65 BF 65 00 2F 00 46 0D 28 6F D9 A7 F5 EC 6C
+            E3 20 74 E1 E8 E3 E1 20 E3 20 6C EF A1 E4 00 00
+            20 83 1C 00 50 00 57 0D EC E5 A0 6C EF E4 E5 6E
+            67 A0 F4 E5 69 F4 E7 EE F4 20 E9 E8 A0 73 61 E6
+            AC F2 00 2F 00 10 0D 40 75 C2 A0 F4 EF 74 E1 E4
+            A0 79 F3 E9 E1 20 6C A0 E3 EF 74 E1 EF E9 A0 6E
+            E5 F4 F4 73 2F AC 16 00 30 00 54 0D E9 E8 20 F3
+            F3 E9 A7 6E A0 F4 F9 6D 74 A0 F5 F2 20 E5 F4 F3
+            65 F2 E7 EE E8 74 2F AC 22 00 20 00 D4 0D E1 72
+            6E E9 E6 A0 72 EF F4 A0 E5 68 F4 A0 F5 72 20 E5
+            E1 E2 74 F4 E5 EC 00 A1 C0 80 1C 00 40 00 59 0D
+            75 EF 72 A7 A0 E5 EF 6E E3 20 61 E8 6C EC EE E5
+            E5 67 E1 20 20 F4 6C E1 2C EC 00 2F 00 3A 0D 30
+            F3 C9 A7 6E A0 74 6E E1 6F F9 E5 EE F3 20 F2 74
+            6E EF 65 E7 BF F2 00 00 C0 80 64 00 40 00 48 0D
+            F0 ED AC 68 C1 A0 EC 6C F7 A0 ED 6F EE E5 00 2F
+            00 5E 0D 30 EE 6B E5 E5 A0 6C E5 E2 EF 66 E5 F2
+            ED 20 A1 E5 00 00 C0 80 58 00 40 00 57 0D 65 E8
+            E5 F2 C9 20 73 A0 F2 F5 E9 76 65 F6 AE E4 00 2F
+            00 2E 0D 30 EF 79 20 F5 EF F7 EC 75 6E E4 F4 A7
+            EC 20 73 E1 A0 F4 A0 61 61 E4 A1 F9 00 00 C0 80
+            10 00 40 00 49 0D F3 20 65 77 72 E1 EF 20 20 6E
+            79 ED E6 20 6C 61 65 EC A0 6E 72 66 65 E9 E4 6E
+            F3 27 00 2F 00 22 0D 30 6F 64 20 E7 E1 74 73 67
+            20 BA A0 49 69 77 6C EC EE 20 74 6F 6C A0 F3 6F
+            AC 65 00 00 C0 80 10 00 38 00 4D 0D 20 F9 69 E6
+            E8 E7 E9 74 E7 6E 69 A0 73 EE 69 F4 E3 EE A0 74
+            F3 69 62 A0 63 E1 A1 EB 00 00 C0 80 40 00 48 00
+            49 0D E1 20 A0 6D E8 74 A0 65 E5 52 A0 64 F9 43
+            EC 63 EE 6F A1 65 00 2F 00 46 0D 38 A0 49 F2 64
+            E7 61 65 20 65 F6 79 F2 68 F4 6E E9 20 E7 6E E9
+            00 2F 00 70 0D 28 6E E1 20 E4 72 E3 73 F5 20 E8
+            74 E9 00 A1 C0 80 16 00 40 00 53 0D EF EF A0 6E
+            68 F4 A0 E5 6F F7 EC F2 A0 64 69 F7 EC EC 62 A0
+            A0 E5 E9 6D 65 EE 2F AC 88 00 30 00 C8 0D 20 E1
+            E1 E8 E8 20 A1 E1 00 00 C0 80 40 00 40 00 4F 0D
+            72 F5 E6 A0 E7 69 74 E8 E8 A0 F3 61 6D A0 E4 E1
+            A0 65 65 ED 00 2F 00 6A 0D 30 F6 E5 EE 65 73 A0
+            F2 F4 EE 6F 65 E7 AC F2 00 00 C0 80 34 00 40 00
+            44 0D 6E EF 74 A7 67 A0 74 E5 73 A0 20 EF 6F F7
+            6B F2 E4 E5 F5 20 A1 70 00 2F 00 0A 0D 30 EF 59
+            A0 75 F5 72 E8 73 E4 65 E1 20 64 EE 6D A0 64 E1
+            20 E5 20 E1 69 ED 74 F3 6B E1 A1 E5 00 00 C0 80
+            52 00 48 00 54 0D E5 68 E5 72 E1 20 E5 72 E6 20
+            E7 69 F4 68 F2 65 2F 73 4C 00 38 00 F3 0D F2 74
+            EE 6F E5 67 A0 72 E8 74 EE 61 C9 20 E1 20 AC 6D
+            00 2F 00 2E 0D 28 EF 44 A7 6E A0 74 E5 67 A0 74
+            F6 6F F2 65 EF 63 E6 6E E4 69 EE 65 AC 74 00 00
+            C0 80 4C 00 40 00 44 0D E1 65 E8 74 E1 20 E1 77
+            F4 69 A0 73 EE 61 EF 79 E5 6E 00 2F 00 40 0D 30
+            68 77 20 EF 74 F3 6E E1 73 E4 69 A0 20 EE 79 ED
+            77 A0 79 E1 00 A1 C0 80 46 00 48 00 54 0D E9 68
+            A0 73 F3 69 77 20 61 E8 20 F4 61 E8 F0 70 EE 65
+            2F 73 16 00 38 00 F7 0D 65 68 20 EE 20 C9 65 E7
+            A0 74 A0 61 E9 6C 74 74 65 EC 73 A0 72 E5 EF 69
+            F3 75 2F 2C 10 00 28 00 D9 0D 75 6F 63 A0 6F E8
+            65 F3 F4 20 E5 68 F7 20 6F 72 67 EE 6F A0 70 F0
+            EE 6F EE 65 A1 74 00 00 C0 80 1C 00 48 00 49 0D
+            F3 20 F2 75 69 76 65 F6 20 E4 E8 77 F2 65 A0 65
+            68 74 20 E5 74 F3 EF 72 E7 6E 00 2F 00 58 0D 38
+            72 70 79 E5 6F A0 20 EE E8 74 A0 65 65 77 6B E1
+            2F AC 2E 00 28 00 59 0D F5 6F E3 20 F5 6F 64 6C
+            6E A0 76 E5 F2 65 E2 20 61 65 20 F4 65 ED 00 A1
+            C0 80 46 00 40 00 47 0D 61 F7 A0 E8 E1 68 E8 20
+            20 E1 E1 E8 E8 20 A0 61 61 E8 2F A1 3A 00 30 00
+            C9 0D E3 20 EE 61 74 A7 73 A0 EF F4 A0 70 61 EC
+            67 F5 E9 E8 E7 6E 00 A1 C0 80 28 00 40 00 44 0D
+            20 EF EF F9 A0 75 6E EB F7 EF F7 20 79 E8 F9 A0
+            F5 6F EC 20 73 EF BF F4 00 2F 00 10 0D 30 F5 4F
+        </patch>
+        <patch offset="0x1bc60">
+            20 F2 F5 E2 E4 72 6E E5 20 F3 F2 E1 A0 65 6F EE
+            A0 F4 E8 74 20 E5 E1 F3 E5 6D 00 AC C0 80 40 00
+            48 00 4E 0D A0 6F EE 6F A0 65 E1 68 A0 73 F6 65
+            F2 65 F4 20 6B 61 6E E5 00 2F 00 64 0D 38 79 ED
+            6B A0 6C E9 65 EC 20 F2 75 F0 63 EE 2F E8 4C 00
+            28 00 61 0D E4 6E E7 20 F4 6F E5 74 A0 6E E1 62
+            EB 63 F5 20 A1 70 00 00 C0 80 3A 00 40 00 54 0D
+            69 E8 20 F3 6F ED E5 ED F4 6E EF 20 A0 66 E9 76
+            74 E3 72 EF 2F F9 16 00 30 00 69 0D A0 F3 E8 77
+            EE 65 C9 20 E1 20 20 ED 6F ED 74 F3 62 A0 E1 E5
+            F4 75 E6 69 EC 75 00 AC C0 80 34 00 40 00 49 0D
+            F7 A0 F3 61 6F A0 E3 EE A0 65 68 F4 A0 E5 ED 65
+            65 F0 EF F2 2C F2 00 2F 00 40 0D 30 A0 C9 E1 63
+            6E EE F4 EF EC 20 73 EF A0 E5 EF 74 79 A0 F5 EF
+            00 A1 C0 80 22 00 40 00 43 0D ED EF A0 65 6E EF
+            A0 A1 F4 41 61 F4 EB E3 ED 20 20 E5 E1 E8 E4 72
+            F2 E5 2F 21 40 00 30 00 C7 0D 74 E5 ED A0 A0 79
+            65 E8 F2 E1 A0 74 75 F0 F0 ED EE 69 A1 E7 00 00
+            C0 80 46 00 48 00 53 0D E3 61 69 72 69 E6 E5 63
+            79 20 75 EF 20 F2 EC 66 73 65 2F E8 34 00 38 00
+            74 0D A0 6F E8 73 74 61 65 F4 A0 72 68 74 69 E5
+            20 F2 EF 62 65 6E 2C F3 00 2F 00 10 0D 28 E8 54
+            74 61 73 A7 74 A0 E5 68 6C 20 77 E1 EF 20 A0 66
+            68 74 20 E5 F5 6A 67 6E 65 EC 00 A1 C0 80 40 00
+            48 00 49 0D A0 66 EF 79 A0 75 F2 61 A0 65 A0 61
+            61 77 72 F2 6F E9 2E F2 00 2F 00 64 0D 38 72 F4
+            69 E1 20 EE 6F F9 F2 75 ED 20 EE 69 2F 64 3A 00
+            28 00 E2 0D E6 65 F2 6F A0 65 6F 79 72 F5 74 A0
+            63 E5 6E E8 71 E9 65 F5 00 AC C0 80 58 00 48 00
+            49 0D A0 74 EF 77 EC 75 A0 64 E5 62 E3 20 F5 72
+            EC 65 00 2F 00 1C 0D 38 EF 74 F4 20 F2 6F E5 6D
+            F4 6E F9 20 F5 6F E1 20 F9 6E E6 20 F2 75 E8 74
+            F2 65 2F 2C 64 00 28 00 C9 0D EC 27 A0 6C F4 73
+            F0 6F E8 20 F2 65 AC 65 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </patch>
+        <patch offset="0x1f120">
+            30 01 88 01 FA 01 38 02 A0 02 E4 02 4A 03 AA 03
+            00 04 64 04 9C 04 F2 04 36 05 B6 05 08 06 5A 06
+            C6 06 2A 07 80 07 D6 07 2A 08 7E 08 D4 08 56 09
+            BE 09 26 0A 6A 0A DC 0A 62 0B C4 0B 3A 0C A0 0C
+            E6 0C 3C 0D 7C 0D DC 0D 3A 0E 7A 0E E4 0E 3C 0F
+            A8 0F 08 10 66 10 C6 10 14 11 78 11 D8 11 30 12
+            88 12 CC 12 1C 13 8E 13 EC 13 40 14 98 14 18 15
+            92 15 02 16 6E 16 C4 16 2A 17 82 17 E2 17 42 18
+            B2 18 22 19 6E 19 CA 19 34 1A 86 1A DC 1A 24 1B
+            84 1B F4 1B 64 1C A2 1C E2 1C 48 1D AA 1D 0C 1E
+            7A 1E EC 1E 5E 1F B4 1F 0E 20 66 20 D6 20 42 21
+            CE 21 34 22 9A 22 14 23 6E 23 DC 23 34 24 94 24
+            EE 24 3C 25 B4 25 34 26 9C 26 FE 26 5A 27 CC 27
+            1E 28 88 28 F6 28 60 29 D8 29 36 2A 58 80 45 00
+            75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20 7E 04
+            7E 03 2E 02 7C 20 04 80 37 00 68 74 6E 65 70 20
+            65 72 73 73 70 20 6E 75 68 63 66 20 72 6F 61 20
+            48 20 64 61 6B 6F 6E 65 7C 21 68 80 29 00 46 28
+            63 61 6E 69 20 67 69 72 68 67 29 74 7F 20 16 80
+            45 00 75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20
+            7E 04 7E 05 2E 06 74 20 65 68 20 6E 72 70 73 65
+            7C 73 22 80 37 00 69 6B 6B 63 66 20 72 6F 61 20
+            48 20 72 75 69 72 61 63 65 6E 4B 20 63 69 21 6B
+            7C 20 68 80 29 00 46 28 63 61 6E 69 20 67 69 72
+            68 67 29 74 7F 20 58 80 4C 00 75 51 63 69 6C 6B
+            20 79 6F 6D 65 76 7E 20 7E 02 7E 04 2E 03 7C 20
+            04 80 3E 00 68 74 6E 65 70 20 65 72 73 73 70 20
+            6E 75 68 63 66 20 72 6F 53 20 6F 68 79 72 6B 75
+            6E 65 7C 21 22 80 30 00 72 54 63 69 79 6B 20 2E
+            75 62 20 74 65 76 79 72 70 20 77 6F 72 65 75 66
+            2C 6C 7C 20 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 16 80 3E 00 61 52 69 70
+            6C 64 20 79 61 74 20 70 75 70 63 6E 20 68 6F 74
+            75 20 6C 6E 61 65 68 73 7C 20 3A 80 30 00 68 74
+            20 65 75 48 64 6E 65 72 20 64 61 48 64 6E 53 20
+            61 6C 21 70 7F 20 40 80 4C 00 68 43 72 61 65 67
+            7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76 7E 20
+            7C 02 22 80 3E 00 6E 61 20 64 72 70 73 65 20 73
+            75 70 63 6E 20 68 6F 74 75 20 6C 6E 61 65 68 73
+            7C 20 52 80 30 00 68 74 20 65 75 53 6F 6D 48 20
+            61 65 62 64 74 75 21 74 7C 20 68 80 22 00 46 28
+            63 61 6E 69 20 67 69 72 68 67 29 74 7F 20 22 80
+            3E 00 61 52 69 70 6C 64 20 79 61 74 20 70 75 70
+            63 6E 20 68 6F 74 73 20 6F 68 6B 63 7C 20 04 80
+            30 00 6F 79 72 75 66 20 65 6F 77 20 74 69 20 68
+            6C 45 63 65 72 74 63 69 54 20 75 68 64 6E 72 65
+            7F 21 40 80 4C 00 68 43 72 61 65 67 7E 20 2E 06
+            74 20 65 68 20 6E 6F 6D 65 76 7E 20 7C 02 22 80
+            3E 00 6E 61 20 64 72 70 73 65 20 73 75 70 63 6E
+            20 68 6F 74 70 20 72 65 6F 66 6D 72 7C 20 58 80
+            30 00 20 61 6F 52 6C 6C 6E 69 20 67 74 41 61 74
+            6B 63 7C 21 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 02 2E 80 3E 00 6E 61 20 64 72 70 73 65
+            20 73 75 70 63 6E 20 68 6F 74 74 20 72 68 77 6F
+            7C 20 70 80 30 00 20 61 6F 53 69 6E 20 63 6F 42
+            6D 6F 7C 21 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 45 00 68 43 72 61
+            65 67 7E 20 2E 04 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 00 1C 80 37 00 6E 61 20 64 72 70 73 65
+            20 73 69 6B 6B 63 74 20 20 6F 65 70 66 72 72 6F
+            20 6D 7C 61 46 80 29 00 6F 70 65 77 66 72 6C 75
+            46 20 61 6C 68 73 4B 20 63 69 21 6B 7F 20 2E 80
+            45 00 65 4D 74 65 79 20 75 6F 20 72 6F 66 20 65
+            6E 69 6D 20 64 69 69 61 2C 72 7C 20 16 80 37 00
+            73 55 20 65 69 64 66 66 72 65 6E 65 20 74 69 64
+            65 72 74 63 6F 69 73 6E 61 20 64 6E 7C 20 0A 80
+            29 00 75 62 74 74 6E 6F 20 73 6F 74 70 20 72 65
+            6F 66 6D 72 61 20 72 69 74 20 72 68 77 6F 2C 73
+            7F 20 1C 80 3E 00 61 52 69 70 6C 64 20 79 61 74
+            20 70 69 6B 6B 63 74 20 20 6F 6E 75 65 6C 73 61
+            7C 68 4C 80 30 00 68 74 20 65 69 4C 68 67 6E 74
+            6E 69 20 67 69 4B 6B 63 7F 21 1C 80 45 00 6F 46
+            20 72 68 74 20 65 70 53 6E 69 69 6E 67 6E 42 20
+            72 69 20 64 69 4B 6B 63 7C 2E 3A 80 37 00 68 63
+            72 61 65 67 7E 20 2E 04 74 20 65 68 20 6E 72 70
+            73 65 20 73 00 7E 7C 20 52 80 29 00 6E 61 20 64
+            69 6B 6B 63 74 20 67 6F 74 65 65 68 21 72 7F 20
+            22 80 3C 00 72 50 73 65 20 73 6C 61 20 6C 75 70
+            63 6E 65 68 20 73 74 61 6F 20 63 6E 2C 65 7C 20
+            0A 80 2E 00 72 43 73 75 20 68 68 74 6D 65 77 20
+            74 69 20 68 6F 44 62 75 65 6C 4C 20 72 61 61 69
+            21 74 7F 20 10 80 4C 00 65 47 20 74 6C 63 73 6F
+            20 65 6E 61 20 64 70 73 6E 69 74 20 65 68 73 20
+            69 74 6B 63 7C 2E 1C 80 3E 00 68 74 6E 65 70 20
+            65 72 73 73 70 20 6E 75 68 63 74 20 20 6F 65 70
+            66 72 72 6F 7C 6D 3A 80 30 00 20 61 70 53 6E 69
+            69 6E 67 6E 50 20 6C 69 64 65 69 72 65 76 2C 72
+            7C 20 16 80 22 00 6E 4F 20 65 6F 6D 65 76 63 20
+            6E 61 74 20 72 75 20 6E 74 69 61 20 6F 72 6E 75
+            21 64 7F 20 58 80 45 00 75 51 63 69 6C 6B 20 79
+            6F 6D 65 76 7E 20 7E 04 7E 03 2E 02 7C 20 04 80
+            37 00 68 74 6E 65 70 20 65 72 73 73 70 20 6E 75
+            68 63 66 20 72 6F 59 20 67 6F 20 61 69 46 65 72
+            7C 21 68 80 29 00 46 28 63 61 6E 69 20 67 69 72
+            68 67 29 74 7F 20 4C 80 45 00 75 51 63 69 6C 6B
+            20 79 6F 6D 65 76 7E 20 7E 06 7E 05 7E 04 7E 03
+            2E 02 7C 20 22 80 37 00 68 74 6E 65 70 20 6E 75
+            68 63 66 20 72 6F 59 20 67 6F 20 61 6C 46 6D 61
+            21 65 7C 20 68 80 29 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 02 0A 80 3E 00 6E 61 20 64 72 70 73 65
+            20 73 75 70 63 6E 20 68 6F 74 61 20 74 74 63 61
+            20 6B 69 77 68 74 7C 20 4C 80 30 00 68 74 20 65
+            73 50 63 79 6F 68 43 20 75 72 68 73 72 65 7C 21
+            68 80 22 00 46 28 63 61 6E 69 20 67 69 72 68 67
+            29 74 7F 20 40 80 4C 00 68 43 72 61 65 67 7E 20
+            2E 06 74 20 65 68 20 6E 6F 6D 65 76 7E 20 7C 02
+            28 80 3E 00 6E 61 20 64 72 70 73 65 20 73 69 6B
+            6B 63 74 20 20 6F 65 70 66 72 72 6F 7C 6D 58 80
+            30 00 68 74 20 65 63 53 73 69 6F 73 20 72 69 4B
+            6B 63 7C 21 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 43 00 68 43 72 61
+            65 67 7E 20 2E 04 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 00 10 80 35 00 6E 61 20 64 72 70 73 65
+            20 73 69 6B 6B 63 74 20 20 6F 61 74 65 6B 66 20
+            69 6C 68 67 7C 74 52 80 27 00 69 77 68 74 61 20
+            48 20 61 65 20 64 72 50 73 65 21 73 7F 20 3A 80
+            45 00 75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20
+            7E 02 7E 04 2E 03 74 20 65 68 7C 6E 04 80 37 00
+            72 70 73 65 20 73 75 70 63 6E 20 68 6F 66 20 72
+            69 54 65 67 20 72 70 55 65 70 63 72 74 75 7C 21
+            68 80 29 00 46 28 63 61 6E 69 20 67 69 72 68 67
+            29 74 7F 20 3A 80 45 00 75 51 63 69 6C 6B 20 79
+            6F 6D 65 76 7E 20 7E 04 7E 02 2E 01 74 20 65 68
+            7C 6E 16 80 37 00 72 70 73 65 20 73 69 6B 6B 63
+            66 20 72 6F 61 20 54 20 67 69 72 65 4B 20 65 6E
+            21 65 7C 20 68 80 29 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 3A 80 45 00 75 51 63 69
+            6C 6B 20 79 6F 6D 65 76 7E 20 7E 04 7E 03 2E 02
+            74 20 65 68 7C 6E 10 80 37 00 72 70 73 65 20 73
+            75 70 63 6E 20 68 6F 66 20 72 20 61 69 54 65 67
+            20 72 68 53 74 6F 7C 21 68 80 29 00 46 28 63 61
+            6E 69 20 67 69 72 68 67 29 74 7F 20 3A 80 45 00
+            75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20 7E 04
+            7E 03 2E 02 74 20 65 68 7C 6E 0A 80 37 00 72 70
+            73 65 20 73 69 6B 6B 63 66 20 72 6F 4C 20 77 6F
+            54 20 67 69 72 65 53 20 6F 68 21 74 7C 20 68 80
+            29 00 46 28 63 61 6E 69 20 67 69 72 68 67 29 74
+            7F 20 10 80 4C 00 6F 48 64 6C 61 20 6C 6C 74 20
+            72 68 65 65 70 20 6E 75 68 63 62 20 74 75 6F 74
+            73 6E 7C 2E 0A 80 3E 00 68 74 6E 65 72 20 6C 65
+            61 65 65 73 66 20 72 6F 61 20 54 20 72 75 20 6E
+            75 50 63 6E 2C 68 7C 20 28 80 30 00 68 54 20 65
+            6F 6C 67 6E 72 65 79 20 75 6F 68 20 6C 6F 20 64
+            68 74 6D 65 7C 2E 2E 80 22 00 68 74 20 65 74 73
+            6F 72 67 6E 72 65 69 20 20 74 65 62 6F 63 65 6D
+            21 73 7F 20 40 80 4C 00 68 43 72 61 65 67 7E 20
+            2E 06 74 20 65 68 20 6E 6F 6D 65 76 7E 20 7C 02
+            40 80 3E 00 6E 61 20 64 72 70 73 65 20 73 75 70
+            63 6E 20 68 6F 66 20 72 7C 61 28 80 30 00 6F 6C
+            67 6E 72 2D 6E 61 65 67 44 20 73 61 20 68 74 53
+            61 72 67 69 74 68 7C 21 68 80 22 00 46 28 63 61
+            6E 69 20 67 69 72 68 67 29 74 7F 20 40 80 4C 00
+            68 43 72 61 65 67 7E 20 2E 06 74 20 65 68 20 6E
+            6F 6D 65 76 7E 20 7C 02 46 80 3E 00 6E 61 20 64
+            72 70 73 65 20 73 69 6B 6B 63 66 20 72 6F 61 20
+            7C 20 2E 80 30 00 61 6A 2D 77 72 62 61 65 69 6B
+            67 6E 44 20 73 61 20 68 70 55 65 70 21 72 7C 20
+            68 80 22 00 46 28 63 61 6E 69 20 67 69 72 68 67
+            29 74 7F 20 22 80 3E 00 72 50 73 65 20 73 6C 61
+            20 6C 75 70 63 6E 65 68 20 73 74 61 6F 20 63 6E
+            2C 65 7C 20 0A 80 30 00 73 55 20 65 61 42 6B 63
+            6C 66 70 69 74 20 20 6F 76 65 64 61 20 65 74 61
+            61 74 6B 63 21 73 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 02 16 80 3E 00 6E 61 20 64 72 70 73 65
+            20 73 75 70 63 6E 20 68 6F 74 63 20 74 75 73 20
+            65 74 6C 65 7C 20 1C 80 30 00 69 77 68 74 52 20
+            6C 6F 69 6C 67 6E 43 20 79 72 74 73 6C 61 46 20
+            61 6C 68 73 7C 21 68 80 22 00 46 28 63 61 6E 69
+            20 67 69 72 68 67 29 74 7F 20 3A 80 4C 00 68 43
+            72 61 65 67 7E 20 2E 04 74 20 65 68 20 6E 6F 6D
+            65 76 7E 20 2C 00 7C 20 0A 80 3E 00 69 4B 6B 63
+            20 3A 6C 46 69 79 67 6E 42 20 72 61 65 63 6F 6C
+            61 6E 41 20 74 74 63 61 2C 6B 7C 20 0A 80 30 00
+            72 50 73 65 20 73 75 70 63 6E 20 68 74 61 74 20
+            65 68 72 20 67 69 74 68 74 20 6D 69 2C 65 7C 20
+            22 80 22 00 65 4E 72 61 79 20 75 6F 20 72 6F 66
+            3A 65 49 20 75 7A 61 6E 44 20 6F 72 21 70 7F 20
+            1C 80 45 00 6F 48 64 6C 61 20 61 77 20 79 6F 74
+            62 20 6F 6C 6B 63 61 20 74 74 63 61 73 6B 7C 2C
+            16 80 37 00 6C 42 63 6F 20 6B 69 68 68 67 6F 20
+            20 72 6F 6C 20 77 73 61 6E 20 65 65 65 64 2C 64
+            7C 20 1C 80 29 00 70 53 63 65 61 69 73 6C 63 20
+            75 61 65 73 63 20 69 68 20 70 61 64 61 6D 65 67
+            7F 2C 04 80 4C 00 68 43 6F 6F 65 73 6C 20 67 69
+            74 68 20 2E 65 6D 69 64 6D 75 20 2E 72 6F 68 20
+            61 65 79 76 7C 2C 2E 80 3E 00 69 4C 68 67 20 74
+            74 61 61 74 6B 63 20 73 72 61 20 65 75 71 63 69
+            2C 6B 7C 20 34 80 30 00 65 48 76 61 20 79 74 61
+            61 74 6B 63 20 73 69 68 20 74 61 68 64 72 7C 2E
+            4C 80 22 00 75 62 20 74 65 6C 76 61 20 65 6F 79
+            20 75 70 6F 6E 65 7F 2C 0A 80 45 00 66 49 79 20
+            75 6F 67 20 74 65 64 20 7A 69 79 7A 20 2E 75 71
+            63 69 6C 6B 20 79 6F 6D 65 76 7C 20 10 80 37 00
+            68 74 20 65 6F 6A 73 79 69 74 6B 63 61 20 64 6E
+            74 20 70 61 62 20 74 75 6F 74 73 6E 7C 2C 1C 80
+            29 00 65 52 6F 63 65 76 20 72 65 62 6F 66 65 72
+            74 20 65 68 20 79 74 61 61 74 6B 63 7F 21 0A 80
+            3E 00 20 41 72 74 65 75 66 20 67 69 74 68 72 65
+            6E 20 76 65 72 65 67 20 76 69 73 65 75 20 2C 70
+            7C 20 16 80 30 00 65 4B 70 65 66 20 67 69 74 68
+            6E 69 20 67 6E 75 69 74 20 6C 68 74 20 65 6E 65
+            21 64 7F 20 3A 80 45 00 65 47 20 74 6C 63 73 6F
+            20 65 6F 74 79 20 75 6F 20 72 6F 66 2C 65 7C 20
+            16 80 37 00 73 55 20 65 20 61 69 64 65 72 74 63
+            6F 69 20 6E 6E 61 20 64 20 61 75 62 74 74 6E 6F
+            7C 20 4C 80 29 00 6F 74 70 20 72 65 6F 66 6D 72
+            61 20 74 20 72 68 77 6F 7F 21 2E 80 3E 00 73 55
+            20 65 6F 79 72 75 65 20 74 6E 72 69 20 65 72 61
+            65 73 61 6E 21 6C 7C 20 10 80 30 00 73 55 20 65
+            6F 63 62 6D 73 6F 74 20 20 6F 69 64 7A 7A 20 79
+            6F 79 72 75 66 20 65 6F 7F 21 22 80 45 00 61 43
+            67 75 74 68 69 20 20 6E 20 61 61 64 61 6D 69 67
+            67 6E 68 20 6C 6F 3F 64 7C 20 0A 80 37 00 6F 4D
+            65 76 74 20 65 68 73 20 69 74 6B 63 61 20 64 6E
+            74 20 70 61 62 20 74 75 6F 74 73 6E 7C 20 3A 80
+            29 00 61 72 69 70 6C 64 20 79 6F 74 62 20 65 72
+            6B 61 66 20 65 72 21 65 7F 20 30 00 40 00 A3 81
+            81 81 96 81 CF 84 E3 EF 10 00 5C 85 2A 83 5C 82
+            94 81 A9 81 F5 EF 05 8A 6D 81 E6 EF B9 81 A0 81
+            B1 81 83 81 88 81 10 00 7C 00 30 00 2E 00 A4 8A
+            CA EF 6D 81 C3 81 CE EF 45 89 D6 8A C4 81 5C 85
+            68 85 E3 EF 10 00 60 85 98 81 A4 81 B1 81 A8 81
+            C1 81 C3 81 12 00 7F 00 1C 80 3D 00 65 4C 72 61
+            20 6E 76 65 72 65 20 79 74 61 61 74 6B 63 73 27
+            72 20 6E 61 65 67 7C 2C 1C 80 2F 00 61 4D 65 6B
+            69 20 20 74 69 6D 73 73 20 2E 68 74 6E 65 63 20
+            75 6F 74 6E 72 65 7F 21 04 80 4C 00 74 53 79 61
+            63 20 6C 61 2C 6D 57 20 69 61 20 74 6F 66 20 72
+            6E 61 6F 20 65 70 69 6E 67 6E 7C 2C 4C 80 3E 00
+            76 45 6E 65 77 20 65 68 20 6E 6F 63 6E 72 72 65
+            64 65 7C 2E 70 80 30 00 6F 64 6E 20 74 6F 70 20
+            6E 61 63 69 7C 2C 3A 80 22 00 6F 59 72 75 63 20
+            61 68 63 6E 20 65 69 77 6C 6C 63 20 6D 6F 21 65
+            7F 20 0A 80 45 00 72 54 69 61 69 6E 67 6E 63 20
+            6E 61 6F 20 65 76 63 72 6D 6F 20 65 6E 61 20 79
+            6F 66 2C 65 7C 20 0A 80 37 00 20 41 72 74 65 75
+            66 20 67 69 74 68 72 65 6E 20 76 65 72 65 67 20
+            76 69 73 65 75 20 2C 70 7C 20 82 80 29 00 72 54
+            20 79 67 61 69 61 21 6E 7F 20 3A 80 4C 00 76 45
+            72 65 20 79 70 6F 6F 70 65 6E 74 6E 69 20 20 73
+            65 77 6B 61 7C 20 16 80 3E 00 6F 74 61 20 63 20
+            72 65 61 74 6E 69 6B 20 6E 69 20 64 66 6F 61 20
+            74 74 63 61 2C 6B 7C 20 58 80 30 00 65 52 64 61
+            74 20 65 68 72 69 6D 20 76 6F 73 65 7C 2C 52 80
+            22 00 69 46 64 6E 74 20 65 68 77 20 61 65 6E 6B
+            73 65 21 73 7F 20 04 80 45 00 65 47 74 74 6E 69
+            20 67 6F 74 20 6F 6C 63 73 6F 20 65 73 69 64 20
+            6E 61 65 67 6F 72 73 75 7C 2C 28 80 37 00 61 4D
+            6E 69 61 74 6E 69 79 20 75 6F 20 72 64 69 61 65
+            20 6C 61 72 67 6E 7C 65 2E 80 29 00 6E 61 20 64
+            69 66 68 67 20 74 6E 6F 79 20 75 6F 20 72 65 74
+        </patch>
+        <patch offset="0x20120">
+            6D 72 21 73 7F 20 1C 80 45 00 70 53 63 65 61 69
+            20 6C 6F 6D 65 76 20 73 72 61 20 65 6F 70 65 77
+            66 72 6C 75 7C 2E 2E 80 37 00 75 62 20 74 68 74
+            79 65 6C 20 61 65 65 76 79 20 75 6F 6F 20 65 70
+            2C 6E 7C 20 1C 80 29 00 6F 44 6E 20 74 6F 75 20
+            65 73 74 20 65 68 20 6D 61 63 65 72 65 6C 73 73
+            79 6C 7F 21 10 80 45 00 75 4A 70 6D 6F 20 65 76
+            20 72 6F 79 72 75 66 20 65 6F 61 20 64 6E 61 20
+            74 74 63 61 7C 6B 40 80 37 00 75 6A 74 73 62 20
+            66 65 72 6F 20 65 6F 79 20 75 61 6C 64 6E 7C 2C
+            0A 80 29 00 61 4D 65 6B 74 20 65 68 20 6D 6C 62
+            63 6F 20 6B 68 74 20 65 72 77 6E 6F 20 67 61 77
+            21 79 7F 20 0A 80 45 00 70 55 63 20 6F 6C 65 73
+            20 2E 75 6A 70 6D 66 20 72 6F 61 77 64 72 6F 20
+            20 72 61 62 6B 63 7C 20 7C 80 37 00 6E 61 20 64
+            74 61 61 74 6B 63 7C 2C 40 80 29 00 61 43 63 74
+            20 68 68 74 6D 65 6F 20 66 66 67 20 61 75 64 72
+            7F 21 28 80 45 00 65 42 69 6C 76 65 20 65 68 74
+            74 61 79 20 75 6F 63 20 6E 61 77 20 6E 69 7C 21
+            0A 80 37 00 76 45 6E 65 77 20 65 68 20 6E 75 70
+            68 73 64 65 74 20 20 6F 68 74 20 65 72 62 6E 69
+            2E 6B 7C 20 10 80 29 00 65 6E 65 76 20 72 69 67
+            65 76 75 20 2C 70 4B 20 65 65 20 70 69 66 68 67
+            69 74 67 6E 7F 21 1C 80 45 00 6F 59 20 75 61 63
+            20 6E 6E 65 65 74 20 72 70 73 63 65 61 69 20 6C
+            6F 6D 65 76 7C 73 2E 80 37 00 65 62 6F 66 65 72
+            74 20 65 68 72 20 75 6F 64 6E 62 20 67 65 6E 69
+            2C 73 7C 20 10 80 29 00 75 53 70 72 69 72 65 73
+            74 20 65 68 20 6D 69 77 68 74 61 20 73 20 65 70
+            69 63 6C 61 7F 21 2E 80 45 00 68 54 20 65 68 53
+            72 6F 75 79 65 6B 20 6E 65 6C 76 61 73 65 79 20
+            75 6F 7C 20 1C 80 37 00 6E 61 6F 20 65 70 69 6E
+            67 6E 6F 20 20 6E 68 74 20 65 61 77 20 79 6F 64
+            6E 77 7C 2C 46 80 29 00 74 53 69 72 65 6B 61 20
+            20 73 68 74 79 65 66 20 6C 61 21 6C 7F 20 34 80
+            45 00 68 54 72 65 27 65 20 73 20 61 72 62 65 69
+            20 66 70 6F 6E 65 6E 69 7C 67 3A 80 37 00 69 72
+            68 67 20 74 66 61 65 74 20 72 20 61 61 48 6F 64
+            65 6B 2C 6E 7C 20 1C 80 29 00 69 54 65 6D 61 20
+            6A 20 6D 75 20 70 69 6B 6B 63 74 20 20 6F 69 68
+            20 74 74 69 7F 21 40 80 43 00 6C 42 63 6F 20 6B
+            68 74 20 65 6C 46 73 61 20 68 69 4B 6B 63 7C 2E
+            52 80 35 00 68 74 6E 65 73 20 72 74 6B 69 20 65
+            65 62 6F 66 65 72 7C 20 76 80 27 00 75 47 6C 69
+            20 65 61 6C 64 6E 21 73 7F 20 2E 80 45 00 68 54
+            20 65 6F 44 62 75 65 6C 4C 20 72 61 61 69 20 74
+            65 6C 76 61 73 65 7C 20 40 80 37 00 68 74 20 65
+            65 66 74 65 6F 20 65 70 2C 6E 43 20 6F 72 63 75
+            7C 68 52 80 29 00 6E 61 20 64 77 73 65 65 20 70
+            61 5A 67 6E 65 69 21 66 7F 20 3A 80 4C 00 65 4B
+            70 65 79 20 75 6F 20 72 69 64 74 73 6E 61 65 63
+            61 20 64 6E 7C 20 2E 80 3E 00 6F 64 67 64 20 65
+            68 74 20 65 75 53 6F 6D 48 20 61 65 62 64 74 75
+            2C 74 7C 20 2E 80 30 00 66 49 48 20 6E 6F 61 64
+            63 20 6F 72 63 75 65 68 20 73 74 73 6C 69 2E 6C
+            7C 20 40 80 22 00 20 61 65 68 64 61 75 62 74 74
+            69 20 20 73 6F 63 69 6D 67 6E 7F 21 16 80 45 00
+            6C 42 63 6F 20 6B 68 74 20 65 75 48 64 6E 65 72
+            20 64 61 48 64 6E 53 20 61 6C 2C 70 7C 20 2E 80
+            37 00 74 53 69 72 65 6B 62 20 63 61 20 6B 6E 6F
+            65 63 74 20 65 68 65 72 73 27 7C 20 2E 80 29 00
+            6E 65 75 6F 68 67 72 20 6F 6F 20 6D 65 62 77 74
+            65 65 20 6E 6F 79 21 75 7F 20 28 80 45 00 68 43
+            6E 75 4C 2D 20 69 61 63 27 6E 20 74 6F 6D 65 76
+            64 20 72 75 6E 69 7C 67 4C 80 37 00 68 74 20 65
+            69 4C 68 67 6E 74 6E 69 20 67 69 4B 6B 63 7C 2C
+            28 80 29 00 75 4A 70 6D 69 20 20 6E 6E 61 20 64
+            69 68 20 74 65 68 20 72 69 68 68 67 7F 21 16 80
+            45 00 75 44 6B 63 74 20 65 68 53 20 69 70 6E 6E
+            6E 69 20 67 69 42 64 72 4B 20 63 69 21 6B 7C 20
+            22 80 37 00 74 41 61 74 6B 63 74 20 6F 6F 73 20
+            6F 6F 20 6E 6E 61 20 64 6F 79 27 75 6C 6C 7C 20
+            58 80 29 00 65 67 20 74 6E 6B 63 6F 65 6B 20 64
+            77 61 79 61 7F 21 22 80 4C 00 74 53 79 61 63 20
+            6C 61 20 6D 67 61 69 61 73 6E 20 74 68 74 20 65
+            61 66 74 73 7C 20 10 80 3E 00 6F 52 6C 6C 6E 69
+            20 67 74 41 61 74 6B 63 20 2C 61 57 63 74 20 68
+            6F 66 20 72 74 69 7C 2E 2E 80 30 00 6C 62 63 6F
+            20 6B 69 74 68 67 20 74 6E 61 20 64 6F 6C 6B 6F
+            66 20 72 6F 7C 20 22 80 22 00 6E 61 6F 20 65 70
+            69 6E 67 6E 74 20 20 6F 74 73 69 72 65 6B 62 20
+            63 61 21 6B 7F 20 2E 80 4C 00 6F 59 20 75 61 63
+            27 6E 20 74 65 74 6C 6C 77 20 65 68 65 72 74 20
+            65 68 7C 20 34 80 3E 00 6F 59 61 67 54 20 6C 65
+            70 65 72 6F 20 74 69 77 6C 6C 65 20 64 6E 7C 2C
+            28 80 30 00 65 4B 70 65 61 20 74 74 63 61 69 6B
+            67 6E 20 2C 68 44 6C 61 69 73 27 6D 7C 73 16 80
+            22 00 69 77 65 64 6F 20 65 70 20 6E 68 77 6E 65
+            68 20 20 65 65 72 70 61 65 70 72 61 21 73 7F 20
+            28 80 4C 00 6F 59 61 67 46 20 61 6C 65 6D 6C 20
+            61 65 65 76 20 73 68 44 6C 61 69 73 7C 6D 22 80
+            3E 00 69 77 65 64 6F 20 65 70 2C 6E 4A 20 6D 75
+            20 70 6E 69 61 20 64 6E 68 20 74 69 7C 20 2E 80
+            30 00 69 68 20 6D 69 68 68 67 20 2E 75 62 20 74
+            6F 64 27 6E 20 74 61 6C 64 6E 7C 20 6A 80 22 00
+            6E 69 74 20 65 68 66 20 61 6C 65 6D 21 73 7F 20
+            3A 80 4C 00 74 53 69 72 65 6B 64 20 72 75 6E 69
+            20 67 68 74 20 65 75 74 6E 72 7C 20 40 80 3E 00
+            66 6F 74 20 65 68 54 20 72 75 20 6E 75 50 63 6E
+            2C 68 49 20 7C 66 1C 80 30 00 6F 79 27 75 65 72
+            66 20 72 61 68 74 72 65 61 20 61 77 2E 79 62 20
+            6F 6C 6B 63 7C 2C 58 80 22 00 68 54 74 61 70 20
+            6E 75 68 63 68 20 72 75 73 74 7F 21 34 80 45 00
+            61 44 68 73 53 20 72 74 69 61 68 67 20 74 61 63
+            20 6E 6C 63 73 6F 7C 65 3A 80 37 00 68 74 20 65
+            61 67 20 70 6E 69 61 20 20 6E 6E 69 74 73 6E 61
+            2C 74 7C 20 2E 80 29 00 61 57 63 74 20 68 75 6F
+            20 74 76 65 6E 65 61 20 20 74 61 72 67 6E 21 65
+            7F 20 16 80 45 00 68 57 6E 65 56 20 67 65 20 61
+            75 6A 70 6D 20 73 6F 74 74 20 65 68 77 20 6C 61
+            2E 6C 7C 20 16 80 37 00 65 67 20 74 65 72 64 61
+            20 79 6F 66 20 72 6E 61 61 20 72 69 61 20 74 74
+            63 61 2C 6B 7C 20 10 80 29 00 6F 44 27 6E 20 74
+            65 6C 20 74 69 68 20 73 70 73 65 65 20 64 6F 66
+            6C 6F 79 20 75 6F 7F 21 1C 80 43 00 65 4B 70 65
+            62 20 6F 6C 6B 63 6E 69 20 67 6E 75 69 74 20 6C
+            68 74 20 65 6E 65 7C 64 28 80 35 00 66 6F 52 20
+            6C 6F 69 6C 67 6E 43 20 79 72 74 73 6C 61 46 20
+            61 6C 68 73 7C 2C 40 80 27 00 6C 42 63 6F 20 6B
+            68 74 20 65 69 66 61 6E 20 6C 6C 63 77 61 7F 21
+            3A 80 45 00 75 4A 70 6D 69 20 20 6E 61 63 65 72
+            65 6C 73 73 79 6C 61 20 64 6E 7C 20 16 80 37 00
+            69 54 65 67 20 72 70 55 65 70 63 72 74 75 77 20
+            6C 69 20 6C 65 67 20 74 6F 79 2C 75 7C 20 10 80
+            29 00 61 54 65 6B 79 20 75 6F 20 72 69 74 65 6D
+            20 2C 61 4D 65 6B 69 20 20 74 69 6D 73 73 7F 21
+            2E 80 45 00 61 53 61 67 20 74 69 66 65 72 20 73
+            69 68 68 67 61 20 64 6E 6C 20 77 6F 7C 20 22 80
+            37 00 69 54 65 67 20 72 68 53 74 6F 2C 73 4A 20
+            6D 75 20 70 72 6F 62 20 6F 6C 6B 63 7C 20 16 80
+            29 00 68 74 20 65 6F 6C 20 77 68 73 74 6F 20 2C
+            75 44 6B 63 74 20 65 68 68 20 67 69 21 68 7F 20
+            28 80 4C 00 73 50 63 79 6F 68 43 20 75 72 68 73
+            72 65 67 20 65 6F 20 73 69 72 68 67 7C 74 3A 80
+            3E 00 68 74 6F 72 67 75 20 68 6F 79 2C 75 49 20
+            20 66 6F 79 27 75 65 72 7C 20 1C 80 30 00 6F 63
+            6E 72 72 65 64 65 20 2E 61 77 63 74 20 68 6F 66
+            20 72 20 61 68 74 6F 72 7C 77 5E 80 22 00 69 72
+            68 67 20 74 66 61 65 74 77 72 72 61 21 64 7F 20
+            1C 80 4C 00 65 44 69 76 20 6C 65 52 65 76 73 72
+            20 65 61 63 20 6E 75 70 20 74 69 42 6F 73 7C 6E
+            3A 80 3E 00 65 62 69 68 64 6E 79 20 75 6F 69 20
+            20 6E 20 61 6C 66 73 61 2C 68 7C 20 22 80 30 00
+            74 53 79 61 63 20 6C 61 2C 6D 53 20 61 74 64 6E
+            61 20 64 6E 62 20 6F 6C 6B 63 7C 20 6A 80 22 00
+            68 74 20 65 74 6F 65 68 20 72 61 77 21 79 7F 20
+            2E 80 45 00 20 41 68 63 70 6F 6F 20 74 66 6E 65
+            66 20 6C 6F 6F 6C 73 77 74 20 65 68 7C 20 58 80
+            37 00 65 48 64 61 50 20 65 72 73 73 73 20 6F 74
+            70 6D 7C 2C 4C 80 29 00 65 4B 70 65 79 20 75 6F
+            20 72 75 67 72 61 20 64 70 75 7F 21 28 80 43 00
+            65 4B 20 6E 68 63 69 61 73 6E 68 20 61 65 79 76
+            61 20 74 74 63 61 73 6B 7C 2C 28 80 35 00 6C 42
+            63 6F 20 6B 6F 74 61 20 6F 76 64 69 74 20 65 68
+            63 20 6D 6F 6F 62 7C 2E 22 80 27 00 68 74 6E 65
+            73 20 72 74 6B 69 20 65 65 62 77 74 65 65 20 6E
+            6F 6D 65 76 21 73 7F 20 34 80 4C 00 65 4B 27 6E
+            20 73 68 53 72 6F 75 79 65 6B 20 6E 65 72 63 61
+            65 68 7C 73 34 80 3E 00 61 66 20 72 6F 66 77 72
+            72 61 21 64 41 20 63 20 72 61 6C 65 73 65 7C 73
+            2E 80 30 00 75 6A 70 6D 63 20 6E 61 67 20 74 65
+            79 20 75 6F 6B 20 6F 6E 6B 63 64 65 7C 20 64 80
+            22 00 75 6F 20 74 66 6F 74 20 65 68 61 20 72 69
+            7F 21 16 80 43 00 6F 44 27 6E 20 74 75 6A 70 6D
+            69 20 20 6E 6E 6F 61 20 63 20 6F 72 63 75 69 68
+            67 6E 7C 20 28 80 35 00 75 47 6C 69 2C 65 48 20
+            27 65 6C 6C 68 20 74 69 79 20 75 6F 77 20 74 69
+            7C 68 70 80 27 00 20 61 6C 46 73 61 20 68 69 4B
+            6B 63 7F 21 16 80 45 00 61 5A 67 6E 65 69 20 66
+            61 68 20 73 6F 70 65 77 66 72 6C 75 74 20 72 68
+            77 6F 2C 73 7C 20 2E 80 37 00 65 4B 70 65 79 20
+            75 6F 20 72 69 64 74 73 6E 61 65 63 73 20 20 6F
+            65 68 7C 20 5E 80 29 00 61 63 27 6E 20 74 65 67
+            20 74 6C 63 73 6F 21 65 7F 20 54 00 40 00 A3 81
+            81 81 96 81 CF 84 85 81 A4 8A CA EF 6D 81 C3 81
+            CE EF 45 89 D6 8A C4 81 5C 85 5D 85 E3 EF 58 85
+            A1 81 7C 00 54 00 2E 00 A5 81 98 81 C5 81 E4 EF
+            A1 81 C1 81 C3 81 C0 EF E3 EF 91 81 A8 81 12 00
+            7F 00 22 80 45 00 74 41 61 74 6B 63 45 20 65 6C
+            74 63 69 72 20 63 68 54 6E 75 65 64 20 72 70 75
+            7C 20 10 80 37 00 6C 63 73 6F 20 65 6E 61 20 64
+            6F 79 27 75 6C 6C 67 20 74 65 73 20 6F 74 70 70
+            64 65 7C 2C 2E 80 29 00 77 53 65 65 20 70 72 66
+            6D 6F 66 20 72 61 68 74 72 65 61 20 61 77 21 79
+            7F 20 30 00 40 00 A4 8A CA EF 6D 81 B9 81 D8 EA
+            58 85 A1 81 7E 00 04 00 7E 00 03 00 7E 00 02 00
+            C3 81 59 85 B8 81 A9 81 DA EF D6 8A 78 89 CE EF
+            45 89 D6 8A B9 81 7C 00 30 00 2E 00 DE 84 A2 81
+            12 00 A9 81 B4 EE 99 EE C4 81 5C 85 2A 83 EB 84
+            EC 84 3A 00 2E 82 95 82 82 84 CE 81 B8 81 0A 00
+            81 81 B1 81 C9 81 C0 82 3C 00 E0 EF 16 00 16 00
+            7F 00 30 00 40 00 A4 8A CA EF 6D 81 B9 81 D8 EA
+            58 85 A1 81 7E 00 04 00 7E 00 05 00 7E 00 06 00
+            C3 81 59 85 B8 81 9A 88 20 00 9F 88 CE EF 45 89
+            D6 8A B9 81 7C 00 30 00 2E 00 DE 84 A2 81 12 00
+            A9 81 5E 82 C4 81 D8 82 D9 82 9A 88 20 00 9F 88
+            3A 00 97 82 5E 82 94 84 CE 81 92 81 B0 81 C9 81
+            91 81 02 00 A1 81 C0 82 3C 00 E0 EF 16 00 16 00
+            7F 00 3A 80 3E 00 75 51 63 69 6C 6B 20 79 6F 6D
+            65 76 7E 20 7E 02 7E 04 2E 03 74 20 65 68 7C 6E
+            1C 80 30 00 72 70 73 65 20 73 69 6B 6B 63 66 20
+            72 6F 54 20 72 68 73 75 20 74 69 4B 6B 63 7F 21
+            3A 80 3E 00 75 51 63 69 6C 6B 20 79 6F 6D 65 76
+            7E 20 7E 04 7E 05 2E 06 74 20 65 68 7C 6E 16 80
+            30 00 72 70 73 65 20 73 69 6B 6B 63 66 20 72 6F
+            43 20 6E 61 6F 6E 20 6E 72 44 6C 69 21 6C 7F 20
+            30 00 40 00 A4 8A CA EF 6D 81 B9 81 D8 EA 58 85
+            A1 81 7E 00 02 00 7E 00 04 00 7E 00 03 00 C3 81
+            59 85 B8 81 A9 81 DA EF D6 8A 78 89 CE EF 45 89
+            D6 8A B9 81 7C 00 30 00 2E 00 DE 84 A2 81 12 00
+            A9 81 46 84 CE 84 CF 84 3A 00 88 89 A7 89 A6 89
+            6D 81 9F 88 CA EF 02 89 45 89 6D 81 3C 00 E0 EF
+            16 00 16 00 7F 00 30 00 40 00 E6 EF 1A 00 D6 8A
+            DC EF EE 84 CE 81 B5 EE 80 84 EE 84 C0 82 94 81
+            A9 81 DA EF D6 8A 78 89 CE EF 45 89 D6 8A B9 EF
+            A3 81 B9 81 55 84 65 84 94 81 7C 00 30 00 2E 00
+            DE 84 A2 81 12 00 A9 81 46 84 CE 84 CF 84 3A 00
+            F8 88 D6 8A F9 EF 8B 8A F5 EF 01 88 CC EF 3C 00
+            E0 EF 16 00 16 00 7F 00 30 00 40 00 A4 8A CA EF
+            6D 81 B9 81 C2 EF A8 81 98 81 C3 81 B7 EF D8 82
+            D9 82 92 81 B3 81 81 81 88 81 DA EF D6 8A 78 89
+            CE EF 45 89 D6 8A B9 81 DE 84 A2 81 12 00 7C 00
+            30 00 2E 00 46 84 CE 84 CF 84 3A 00 05 8A 9A 88
+            01 89 8F 88 D6 8A 45 89 01 88 A4 89 6D 81 D6 8A
+            3C 00 E0 EF 16 00 16 00 7F 00 30 00 40 00 A4 8A
+            CA EF 6D 81 B9 81 92 81 F0 EF 88 81 A1 81 7E 00
+            06 00 94 81 75 84 91 81 10 00 7E 00 02 00 94 81
+            83 81 C0 81 A2 81 C3 81 55 84 65 84 94 81 7C 00
+            30 00 2E 00 DA EF D6 8A 78 89 CE EF 45 89 D6 8A
+            12 00 A9 81 46 84 CE 84 CF 84 3A 00 81 88 00 88
+            6D 81 02 89 87 8A 20 00 01 89 1A 00 6D 81 3C 00
+            E0 EF 16 00 16 00 7F 00 30 00 40 00 A4 8A CA EF
+            6D 81 B9 81 92 81 F0 EF 88 81 A1 81 7E 00 06 00
+            94 81 75 84 91 81 10 00 7E 00 02 00 94 81 83 81
+            C0 81 A2 81 C3 81 55 84 65 84 94 81 7C 00 30 00
+            2E 00 9A 88 20 00 9F 88 CE EF 45 89 D6 8A 12 00
+            46 84 CE 84 CF 84 3A 00 F5 EF CC EF 8B 8A B4 8A
+            6D 81 8A 8A D6 8A D7 EF 07 89 CA EF 20 00 88 89
+            3C 00 E0 EF 16 00 16 00 7F 00 30 00 40 00 A4 8A
+            CA EF 6D 81 B9 81 92 81 F0 EF 88 81 A1 81 7E 00
+            04 00 94 81 75 84 91 81 10 00 7E 00 00 00 94 81
+            83 81 C0 81 A2 81 C3 81 55 84 65 84 94 81 7C 00
+            30 00 2E 00 DA EF D6 8A 78 89 CE EF 45 89 D6 8A
+            B9 81 5C 85 5D 85 12 00 46 84 CE 84 CF 84 3A 00
+            A7 89 01 89 D6 8A D5 EF D6 8A 00 88 20 00 DA EF
+            6D 81
+        </patch>
+        <patch offset="0x2107c">
+            40 80 45 00 68 43 72 61 65 67 7E 20 2E 04 74 20
+            65 68 20 6E 6F 6D 65 76 7E 20 7C 00 34 80 37 00
+            6E 61 20 64 72 70 73 65 20 73 75 70 63 6E 20 68
+            6F 66 20 72 68 74 7C 65 28 80 29 00 69 68 68 67
+            73 2D 65 70 64 65 53 20 79 6B 48 20 67 69 20 68
+            6C 43 77 61 7F 21 40 80 45 00 68 43 72 61 65 67
+            7E 20 2E 04 74 20 65 68 20 6E 6F 6D 65 76 7E 20
+            7C 00 34 80 37 00 6E 61 20 64 72 70 73 65 20 73
+            75 70 63 6E 20 68 6F 66 20 72 68 74 7C 65 10 80
+            29 00 6F 62 6D 6F 72 65 6E 61 2D 67 69 6C 65 6B
+            44 20 76 65 6C 69 52 20 76 65 72 65 65 73 7F 21
+            40 80 43 00 68 43 72 61 65 67 7E 20 2E 04 74 20
+            65 68 20 6E 6F 6D 65 76 7E 20 7C 00 16 80 35 00
+            6E 61 20 64 72 70 73 65 20 73 69 6B 6B 63 74 20
+            20 6F 72 63 73 75 20 68 68 74 6D 65 7C 20 46 80
+            27 00 69 77 68 74 74 20 65 68 53 20 6D 75 20 6F
+            6D 53 73 61 21 68 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 02 22 80 3E 00 6E 61 20 64 72 70 73 65
+            20 73 75 70 63 6E 20 68 6F 74 75 20 6C 6E 61 65
+            68 73 7C 20 1C 80 30 00 68 74 20 65 2E 34 30 30
+            2D 30 65 79 72 61 6F 2D 64 6C 4B 20 6B 69 6B 6F
+            6E 65 7C 21 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 04 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 00 64 80 3E 00 6E 61 20 64 72 70 73 65
+            20 73 69 6B 6B 63 7C 2C 34 80 30 00 65 56 74 72
+            63 69 6C 61 52 20 6C 6F 69 6C 67 6E 41 20 74 74
+            63 61 7C 6B 22 80 22 00 73 69 61 20 73 20 72 74
+            6E 6F 20 67 6E 61 69 74 61 2D 72 69 6D 20 76 6F
+            21 65 7F 20 2E 80 4C 00 75 51 63 69 6C 6B 20 79
+            6F 6D 65 76 7E 20 7E 02 7E 04 20 03 72 6F 7E 20
+            7E 06 7E 04 2E 05 7C 20 04 80 3E 00 72 70 73 65
+            20 73 6C 61 20 6C 75 70 63 6E 65 68 20 73 72 6F
+            61 20 6C 6C 6B 20 63 69 73 6B 7C 2C 0A 80 30 00
+            6F 59 61 67 54 20 6C 65 70 65 72 6F 20 74 6F 6D
+            65 76 20 73 6E 69 74 73 6E 61 6C 74 2C 79 7C 20
+            1C 80 22 00 6E 49 75 70 73 74 73 20 74 65 74 20
+            65 68 64 20 73 65 69 74 61 6E 69 74 6E 6F 7F 2C
+            16 80 45 00 70 53 6E 69 74 20 65 68 6A 20 79 6F
+            74 73 63 69 20 6B 6E 6F 65 63 20 2E 68 74 6E 65
+            7C 20 10 80 37 00 72 70 73 65 20 73 69 6B 6B 63
+            66 20 72 6F 41 20 6F 74 69 6D 20 63 75 53 6C 70
+            78 65 7C 2C 16 80 29 00 74 41 72 20 6E 61 65 67
+            20 3A 6C 46 69 79 67 6E 50 20 77 6F 72 65 42 20
+            6D 6F 21 62 7F 20 3A 80 4C 00 66 49 54 20 20 2C
+            61 48 6B 77 6A 20 6D 75 73 70 61 20 61 77 2E 79
+            7C 20 40 80 3E 00 6F 64 27 6E 20 74 75 72 68 73
+            61 20 74 66 72 65 68 20 6D 69 7C 2C 46 80 30 00
+            65 48 6C 27 20 6C 6F 63 6E 75 65 74 20 72 69 77
+            68 74 61 20 7C 20 5E 80 22 00 6F 54 61 6D 61 68
+            6B 77 42 20 73 75 65 74 21 72 7F 20 28 80 4C 00
+            20 41 61 63 65 72 65 6C 73 73 6A 20 6D 75 20 70
+            61 6D 65 6B 20 73 6F 79 7C 75 1C 80 3E 00 6E 61
+            65 20 73 61 20 79 68 54 75 72 74 73 4B 20 63 69
+            20 6B 61 74 67 72 74 65 7C 2C 2E 80 30 00 76 45
+            6E 65 61 20 74 66 72 65 79 20 75 6F 62 20 6F 6C
+            6B 63 69 20 2E 74 7C 20 2E 80 22 00 61 77 63 74
+            20 68 68 77 72 65 20 65 61 43 6D 6D 20 79 61 6C
+            64 6E 21 73 7F 20 3A 80 45 00 66 49 52 20 6B 65
+            61 6B 65 6B 20 6E 61 6C 64 6E 2E 73 74 20 65 68
+            7C 20 10 80 37 00 65 6E 74 78 68 20 74 69 20 73
+            61 63 20 6E 69 70 65 6C 6F 20 20 6E 61 64 61 6D
+            65 67 7C 2C 3A 80 29 00 6C 42 63 6F 20 6B 68 74
+            20 65 69 66 73 72 20 74 75 70 63 6E 21 68 7F 20
+            3A 80 4C 00 20 41 61 63 65 72 65 6C 73 73 6A 20
+            6D 75 2D 70 6E 69 63 20 6E 61 7C 20 4C 80 3E 00
+            6F 6C 65 73 74 20 20 6F 68 53 65 69 6B 6E 61 79
+            75 6B 7C 2C 3A 80 30 00 61 4D 65 6B 69 20 20 74
+            69 6D 73 73 20 2E 68 74 6E 65 68 20 74 69 7C 20
+            28 80 22 00 65 46 20 69 6F 4C 67 6E 6F 20 20 6E
+            68 74 20 65 61 77 20 79 6F 64 6E 77 7F 21 34 80
+            45 00 61 4D 68 63 6E 69 20 65 75 47 20 6E 70 55
+            65 70 20 72 75 68 74 72 7C 73 16 80 37 00 74 61
+            63 20 6F 6C 65 73 72 20 6E 61 65 67 20 2C 69 47
+            65 76 44 20 65 65 4A 20 79 61 7C 20 40 80 29 00
+            6F 6E 6F 20 65 70 69 6E 67 6E 74 20 20 6F 73 75
+            20 65 74 69 7F 21 2E 80 45 00 6F 44 62 75 65 6C
+            52 20 6C 6F 69 6C 67 6E 53 20 62 6F 74 61 63 20
+            6E 61 7C 20 1C 80 37 00 69 68 20 74 65 73 65 76
+            61 72 20 6C 69 74 65 6D 20 73 70 75 63 20 6F 6C
+            65 73 7C 2C 10 80 29 00 74 53 70 6F 69 20 20 74
+            65 62 6F 66 65 72 69 20 20 74 65 67 73 74 67 20
+            69 6F 67 6E 7F 21 28 80 45 00 6C 42 63 6F 20 6B
+            68 74 20 65 69 72 69 73 67 6E 54 20 6D 6F 68 61
+            77 61 7C 6B 28 80 37 00 75 42 74 73 72 65 20 2E
+            68 74 6E 65 73 20 72 74 6B 69 20 65 68 77 6C 69
+            7C 65 2E 80 29 00 2C 54 48 20 77 61 20 6B 61 66
+            6C 6C 20 73 69 77 65 64 6F 20 65 70 21 6E 7F 20
+            40 80 45 00 72 43 75 6F 68 63 62 2D 6F 6C 6B 63
+            74 20 65 68 66 20 73 61 7C 74 22 80 37 00 61 43
+            6E 6E 6E 6F 44 20 69 72 6C 6C 20 2C 69 54 65 6D
+            61 20 73 20 65 77 70 65 7C 20 64 80 29 00 73 61
+            43 20 6D 61 79 6D 6C 20 6E 61 73 64 7F 21 24 00
+            40 00 2B 83 CF 84 3A 00 02 89 8F 88 01 88 A0 89
+            01 88 9F 88 B4 8A 6D 81 3C 00 85 81 10 00 6C 85
+            B3 81 C4 81 CF 84 C4 81 EE 84 E3 EF FD 82 C6 81
+            85 81 87 81 90 81 12 00 7C 00 24 00 2E 00 A0 81
+            81 81 A3 81 94 81 CF 84 B9 81 5F 85 F2 EF 98 81
+            A2 81 A8 81 C3 81 10 00 A2 81 A8 81 E4 EF 90 81
+            86 89 05 8A 94 81 B0 81 C2 EF 88 81 B8 81 A8 81
+            D4 EF 16 00 7F 00 22 80 4C 00 75 4A 70 6D 61 20
+            20 74 20 61 6E 6B 63 6F 65 6B 2D 64 6F 64 6E 77
+            52 20 75 79 7C 20 3A 80 3E 00 6E 61 20 64 20 61
+            75 73 64 64 6E 65 53 20 6F 68 79 72 6B 75 6E 65
+            7C 20 10 80 30 00 61 63 20 6E 6E 6B 63 6F 20 6B
+            6F 79 20 75 75 6F 20 74 66 6F 74 20 65 68 61 20
+            72 69 7C 2C 10 80 22 00 74 53 79 61 73 20 61 68
+            70 72 61 20 74 66 72 65 61 20 6B 20 6F 6E 6B 63
+            6F 64 6E 77 7F 21 58 80 4C 00 75 51 63 69 6C 6B
+            20 79 6F 6D 65 76 7E 20 7E 02 7E 04 2E 03 7C 20
+            1C 80 3E 00 68 74 6E 65 70 20 65 72 73 73 70 20
+            6E 75 68 63 74 20 20 6F 6E 75 65 6C 73 61 7C 68
+            46 80 30 00 68 74 20 65 6F 54 61 6D 61 68 6B 77
+            42 20 73 75 65 74 21 72 7C 20 68 80 22 00 46 28
+            63 61 6E 69 20 67 69 72 68 67 29 74 7F 20 34 80
+            43 00 68 57 6C 69 20 65 69 72 69 73 67 6E 69 20
+            20 6E 20 61 75 6A 70 6D 7C 2E 0A 80 35 00 72 70
+            73 65 20 73 6C 61 20 6C 68 74 65 72 20 65 75 70
+            63 6E 20 68 75 62 74 74 6E 6F 2C 73 7C 20 10 80
+            27 00 69 46 69 6E 68 73 74 20 65 68 20 6D 69 77
+            68 74 43 20 6E 6F 6F 64 20 72 69 44 65 76 7F 21
+            10 80 45 00 65 47 20 74 6C 63 73 6F 20 65 6E 61
+            20 64 70 73 6E 69 74 20 65 68 73 20 69 74 6B 63
+            7C 2E 1C 80 37 00 68 74 6E 65 70 20 65 72 73 73
+            70 20 6E 75 68 63 74 20 20 6F 6E 75 65 6C 73 61
+            7C 68 46 80 29 00 68 74 20 65 65 4D 69 78 61 63
+            20 6E 79 54 68 70 6F 6F 21 6E 7F 20 16 80 4C 00
+            75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20 7E 04
+            7E 03 2E 02 74 20 65 68 20 6E 72 70 73 65 7C 73
+            4C 80 3E 00 75 70 63 6E 20 68 6F 66 20 72 65 52
+            6B 6B 6B 61 6E 65 7C 2C 16 80 30 00 65 52 65 70
+            74 61 69 20 20 74 70 75 74 20 20 6F 68 74 65 72
+            20 65 69 74 65 6D 21 73 7C 20 68 80 22 00 46 28
+            63 61 6E 69 20 67 69 72 68 67 29 74 7F 20 58 80
+            45 00 75 51 63 69 6C 6B 20 79 6F 6D 65 76 7E 20
+            7E 06 7E 04 2E 05 7C 20 04 80 37 00 68 74 6E 65
+            70 20 65 72 73 73 6B 20 63 69 20 6B 6F 66 20 72
+            68 53 65 69 6B 6E 61 79 75 6B 7C 21 68 80 29 00
+            46 28 63 61 6E 69 20 67 69 72 68 67 29 74 7F 20
+            58 80 4C 00 75 51 63 69 6C 6B 20 79 6F 6D 65 76
+            7E 20 7E 02 7E 04 2E 03 7C 20 28 80 3E 00 68 74
+            6E 65 70 20 65 72 73 73 6B 20 63 69 20 6B 6F 74
+            6C 20 75 61 63 6E 7C 68 28 80 30 00 68 74 20 65
+            6E 61 69 74 61 2D 72 69 54 20 72 68 73 75 20 74
+            69 4B 6B 63 7C 21 68 80 22 00 46 28 63 61 6E 69
+            20 67 69 72 68 67 29 74 7F 20 58 80 4C 00 75 51
+            63 69 6C 6B 20 79 6F 6D 65 76 7E 20 7E 04 7E 03
+            2E 02 7C 20 28 80 3E 00 68 74 6E 65 70 20 65 72
+            73 73 6B 20 63 69 20 6B 6F 74 6C 20 75 61 63 6E
+            7C 68 16 80 30 00 74 73 65 65 2D 6C 69 70 72 65
+            69 63 67 6E 43 20 6E 61 6F 6E 20 6E 72 44 6C 69
+            21 6C 7C 20 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 58 80 4C 00 75 51 63 69
+            6C 6B 20 79 6F 6D 65 76 7E 20 7E 06 7E 05 2E 02
+            7C 20 1C 80 3E 00 68 74 6E 65 70 20 65 72 73 73
+            70 20 6E 75 68 63 74 20 20 6F 6E 75 65 6C 73 61
+            7C 68 3A 80 30 00 68 74 20 65 78 41 6C 65 53 20
+            69 70 20 6E 6E 4B 63 75 6C 6B 21 65 7C 20 68 80
+            22 00 46 28 63 61 6E 69 20 67 69 72 68 67 29 74
+            7F 20 40 80 4C 00 68 43 72 61 65 67 7E 20 2E 04
+            74 20 65 68 20 6E 6F 6D 65 76 7E 20 7C 00 28 80
+            3E 00 6E 61 20 64 61 72 69 70 6C 64 20 79 61 74
+            20 70 75 70 63 6E 20 68 6F 66 7C 72 3A 80 30 00
+            68 74 20 65 61 4D 68 63 6E 69 20 65 75 47 20 6E
+            70 55 65 70 21 72 7C 20 10 80 22 00 61 46 74 73
+            72 65 74 20 70 61 20 73 61 6D 65 6B 69 20 20 74
+            74 73 6F 72 67 6E 72 65 7F 21 40 80 4C 00 68 43
+            72 61 65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D
+            65 76 7E 20 7C 02 34 80 3E 00 6E 61 20 64 72 70
+            73 65 20 73 75 70 63 6E 20 68 6F 74 66 20 72 69
+            7C 65 76 80 30 00 68 74 20 65 61 4D 20 78 75 4F
+            21 74 7C 20 68 80 22 00 46 28 63 61 6E 69 20 67
+            69 72 68 67 29 74 7F 20 40 80 4C 00 68 43 72 61
+            65 67 7E 20 2E 06 74 20 65 68 20 6E 6F 6D 65 76
+            7E 20 7C 02 04 80 3E 00 6E 61 20 64 69 6B 6B 63
+            74 20 20 6F 77 73 65 65 20 70 77 61 79 61 61 20
+            79 6E 68 74 6E 69 7C 67 22 80 30 00 69 77 68 74
+            44 20 75 6F 6C 62 20 65 6F 52 6C 6C 6E 69 20 67
+            6F 53 61 62 21 74 7C 20 68 80 22 00 46 28 63 61
+            6E 69 20 67 69 72 68 67 29 74 7F 20 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 45 43 35 50 02 00 7C 1C
+            02 00 D6 1C 02 00 1E 1D 02 00 58 1D 02 00 96 1D
+            C8 70 86 B8 65 91 3F D9 43 51 16 BC 55 11 FC 17
+            98 44 02 D0 B7 D8 F2 CF 52 13 37 51 E7 25 47 44
+            F2 EA CE C9 D1 65 44 19 CD 44 D7 6E 53 0E 6E E6
+            10 0B 0F 83 71 A8 F7 FF 29 98 B3 83 62 E9 00 65
+            D3 04 2B DF D6 F9 C6 29 D6 2F 6F 7B 2F 87 14 73
+            08 2D 98 4E 68 56 39 DA 5A 97 40 68 DB D7 9E 67
+            BE FA 7A CB 73 8B D9 6C A6 71 8C 5C A9 EC C6 61
+            AC 00 4D F0 70 A5 3B 60 57 5F 99 B4 A6 60 27 8F
+            89 34 5E CC 87 3B 89 EC BB 3B E5 07 02 43 E7 9D
+            0E 88 46 D7 DB 3C DB 29 14 4E 57 81 F0 3B C8 F1
+            C8 5B D1 89 A0 09 A5 93 32 A7 6E F8 0D A3 E0 9D
+            A3 BC 06 F9 73 D2 07 D6 79 18 16 CA 04 CB A6 70
+            4B 83 7A EF C5 B6 29 53 61 8A 6E 4B F6 AF 2F 87
+            52 4F 81 71 A2 43 3C E8 A0 24 60 77 55 7E D6 1D
+            51 E7 BB 4E 7C 60 B8 D2 C3 DD BB 0B A7 31 9A 06
+            77 A3 45 1C E6 EB 89 AE AF 0B 72 4C B4 53 85 C6
+            81 DE 52 1C F7 8B 6D CD 65 E8 3C 98 74 37 5C AB
+            02 9F 5F 5D 1E CF 21 FD 52 66 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 5C 61 DE 22 BF DB 99 88
+            D9 89 BF A2 89 C4 DC BE C8 8D 0B 93 C2 47 CF 91
+            27 F4 A8 A6 CF 1B E4 6C BD EB A0 D1 CD 5A F7 71
+            EE 28 92 76 40 D3 68 C4 00 5D 44 51 28 C0 26 16
+            A7 A2 2D 58 48 27 43 FD C7 64 E6 34 DA 0A 46 94
+            FE BB 7F F8 0B A3 8E F9 2F DB C7 24 31 CB 6C 21
+            BB D0 2D 79 34 EA F9 69 81 FB 42 79 C3 DD F4 2F
+            50 3C 97 5B 33 8C 8B B1 76 6F 11 1C 8C D8 ED 25
+            87 ED 9C 66 C7 44 40 D0 C0 68 E7 58 19 A6 22 D7
+            47 B7 1F 45 C5 D1 1E 38 60 98 C9 55 60 EE 6A 8C
+            01 38 A7 A3 03 21 65 03 6F E4 A0 82 89 E3 A7 15
+            69 EA 58 8E A6 D6 2E BE 15 A4 B2 A1 08 5F B7 6D
+            A4 B4 80 FD CF A9 0C C4 7A E9 D3 21 E2 CF BF 93
+            C4 F8 84 26 97 8B 6D BF 45 57 5E 51 52 6D C9 EE
+            B4 8A 20 C0 BE 74 EE 4A 73 1F 60 DD 7D 2E 38 F1
+            B3 7C 19 62 69 AF 5B 88 A0 0B BD 06 FD CF B0 01
+            8D E4 24 7A 9F 80 3E 19 E5 FD 4F B1 B4 12 50 95
+            DB 7C D6 80 5D A5 B3 F5 9C 10 1A 2F 86 28 FA 32
+            91 5E AC 0F 1B 28 72 9E CB C6 66 75 A0 90 34 27
+            68 C0 A5 8F E8 5A DC F7 EC A7 19 12 02 7D EB 20
+            DA D5 1D 7E F3 2F 70 B9 A6 32 AE E9 C9 AA E0 05
+            AF 2A 1F 69 92 E0 4C 67 2A 63 3A 07 45 A2 29 D4
+            95 C8 E6 05 B7 55 5C 81 A7 8E E5 DA B5 0B FE 67
+            D0 E9 8C 89 68 3B D0 1D B2 B8 0B 98 E2 29 5C A5
+            9C B7 88 9F 69 82 A3 39 B6 A7 4F 0B EA 37 FF 27
+            C3 1E 5B 7A B1 D4 8B 83 DA 11 97 04 D9 79 E8 4E
+            CE 1B BA 89 AE 5B FF F7 5C 1B 91 B2 75 52 17 E0
+            93 6D 1F 0B 10 8A 41 97 D7 E8 84 AE E0 C6 54 BB
+            B4 30 73 4D CD 19 47 20 12 41 66 41 A5 7B 5C 38
+            48 9E D0 41 EB 79 22 33
+        </patch>
+        <patch offset="0x21fe4">
+            FE 8D 05 79 09 93 AB 1D CD 64 2E 6B BC 8B 38 F0
+            09 80 F3 3D F3 62 6F A9 8C 3E 71 9D F7 66 AB E5
+            04 16 95 86 FE 2A A8 2E 8A 4C D7 B9 7E 87 7F 3A
+        </patch>
+        <patch offset="0x22024">
+            8F 9D 55 C8 D9 2A ED 2D E9 5E 19 D7 A7 3C C7 90
+            50 95 3D 39 27 39 8A 55 FF 8C 33 3E 7A AD C5 F5
+            68 43 A9 6C 99 50 F7 DE BC F4 8E 5C E6 13 1E E7
+            5B A3 3A 7E F1 AE 5B 01 AD A9 37 A5 0A 78 12 67
+            49 E8 86 40
+        </patch>
+        <patch offset="0x22074">
+            2B F7 88 FD 39 2D EB AC A9 AA C1 59 8D B3 6A C4
+            9F 7F D7 78 8B B8 B6 FE 90 F0 E3 60 1E 0F 1C 3A
+        </patch>
+        <patch offset="0x220a4">
+            15 10 E1 7E 28 20 4C D8 49 E1 36 49 60 9E F7 24
+            F0 E9 62 FE 7E F3 63 B3 13 1B E4 5F CC C2 80 74
+            4B 00 C0 B4 FA 1A DF 8E CE 87 69 66 F4 8A 37 00
+            50 1E
+        </patch>
+        <patch offset="0x220e4">
+            BC 26 4D DC 30 B9 33 3D 2D F7 9B F7 F7 0A 1D 6F
+            9A 7F BC 00 56 59 B7 D7 66 65 C9 9A 6C EF C7 15
+            6E 7A 17 28 87 8C 5B B0 92 8B 5C F0 1C 36 E8 A7
+            D1 CD 39 68 23 6F B2 FC 9D 4E 56 B0 D0 5C D7 6C
+            A5 26 03 0D B2 D3 0F 44 4B 76 46 1E A3 20 74 73
+            D6 6E 44 E0 CE 15 60 95 41 4A 85 E1 61 49 BC A0
+            BF F9 8B 10 DD 6F
+        </patch>
+        <patch offset="0x309d6">
+            EB 0F DA 0E B8 0D 97 0C 75 0A 53 08 30
+        </patch>
+        <patch offset="0x36e8e">
+            16 97
+        </patch>
+        <patch offset="0x370f2">
+            91 F0
+        </patch>
+        <patch offset="0x3718e">
+            C8 08
+        </patch>
+        <patch offset="0x3720c">
+            2A 48
+        </patch>
+        <patch offset="0x43c04">
+            B0 50 10 D3
+        </patch>
+        <patch offset="0x43c22">
+            1E F2 43 20
+        </patch>
+        <patch offset="0x43c52">
+            C5 BD 18 7E
+        </patch>
+        <patch offset="0x44124">
+            06
+        </patch>
+        <patch offset="0x44142">
+            EF 80 0D 00 C3 80 0D 00 E5 80 0D 00 E6 80 0D 00
+            EF 80 0D 00 F4 80 0D 00 00 00 0D 00 EE 80 0D 00
+            00 00 0D 00 E1 80 0D 00 F4 80 0D 00 E2 80 0D 00
+            00 00 0D 00 E9 80 0D 00 E1 80 0D 00 F9 80 0D 00
+            EE 80 0D 00 E3 80 0D 00 EF 80 0D 00 F5 80 0D 00
+            EB 80 0D 00 F5 80 0D 00 E5 80 0D 00 00 00 0D 00
+            EE 80 0D 00 00 00 0D 00 F4 80 0D 00 E7 80 0D 00
+            E2 80 0D 00 EF 80 0D 00 AE 80 0D 00 E5
+        </patch>
+        <patch offset="0x441ca">
+            E9 80 0D 00 F4 80 0D 00 F3 80 0D 00 EE 80 0D 00
+            E8 80 0D 00 E9 80 0D 00 E7 80 0D 00 E5 80 0D 00
+            EE
+        </patch>
+        <patch offset="0x441f6">
+            E7 80 0D 00 E1 80 0D 00 E5 80 0D 00 EC 80 0D 00
+            00 00 0D 00 F8 80 0D 00 E5 80 0D 00 E4 80 0D 00
+            E3 80 0D 00 00 00 0D 00 E5 80 0D 00 E9 80 0D 00
+            E7 80 0D 00 F4 80 0D 00 F4 80 0D 00 E9 80 0D 00
+            E5 80 0D 00 E9 80 0D 00 F2 80 0D 00 E3 80 0D 00
+            EE 80 0D 00 EC 80 0D 00 F4 80 0D 00 E7 80 0D 00
+            AC 80 0D 00 E9
+        </patch>
+        <patch offset="0x44266">
+            F6 80 0D 00 EC 80 0D 00 00 00 0D 00 E5 80 0D 00
+            E9
+        </patch>
+        <patch offset="0x44282">
+            E6
+        </patch>
+        <patch offset="0x4428e">
+            E5
+        </patch>
+        <patch offset="0x442ae">
+            06
+        </patch>
+        <patch offset="0x442cc">
+            EF 80 0D 00 C3 80 0D 00 E5 80 0D 00 E6 80 0D 00
+            EF 80 0D 00 F4 80 0D 00 00 00 0D 00 EE 80 0D 00
+            00 00 0D 00 E1 80 0D 00 F4 80 0D 00 E2 80 0D 00
+            00 00 0D 00 E9 80 0D 00 E1 80 0D 00 F9 80 0D 00
+            EE 80 0D 00 E3 80 0D 00 EF 80 0D 00 F5 80 0D 00
+            EB 80 0D 00 F5 80 0D 00 E5 80 0D 00 00 00 0D 00
+            EE 80 0D 00 00 00 0D 00 F4 80 0D 00 E7 80 0D 00
+            E2 80 0D 00 EF 80 0D 00 AE 80 0D 00 E5
+        </patch>
+        <patch offset="0x44354">
+            E9 80 0D 00 F4 80 0D 00 F3 80 0D 00 EE 80 0D 00
+            E8 80 0D 00 E9 80 0D 00 E7 80 0D 00 E5 80 0D 00
+            EE
+        </patch>
+        <patch offset="0x44380">
+            E7 80 0D 00 E1 80 0D 00 E5 80 0D 00 EC 80 0D 00
+            00 00 0D 00 F8 80 0D 00 E5 80 0D 00 E4 80 0D 00
+            E3 80 0D 00 00 00 0D 00 E5 80 0D 00 E9 80 0D 00
+            E7 80 0D 00 F4 80 0D 00 F4 80 0D 00 E9 80 0D 00
+            E5 80 0D 00 E9 80 0D 00 F2 80 0D 00 E3 80 0D 00
+            EE 80 0D 00 EC 80 0D 00 F4 80 0D 00 E7 80 0D 00
+            AC 80 0D 00 E9
+        </patch>
+        <patch offset="0x443f0">
+            F6 80 0D 00 EC 80 0D 00 00 00 0D 00 E5 80 0D 00
+            E9
+        </patch>
+        <patch offset="0x4440c">
+            E6
+        </patch>
+        <patch offset="0x44418">
+            E5
+        </patch>
+        <patch offset="0x44438">
+            06
+        </patch>
+        <patch offset="0x44456">
+            EF 80 0D 00 C3 80 0D 00 E5 80 0D 00 E6 80 0D 00
+            EF 80 0D 00 F4 80 0D 00 00 00 0D 00 EE 80 0D 00
+            00 00 0D 00 E1 80 0D 00 F4 80 0D 00 E2 80 0D 00
+            00 00 0D 00 E9 80 0D 00 E1 80 0D 00 F9 80 0D 00
+            EE 80 0D 00 E3 80 0D 00 EF 80 0D 00 F5 80 0D 00
+            EB 80 0D 00 F5 80 0D 00 E5 80 0D 00 00 00 0D 00
+            EE 80 0D 00 00 00 0D 00 F4 80 0D 00 E7 80 0D 00
+            E2 80 0D 00 EF 80 0D 00 AE 80 0D 00 E5
+        </patch>
+        <patch offset="0x444de">
+            E9 80 0D 00 F4 80 0D 00 F3 80 0D 00 EE 80 0D 00
+            E8 80 0D 00 E9 80 0D 00 E7 80 0D 00 E5 80 0D 00
+            EE
+        </patch>
+        <patch offset="0x4450a">
+            E7 80 0D 00 E1 80 0D 00 E5 80 0D 00 EC 80 0D 00
+            00 00 0D 00 F8 80 0D 00 E5 80 0D 00 E4 80 0D 00
+            E3 80 0D 00 00 00 0D 00 E5 80 0D 00 E9 80 0D 00
+            E7 80 0D 00 F4 80 0D 00 F4 80 0D 00 E9 80 0D 00
+            E5 80 0D 00 E9 80 0D 00 F2 80 0D 00 E3 80 0D 00
+            EE 80 0D 00 EC 80 0D 00 F4 80 0D 00 E7 80 0D 00
+            AC 80 0D 00 E9
+        </patch>
+        <patch offset="0x4457a">
+            F6 80 0D 00 EC 80 0D 00 00 00 0D 00 E5 80 0D 00
+            E9
+        </patch>
+        <patch offset="0x44596">
+            E6
+        </patch>
+        <patch offset="0x445a2">
+            E5
+        </patch>
+        <patch offset="0x445c2">
+            06
+        </patch>
+        <patch offset="0x445e0">
+            EF 80 0D 00 C3 80 0D 00 E5 80 0D 00 E6 80 0D 00
+            EF 80 0D 00 F4 80 0D 00 00 00 0D 00 EE 80 0D 00
+            00 00 0D 00 E1 80 0D 00 F4 80 0D 00 E2 80 0D 00
+            00 00 0D 00 E9 80 0D 00 E1 80 0D 00 F9 80 0D 00
+            EE 80 0D 00 E3 80 0D 00 EF 80 0D 00 F5 80 0D 00
+            EB 80 0D 00 F5 80 0D 00 E5 80 0D 00 00 00 0D 00
+            EE 80 0D 00 00 00 0D 00 F4 80 0D 00 E7 80 0D 00
+            E2 80 0D 00 EF 80 0D 00 AE 80 0D 00 E5
+        </patch>
+        <patch offset="0x44668">
+            E9 80 0D 00 F4 80 0D 00 F3 80 0D 00 EE 80 0D 00
+            E8 80 0D 00 E9 80 0D 00 E7 80 0D 00 E5 80 0D 00
+            EE
+        </patch>
+        <patch offset="0x44694">
+            E7 80 0D 00 E1 80 0D 00 E5 80 0D 00 EC 80 0D 00
+            00 00 0D 00 F8 80 0D 00 E5 80 0D 00 E4 80 0D 00
+            E3 80 0D 00 00 00 0D 00 E5 80 0D 00 E9 80 0D 00
+            E7 80 0D 00 F4 80 0D 00 F4 80 0D 00 E9 80 0D 00
+            E5 80 0D 00 E9 80 0D 00 F2 80 0D 00 E3 80 0D 00
+            EE 80 0D 00 EC 80 0D 00 F4 80 0D 00 E7 80 0D 00
+            AC 80 0D 00 E9
+        </patch>
+        <patch offset="0x44704">
+            F6 80 0D 00 EC 80 0D 00 00 00 0D 00 E5 80 0D 00
+            E9
+        </patch>
+        <patch offset="0x44720">
+            E6
+        </patch>
+        <patch offset="0x4472c">
+            E5
+        </patch>
+        <patch offset="0x474ba">
+            CB 71
+        </patch>
+        <patch offset="0x474d2">
+            98 1D
+        </patch>
+        <patch offset="0x4b4c4">
+            1F D7
+        </patch>
+        <patch offset="0x4b57e">
+            D9 01 DB 01 DA 01 DC
+        </patch>
+        <patch offset="0x5992e">
+            5A 85 FF 19
+        </patch>
+        <patch offset="0x5999e">
+            6D 0B 48 D7
+        </patch>
+        <patch offset="0x5b2c4">
+            DF 4C 6F 29
+        </patch>
+        <patch offset="0x5d61c">
+            A9 89 70 76
+        </patch>
+        <patch offset="0x5e0da">
+            76 4B 25 63
+        </patch>
+        <patch offset="0x5e13c">
+            70 50 8B 61
+        </patch>
+        <patch offset="0x5e15e">
+            2C 0E 54 C0
+        </patch>
+        <patch offset="0x5e1aa">
+            04 BC 63 FB
+        </patch>
+        <patch offset="0x621da">
+            D9 01 DB 01 DA 01 DC
+        </patch>
+        <patch offset="0x7f406">
+            FD C9
+        </patch>
+        <patch offset="0x7f5d2">
+            F3 68
+        </patch>
+        <patch offset="0x82c2e">
+            5A BC
+        </patch>
+        <patch offset="0x8ac18">
+            98 56
+        </patch>
+        <patch offset="0x8b0e2">
+            AE D3
+        </patch>
+        <patch offset="0x8cc96">
+            EA 85
+        </patch>
+        <patch offset="0x972fc">
+            F9 78 5F B4 0A 6D B1 78 B5 BE
+        </patch>
+        <patch offset="0x98464">
+            ED C5 52 63 05 A2 28 2F
+        </patch>
+        <patch offset="0x9d154">
+            0C
+        </patch>
+        <patch offset="0x9ddac">
+            CE BA DC 29 40 0D 7F C3 D2 14 4E 97
+        </patch>
+        <patch offset="0x9de36">
+            5E DD 0D 63 0E 3B F7 7E 39 2F B7 D9
+        </patch>
+        <patch offset="0x205040">
+            00 00
+        </patch>
+        <patch offset="0x206022">
+            00 00
+        </patch>
+        <patch offset="0x206422">
+            00 00
+        </patch>
+        <patch offset="0x206822">
+            00 00
+        </patch>
+        <patch offset="0x222b18">
+            A9 AA
+        </patch>
+        <patch offset="0x222b38">
+            AA AA
+        </patch>
+        <patch offset="0x222b9c">
+            A6 AA
+        </patch>
+        <patch offset="0x222bb8">
+            A7 AA 00 00 77 06 00 00 A4 AA 00 00 A5 AA 00 00
+            AB AA 00 00 78 06 00 00 A8 AA 00 00 A5 AA 00 00
+            AC AA
+        </patch>
+        <patch offset="0x222be8">
+            AD AA 00 00 7A 06 00 00 A2 AA 00 00 A3 AA
+        </patch>
+        <patch offset="0x222c10">
+            A5 AA 00 00 5D 06 00 00 A9 AA 00 00 7D 06 00 00
+            A5 AA 00 00 A5 AA
+        </patch>
+        <patch offset="0x222c30">
+            A5 AA 00 00 A5 AA
+        </patch>
+        <patch offset="0x222e6c">
+            A5 AA
+        </patch>
+        <patch offset="0x222e7c">
+            A5 AA
+        </patch>
+        <patch offset="0x22a86c">
+            45 19 02
+        </patch>
+        <patch offset="0x2328e8">
+            01 00 1F 00 13 04 20
+        </patch>
+        <patch offset="0x2494a0">
+            71 35 17 00 59 35 05 00 5F 35 05 00 70 35 05
+        </patch>
+        <patch offset="0x2494e0">
+            5C 35 17 00 59 35 05 00 5A 35 05 00 5B 35 05
+        </patch>
+        <patch offset="0x249520">
+            5D 35 17
+        </patch>
+        <patch offset="0x249560">
+            5E 35 17
+        </patch>
+        <patch offset="0x249f20">
+            5E 35 37
+        </patch>
+        <patch offset="0x249f60">
+            5D 35 37
+        </patch>
+        <patch offset="0x249fa0">
+            5C 35 37 00 59 35 25 00 5A 35 25 00 5B 35 25
+        </patch>
+        <patch offset="0x249fe0">
+            71 35 37 00 59 35 25 00 5F 35 25 00 70 35 25
+        </patch>
+        <patch offset="0x25aae2">
+            01
+        </patch>
+        <patch offset="0x25ab22">
+            01
+        </patch>
+        <patch offset="0x25ab62">
+            01
+        </patch>
+        <patch offset="0x25aba2">
+            01
+        </patch>
+        <patch offset="0x25abe2">
+            01
+        </patch>
+        <patch offset="0x25ac22">
+            01
+        </patch>
+        <patch offset="0xaaa740">
+            FF FF FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaaa751">
+            FF FF FF FF FF FF FF FF FF FF FF EB F3 FC E0 F3
+            F3 FF FF
+        </patch>
+        <patch offset="0xaaa772">
+            F3
+        </patch>
+        <patch offset="0xaaa780">
+            F3 FF F3 FD
+        </patch>
+        <patch offset="0xaaa793">
+            F9
+        </patch>
+        <patch offset="0xaec744">
+            FF
+        </patch>
+        <patch offset="0xaec754">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaec764">
+            FF FF FF FF 35 39 C1 FF FF FF FF FF FF FF F8 FF
+            FF FF 3C
+        </patch>
+        <patch offset="0xaec782">
+            E3 FC FF FF 8E 7F 87 E7 07 FF FF FF FF FF FF FF
+            C7 F9 FF FF C6
+        </patch>
+        <patch offset="0xaec7a0">
+            FF FF C7 FB FF FF FE F3 7F 7F 7F FF FF FF FF FF
+            FF FF C7 FB FF FF FE FF FF FF FF FF FF FF FF FF
+            FF FF C7 FB FF FF FE FF FF FF FF FF FF FF FF FF
+            FF FF C7 FB FF FF C6 FF FF FF FF FF FF FF FF FF
+            FF FF E3 FF FF FF 8E F3 FF FF FF FF FF FF FF FF
+            FF FF F8 FF FF FF 3C C7 FF FF FF FF FF FF FF FF
+            FF FF FF FC FF FF FF 1E FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaec833">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaec860">
+            FF
+        </patch>
+        <patch offset="0xaec870">
+            FF FF 3F DF FF FF FF FF F2 FE FE F0 3F 3F 3F 0F
+            FF FF 3F DF FF FF FF FF FD FE FF F8 3F FF FF 3F
+            FF FF 3F DF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF 21 DF FF FF F8 FF FF FF FF FF FF FF FF FF
+            FF FF 18 E7 FF FF E3 7C FF FF FF FF FF FF FF FF
+            FF FF 38 DF FF FF C7 7B FF FF FF FF FF FF FF FF
+            FF FF 38 DF FF FF C7 7B FF FF FF FF FF FF FF FF
+            FF FF 38 DF FF FF E3 7D FF FF FF FF FF FF FF FF
+            FF FF 10 EF FF FF 78 BF FF FF FF FF FF FF FF FF
+            FF FF FF 08 FF FF FF 3C FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaec933">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaec950">
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FC FC FF
+            FF FF FC FF FF FF 30 FF FF FF FF FF FC FC FC FF
+            FF FF FE FF FF FF 38 DF FF FF FF FF FE FD FC FF
+            FF FF FE FF FF FF 38 DF FF FF FF FF FF FE FE FF
+            FF FF 0E FF FF FF 38 DF FF FF FF FF FF FF FF FF
+            FF FF 8E 77 FF FF 38 DF FF FF FF FF FF FF FF FF
+            FF FF 8E F7 FF FF 38 DF FF FF FF FF FF FF FF FF
+            FF FF 8E F7 FF FF 38 DF FF FF FF FF FF FF FF FF
+            FF FF 8E F7 FF FF 38 DF
+        </patch>
+        <patch offset="0xaec9f2">
+            24 DB FF FF 10 EF FF FF FF FF FF FF FF FF FF FF
+            FF 12 FF FF FF 08 FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeca33">
+            FF
+        </patch>
+        <patch offset="0xaeca50">
+            FF FF FF FF FF FF FF FF FB FD FE F8 38 E6 02 00
+            FF FF FF FF FF FF FF FF FA FF FC F8 35 CF 03 01
+            FF FF FF FF FF FF FF FF F6 FB FC F0 6B 9F 07 03
+            FF FF FF 7F FF FF FF FF F6 FB FC F0 17 BF 7F 07
+            FF FF FF 7F FF FF FF FF FF F0 F1 FE BF 7F 7F 9F
+            FF FF F8 7F FF FF 3C FF FE E0 EF FE FF 1F 9F FF
+            FF FF E3 7C FF FF 8E 77 F6 D8 CF FE FF 5F 9F FF
+            FF FF C0 7F FF FF 06 FB F6 C8 DF FE FF 5F 9F FF
+            FF FF C7 78 FF FF FE 03 F6 A8 9F FE 7F 9E DF FE
+            FF FF E3 7D FF FF 8E FF E5 98 BF FD 7F AD CE FC
+            FF FF 78 BF FF FF 3C C7 E4 99 BF FD 3E CB EC F8
+            FF FF FF 3C FF FF FF 1E E4 59 3F FD 3F DA EC F8
+            FF FF FF FF FF FF FF FF C6 39 7F FD 3C C7 F8 F0
+            FF FF FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaecb33">
+            FF FF FF FF FF CC B3 7F FB 3B C5 FE F0 FF
+        </patch>
+        <patch offset="0xaecb50">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecb60">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecb70">
+            FF FF FF FF FF FF FF FF FF FF FF FC 85 89 B6 78
+            FF FF FF FF FF FF FF FF FE FF FF F8 4A 13 6C F0
+            FF FF FF FF FF FF FF FF FF F8 FF F0 8B 03 8C 80
+            FF FF 21 FF FF FF F8 FF FE F8 F6 E0 A0 D0 07 00
+            FF FF 18 E7 FF FF E3 7C E0 F0 F0 E0 12 2C 4B 08
+            FF FF 38 DF FF FF C7 79 FE 3E C1 00 09 0E 97 06
+            FF FF 38 DF FF FF C7 7B F8 47 86 06 5C C3 3B 03
+            FF FF 38 DF FF FF E3 7F 06 F9 78 78 5E D9 25 01
+            FF FF 10 EF FF FF 78 BF F9 07 00 00 E5 9E 02 00
+            FF FF FF 08 FF FF FF 3C C3 3C 00 00 9A 67 21 20
+            FF FF FF FF FF FF C7 FF
+        </patch>
+        <patch offset="0xaecc23">
+            FF FF FF F0 FF
+        </patch>
+        <patch offset="0xaecc37">
+            F8
+        </patch>
+        <patch offset="0xaecc64">
+            FF FF FF FF 00 FF 3E 3E 6C E2 1E 01 FF FF FF FF
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecc84">
+            FF FF FF FF 3F C0 00 00 F0 F3 0F 00 FF FF FF FF
+            FF FF FF FF F3 FC 00 00 F1 0F 00 00 FF FF 67 FB
+            FF FF 83 FF 48 77 87 07 04 FB F8 F8 FF FF 0E F3
+            FF FF 38 C7 A0 DF 1F 1F 02 FD FC FC FF FF 8C F7
+            FF FF 00 FF 9F E0 00 00 FC 03 00 00 FF FF 8C F7
+            FF FF 7F 80 F0 7F 80 00 E0 1F 00 00 FF FF 8E F7
+            FF FF 38 DF 4F 8F F0 80 02 FE 01 00 FF FF 0F F7
+            FF FF 83 FC 73 83 BC 80 FC FC 03 00 FF FF 8F 77
+            FF FF FF C1 86 78 5F 40 00 00 FF 00 FF FF 1F E7
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecd22">
+            7F 8F FF FF FF FF
+        </patch>
+        <patch offset="0xaecd33">
+            3F FF FF FF FF
+        </patch>
+        <patch offset="0xaecd74">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecd84">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecd94">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaecda2">
+            C2 FD FF FF 0F FF CA D6 31 0F 58 9F 20 C0 FF FF
+            E1 7E FF FF C7 3B 43 CC 38 07 DC 1F 20 C0 FF FF
+            63 BC FF FF FF E3 66 E8 19 07 A7 07 58 E0 FF FF
+            E3 3D FF FF FF FF E6 E8 19 07 A3 1B 44 E0 FF FF
+            E3 FD FF FF FF FF A7 B9 48 07 5C 03 A0 F0 FF FF
+            C1 7E FF FF FF FF 46 78 88 07 8E 81 10 F8 FF FF
+            FF E0 FF FF FF FF
+        </patch>
+        <patch offset="0xaece13">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaece24">
+            FF FF FF FF
+        </patch>
+        <patch offset="0xaece37">
+            FF
+        </patch>
+        <patch offset="0xaed746">
+            FF
+        </patch>
+        <patch offset="0xaed756">
+            FF FF
+        </patch>
+        <patch offset="0xaed766">
+            FF FF
+        </patch>
+        <patch offset="0xaed772">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed783">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed792">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7a2">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7b2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7c2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7d2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7e2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed7f2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed802">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed812">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed822">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed833">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed862">
+            FF
+        </patch>
+        <patch offset="0xaed872">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed882">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed892">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed8a2">
+            11 EE FF FF 0F F7
+        </patch>
+        <patch offset="0xaed8b2">
+            88 F7 FF FF 9E 67
+        </patch>
+        <patch offset="0xaed8c2">
+            C0 FF FF FF 3C CF
+        </patch>
+        <patch offset="0xaed8d2">
+            C4 FB FF FF 3C DF
+        </patch>
+        <patch offset="0xaed8e2">
+            E6 FB FF FF 7E 9F
+        </patch>
+        <patch offset="0xaed8f2">
+            E6 FB FF FF 7F BF
+        </patch>
+        <patch offset="0xaed902">
+            FF F3 FF FF FF 3F
+        </patch>
+        <patch offset="0xaed912">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed922">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed933">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed952">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed962">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed972">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed982">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed992">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaed9a2">
+            80 FF FF FF E1
+        </patch>
+        <patch offset="0xaed9b2">
+            38 C7 FF FF F0 7F
+        </patch>
+        <patch offset="0xaed9c2">
+            78 BF FF FF F1 7E
+        </patch>
+        <patch offset="0xaed9d2">
+            78 BF FF FF F1 7E
+        </patch>
+        <patch offset="0xaed9e2">
+            38 DF FF FF F1 7E
+        </patch>
+        <patch offset="0xaed9f2">
+            82 FD FF FF 60 BF
+        </patch>
+        <patch offset="0xaeda02">
+            FF C1 FF FF FF 30
+        </patch>
+        <patch offset="0xaeda12">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeda22">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeda33">
+            FF
+        </patch>
+        <patch offset="0xaeda52">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeda62">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeda72">
+            FF FF FF FF C7 FF
+        </patch>
+        <patch offset="0xaeda82">
+            FF FF FF FF C7 FB
+        </patch>
+        <patch offset="0xaeda92">
+            FF FF FF FF C7 FB
+        </patch>
+        <patch offset="0xaedaa2">
+            0F FF FF FF 01 FE
+        </patch>
+        <patch offset="0xaedab2">
+            C7 3B FF FF C7 B8
+        </patch>
+        <patch offset="0xaedac2">
+            C7 FB FF FF C7 FB
+        </patch>
+        <patch offset="0xaedad2">
+            C7 FB FF FF C7 FB
+        </patch>
+        <patch offset="0xaedae2">
+            C7 FB FF FF C6 FB
+        </patch>
+        <patch offset="0xaedaf2">
+            83 7D FF FF E1 FE
+        </patch>
+        <patch offset="0xaedb02">
+            FF 41 FF FF FF F8
+        </patch>
+        <patch offset="0xaedb12">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedb22">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedb33">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedb42">
+            FF
+        </patch>
+        <patch offset="0xaedb52">
+            FF FF
+        </patch>
+        <patch offset="0xaedb62">
+            FF FF
+        </patch>
+        <patch offset="0xaedb72">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedb82">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedb92">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedba2">
+            F8 FF FF FF 3F FF
+        </patch>
+        <patch offset="0xaedbb2">
+            E3 FC FF FF 8F 77
+        </patch>
+        <patch offset="0xaedbc2">
+            C0 FF FF FF 06 FB
+        </patch>
+        <patch offset="0xaedbd2">
+            C7 F8 FF FF FE 03
+        </patch>
+        <patch offset="0xaedbe2">
+            E3 7D FF FF 8F FF
+        </patch>
+        <patch offset="0xaedbf2">
+            F8 7F FF FF 3F C7
+        </patch>
+        <patch offset="0xaedc02">
+            FF FC FF FF FF 1F
+        </patch>
+        <patch offset="0xaedc12">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedc23">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedc37">
+            FF
+        </patch>
+        <patch offset="0xaedc66">
+            FF FF
+        </patch>
+        <patch offset="0xaedc72">
+            FC FF FF FF 31 FE
+        </patch>
+        <patch offset="0xaedc82">
+            FC FF FF FF 71 9E
+        </patch>
+        <patch offset="0xaedc92">
+            FC FF FF FF 71 BE
+        </patch>
+        <patch offset="0xaedca2">
+            C0 FF FF FF 71 BE
+        </patch>
+        <patch offset="0xaedcb2">
+            1C E3 FF FF 71 BE
+        </patch>
+        <patch offset="0xaedcc2">
+            3C DF FF FF 71 BE
+        </patch>
+        <patch offset="0xaedcd2">
+            3C DF FF FF 7F B0
+        </patch>
+        <patch offset="0xaedce2">
+            1C EF FF FF 7F BF
+        </patch>
+        <patch offset="0xaedcf2">
+            C1 FE FF FF 31 DE
+        </patch>
+        <patch offset="0xaedd02">
+            FF E0 FF FF FF 90
+        </patch>
+        <patch offset="0xaedd12">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedd23">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedd37">
+            FF
+        </patch>
+        <patch offset="0xaedd76">
+            FF FF
+        </patch>
+        <patch offset="0xaedd86">
+            FF FF
+        </patch>
+        <patch offset="0xaedd96">
+            FF FF
+        </patch>
+        <patch offset="0xaedda6">
+            FF FF
+        </patch>
+        <patch offset="0xaeddb2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeddc2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeddd2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaedde2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaeddf2">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaede02">
+            FF FF FF FF FF FF
+        </patch>
+        <patch offset="0xaede13">
+            FF FF FF FF FF
+        </patch>
+        <patch offset="0xaede26">
+            FF FF
+        </patch>
+        <patch offset="0xaede37">
+            FF
+        </patch>
+        <patch offset="0x1029f38">
+            00 00 00 00 00 00
+        </patch>
+        <patch offset="0x102be39">
+            00 00 00
+        </patch>
+        <patch offset="0x102bf38">
+            00 00 00 00 00 00
+        </patch>
+        <patch offset="0x102df38">
+            00 00 00 00 00 00 00
+        </patch>
+        <patch offset="0x102ff3c">
+            00 00 00
+        </patch>
+        <patch offset="0x1030038">
+            00 00 00
+        </patch>
+        <patch offset="0x103b939">
+            00 00 00
+        </patch>
+        <patch offset="0x103ba3c">
+            00 00 00 00
+        </patch>
+        <patch offset="0x103bb3e">
+            00 00
+        </patch>
+        <patch offset="0x103be3c">
+            00 00 00 00
+        </patch>
+        <patch offset="0x103bf3c">
+            00 00 00
+        </patch>
+        <patch offset="0x103c038">
+            00 00 00
+        </patch>
+        <patch offset="0x103da3a">
+            00 00
+        </patch>
+        <patch offset="0x103e038">
+            00 00 00 00 00 00
+        </patch>
+        <patch offset="0x103ff3d">
+            00 00 00
+        </patch>
+        <patch offset="0x1040038">
+            00 00 00 00 00 00
+        </patch>
+        <patch offset="0x11f5141">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5151">
+            00 00 00 FF 00 00 00 80 80 80 7F 6F 00 30 CF BF
+            40 00 00 BF 40 00 00 00 FF FF 00 FF FF FF 00 75
+            8A 00 00 75 8A 00 00 80 80 80 7F 6F 00 30 CF AA
+            55 00 00 AA 55 00 00 00 FF FF 00 FF FF FF 00 00
+            FF 00 00 00 FF 00 00 80 80 80 7F 6F 00 30 CF 07
+            FF 00 00 07 FF 00 00 00 FF FF 00 FF FF FF 00 1F
+            FF 00 00 1F FF 00 00
+        </patch>
+        <patch offset="0x11f51c2">
+            00 00 FF FF 00 00
+        </patch>
+        <patch offset="0x11f51d1">
+            FC 00 00 FF FC 00 00
+        </patch>
+        <patch offset="0x11f51e1">
+            C0 00 00 FF C0 00 00
+        </patch>
+        <patch offset="0x11f51f1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5201">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5211">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5221">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5231">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5241">
+            00 00 00 FF 00 00 00 00 FF FF 00 FF FF FF 00 FE
+            01 00 00 FE 01 00 00 80 80 80 7F 6F 00 30 CF FE
+            01 00 00 FE 01 00 00 00 FF FF 00 FF FF FF 00 FD
+            02 00 00 FD 02 00 00 80 80 80 7F 6F 00 30 CF F0
+            0F 00 00 F0 0F 00 00 00 FF FF 00 FF FF FF 00 DF
+            38 00 00 DF 38 00 00
+        </patch>
+        <patch offset="0x11f52a1">
+            E0 00 00 FF E0 00 00
+        </patch>
+        <patch offset="0x11f52b1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f52c1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f52d1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f52e1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f52f1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5301">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5311">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5321">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5331">
+            00 00 00 FF 00 00 00 80 80 80 7F 7F 00 00 FF DF
+            E0 00 00 DF E0 00 00
+        </patch>
+        <patch offset="0x11f5351">
+            20 00 00 FF 20 00 00
+        </patch>
+        <patch offset="0x11f5361">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5371">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5381">
+            08 00 00 FF 08 00 00
+        </patch>
+        <patch offset="0x11f5391">
+            08 00 00 FF 08 00 00 80 80 80 7F 7F 00 00 FF 8B
+            80 74 00 8B 80 74 00
+        </patch>
+        <patch offset="0x11f53b1">
+            80 00 00 FF 80 00 00 80 80 80 7F 7F 00 00 FF FE
+            FF 00 00 FE FF 00 00
+        </patch>
+        <patch offset="0x11f53d1">
+            C0 00 00 FF C0 00 00
+        </patch>
+        <patch offset="0x11f53e1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f53f1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5401">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5411">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5421">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5431">
+            00 00 00 FF 00 00 00 80 80 80 7F 7F 00 00 FF 1F
+            D0 20 00 1F D0 20 00 01 FF 00 FF FC FC 03 FF 2F
+            E0 10 00 2F E0 10 00 07 00 FF FF F0 0F FF FF 6F
+            EC 10 00 6F EC 10 00 01 FF 00 FF FC FC 03 FF 7F
+            FE 00 00 7F FE 00 00
+        </patch>
+        <patch offset="0x11f5482">
+            00 00 FF FF 00 00
+        </patch>
+        <patch offset="0x11f5491">
+            1F 00 00 FF 1F 00 00
+        </patch>
+        <patch offset="0x11f54a1">
+            03 00 00 FF 03 00 00
+        </patch>
+        <patch offset="0x11f54b1">
+            01 00 00 FF 01 00 00
+        </patch>
+        <patch offset="0x11f54c1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f54d1">
+            00 00 00 FF 00 00 00 07 00 FF FF F0 0F FF FF FE
+            01 00 00 FE 01 00 00 01 FF 00 FF FC FC 03 FF C0
+            3E 01 00 C0 3E 01 00 07 00 FF FF F0 0F FF FF 42
+            C1 3F 00 42 C1 3F 00 01 FF 00 FF FC FC 03 FF 69
+            1F FF 00 69 1F FF 00 07 00 FF FF F0 0F FF FF 0E
+            FF FF 00 0E FF FF 00 01 FF 00 FF FC FC 03 FF 00
+            FF FF 00 00 FF FF 00
+        </patch>
+        <patch offset="0x11f5541">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5551">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5561">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5571">
+            00 00 00 FF 00 00 00 07 00 FF FF F0 0F FF FF FE
+            01 00 00 FE 01 00 00 01 FF 00 FF FC FC 03 FF 01
+            FF 00 00 01 FF 00 00 07 00 FF FF F0 0F FF FF E8
+            E8 17 00 E8 E8 17 00 01 FF 00 FF FC FC 03 FF 00
+            00 FF 00 00 00 FF 00
+        </patch>
+        <patch offset="0x11f55c1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f55d1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f55e1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f55f1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5601">
+            00 00 00 FF 00 00 00 01 FF 00 FF FC FC 03 FF FC
+            03 00 00 FC 03 00 00 0F 00 FF FF F0 0F FF FF E0
+            1F 00 00 E0 1F 00 00 01 FF 20 DF FC FC 03 FF 04
+            FE 01 00 04 FE 01 00
+        </patch>
+        <patch offset="0x11f5641">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5651">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5661">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f5671">
+            00 00 00 FF 00 00 00 0F 00 FF FF F0 0F FF FF F8
+            07 00 00 F8 07 00 00 01 FF 20 DF FC FC 03 FF 00
+            FF 00 00 00 FF 00 00
+        </patch>
+        <patch offset="0x11f56a2">
+            00 00 FF FF 00 00 01 FF 20 DF FC FC 03 FF 07 07
+            F8 00 07 07 F8 00
+        </patch>
+        <patch offset="0x11f56c1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f56d1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f56e1">
+            00 00 00 FF 00 00 00
+        </patch>
+        <patch offset="0x11f56f1">
+            00 00 00 FF 00 00 00 0F 00 FF FF F0 0F FF FF 00
+            FF 00 00 00 FF 00 00 01 FF 20 DF FC FC 03 FF F0
+            FF 00 00 F0 FF 00 00 0F 00 FF FF F0 0F FF FF E2
+            FE 01 00 E2 FE 01 00 01 FF 20 DF FC FC 03 FF 05
+            FC 03 00 05 FC 03 00
+        </patch>
+        <patch offset="0x11f5940">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5950">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5960">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5970">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5980">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5990">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59a0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59b0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59c0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59d0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59e0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f59f0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a00">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a10">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a20">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a30">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a40">
+            1A E0 FF FF 4C 03
+        </patch>
+        <patch offset="0x11f5a50">
+            00 FF FF FF 86 70
+        </patch>
+        <patch offset="0x11f5a60">
+            00 FF FF FF 21 DE
+        </patch>
+        <patch offset="0x11f5a70">
+            00 FF FF FF 0E F1
+        </patch>
+        <patch offset="0x11f5a80">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5a90">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5aa0">
+            00 FF FF FF 05 FA
+        </patch>
+        <patch offset="0x11f5ab0">
+            00 FF FF FF 08 F7
+        </patch>
+        <patch offset="0x11f5ac0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5ad0">
+            0E 21 FF FF 00
+        </patch>
+        <patch offset="0x11f5ae0">
+            7F 7F 80 FF 30 0F
+        </patch>
+        <patch offset="0x11f5af0">
+            00 1F FF FF 00
+        </patch>
+        <patch offset="0x11f5b00">
+            82 52 FD FF 01 00
+        </patch>
+        <patch offset="0x11f5b10">
+            05 F2 FF FF 1C 9F E0
+        </patch>
+        <patch offset="0x11f5b20">
+            00 FF FF FF CE 10
+        </patch>
+        <patch offset="0x11f5b30">
+            0E F1 FF FF 03 FC
+        </patch>
+        <patch offset="0x11f5b40">
+            01 FC FF FF B7 30 CF
+        </patch>
+        <patch offset="0x11f5b50">
+            20 DF FF FF 43 A3 FC
+        </patch>
+        <patch offset="0x11f5b60">
+            00 FF FF FF F6 00
+        </patch>
+        <patch offset="0x11f5b70">
+            00 FF FF FF 2C C3
+        </patch>
+        <patch offset="0x11f5b80">
+            00 FF FF FF 23 DC
+        </patch>
+        <patch offset="0x11f5b90">
+            60 9F FF FF 00
+        </patch>
+        <patch offset="0x11f5ba0">
+            03 38 FF FF 80 7F
+        </patch>
+        <patch offset="0x11f5bb0">
+            1E DE 21 FF 0C 03
+        </patch>
+        <patch offset="0x11f5bc0">
+            42 7D 80 FF 3E FD 03
+        </patch>
+        <patch offset="0x11f5bd0">
+            06 8D F3 FF 0D F2
+        </patch>
+        <patch offset="0x11f5be0">
+            84 7F FB FF 70 FF 80
+        </patch>
+        <patch offset="0x11f5bf0">
+            46 1D FB FF 83 73 FC
+        </patch>
+        <patch offset="0x11f5c00">
+            31 4A FF FF 8C 23
+        </patch>
+        <patch offset="0x11f5c10">
+            60 9B FF FF 40 B8
+        </patch>
+        <patch offset="0x11f5c20">
+            00 FF FF FF 66 98
+        </patch>
+        <patch offset="0x11f5c30">
+            00 FF FF FF 0C F3
+        </patch>
+        <patch offset="0x11f5d01">
+            00 00 FF FE 01 00
+        </patch>
+        <patch offset="0x11f5d11">
+            00 FF 00 FF 00 FF 00 00 FF FF FF 00 FF FF FF DD
+            00 FF 00 D4 00 FF 00
+        </patch>
+        <patch offset="0x11f5d31">
+            00 FF 00 FF 00 FF 00
+        </patch>
+        <patch offset="0x11f5e01">
+            00 00 FF FF 00 00
+        </patch>
+        <patch offset="0x11f5e10">
+            FE 00 FE 01 91 00 91 6E 00 FF FF FF 00 FF FF FF
+            98 00 FF 00 81 00 FF 00
+        </patch>
+        <patch offset="0x11f5e31">
+            00 FF 00 FF 00 FF 00
+        </patch>
+        <patch offset="0x11f5f01">
+            00 00 FF FF 00 00
+        </patch>
+        <patch offset="0x11f5f10">
+            F8 00 F8 07 B8 00 B8 47 00 FF FF FF 00 FF FF FF
+            4A 00 FF 00 97 00 FF 00 18 FF FF E7 00 FF FF FF
+            4E 4E B1 00 E4 FF 00 00 00 FF FF FF 00 FF FF FF
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5f50">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5f60">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5f70">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5f80">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5f90">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5fa0">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f5fb0">
+            10 EF FF FF 00
+        </patch>
+        <patch offset="0x11f5fc0">
+            C8 00 FF FF 3C 03
+        </patch>
+        <patch offset="0x11f5fd0">
+            30 CE FF FF 05 00
+        </patch>
+        <patch offset="0x11f5fe0">
+            02 FD FF FF 74 80
+        </patch>
+        <patch offset="0x11f5ff0">
+            00 FF FF FF 23 DC
+        </patch>
+        <patch offset="0x11f6000">
+            00 FF FF FF 04 FB
+        </patch>
+        <patch offset="0x11f6010">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f6020">
+            00 FF FF FF 12 ED
+        </patch>
+        <patch offset="0x11f6030">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f7040">
+            00 FF FF FF 01 FE
+        </patch>
+        <patch offset="0x11f7050">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f7060">
+            40 BF FF FF 00
+        </patch>
+        <patch offset="0x11f7070">
+            35 C2 FF FF C0 3F
+        </patch>
+        <patch offset="0x11f7080">
+            64 00 FF FF 7C 01
+        </patch>
+        <patch offset="0x11f7090">
+            11 EE FF FF 4F B0
+        </patch>
+        <patch offset="0x11f70a0">
+            01 FD FE FF E1 E0 1F
+        </patch>
+        <patch offset="0x11f70b0">
+            08 E7 FF FF 06 67 F8
+        </patch>
+        <patch offset="0x11f70c0">
+            0B F4 FF FF 40 38
+        </patch>
+        <patch offset="0x11f70d0">
+            01 FE FF FF 50 A7
+        </patch>
+        <patch offset="0x11f70e0">
+            00 FF FF FF 86 70
+        </patch>
+        <patch offset="0x11f70f0">
+            00 FF FF FF 02 FC
+        </patch>
+        <patch offset="0x11f7100">
+            00 FF FF FF 0B F0
+        </patch>
+        <patch offset="0x11f7110">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f7120">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f7130">
+            00 FF FF FF 00
+        </patch>
+        <patch offset="0x11f7201">
+            00 00 FF FF 00 00
+        </patch>
+        <patch offset="0x11f7211">
+            00 FF 00 FF 00 FF 00 00 FF FF FF 00 FF FF FF 77
+            00 FF 00 90 00 FF 00
+        </patch>
+        <patch offset="0x11f7231">
+            00 FF 00 FF 00 FF 00
+        </patch>
+        <patch offset="0x11f7330">
+            AA 99 FB E4 83 DC FF 00
+        </patch>
+        <patch offset="0x11f7430">
+            32 49 FF 00 B2 1D E0 00
+        </patch>
+        <patch offset="0x11f7630">
+            25 FE 00 00 66 F8 00 00
+        </patch>
+        <patch offset="0x11f7650">
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00 00 00 FF 00 00 00 FF 00
+            00 00 00 00 00 00 00 00
+        </patch>
+    </rom>
+    <rom index="2">
+        <part>
+91 7F 79 AD 2C C7 A7 C0 53 C2 56 24 DE A9 84 EF
+01 01 02 01 03 01 04 01 06 01 01 02 01 03 01 04
+01 01 01 01 01 01 01 02 01 03 01 04 01 01 00 03
+00 03 00 00 01 01 00 00 09 93 41 11 46 53 51 32
+91 7F 79 AD 2C C7 A7 C0 53 C2 56 24 DE A9 84 EF
+01 01 02 01 03 01 04 01 06 01 01 02 01 03 01 04
+01 01 01 01 01 01 01 02 01 03 01 04 01 01 00 03
+00 03 00 00 01 01 00 00 09 93 41 11 46 53 51 32
+</part>
+    </rom>
+    <nvram index="2" size="128"/>
+    <rom index="1">
+        <part>00 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="ff,ff">
+        <DSWA/>
+        <DSWB/>
+        <DSWC/>
+    </switches>
+    <buttons names="Light Punch,Middle Punch,Heavy Punch,Light Kick,Middle Kick,Heavy Kick,Start,Coin,Core credits" default="A,B,X,Y,L,R,Start,Select,-" count="6"/>
+</misterromdescription>
