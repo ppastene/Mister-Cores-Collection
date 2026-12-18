@@ -158,10 +158,10 @@ openlara) _pnd_mips=1 ;;
 *) _pnd_mips= ;;
 esac
 # Vertical sync: the game's own choice unless set, on for Doom's games, Tomb Raider, Duke Nukem 3D,
-# Hexen's three, Super Geometry Dust and Voodoo Lights (and for every new game); Pinedra Collection
-# has the same list (vsync_default)
+# Hexen's three, Super Geometry Dust, Voodoo Lights and Homeworld (and for every new game); Pinedra
+# Collection has the same list (vsync_default)
 case $1 in
-doom | doom2 | plutonia | tnt | openlara | duke3d | hexen | heretic | deathkings | super-geometry-dust | voodoo-lights) _pnd_vsync=1 ;;
+doom | doom2 | plutonia | tnt | openlara | duke3d | hexen | heretic | deathkings | super-geometry-dust | voodoo-lights | homeworld) _pnd_vsync=1 ;;
 *) _pnd_vsync= ;;
 esac
 # A file written by hand counts as Config's does (the multisampling, which no row sets any more, is

@@ -7,8 +7,7 @@ frame. Each game gets its own entry in MiSTer's menu.
 
 Each Pinedra Collection release ships the Pinedra GPU core and driver it was
 tested with. Pinedra GPU stands on its own: developers can use the core and
-the driver for their own programs (github.com/catallo/pinedra-gpu and
-github.com/catallo/pinedra-driver).
+the driver for their own programs (github.com/catallo/pinedra-gpu).
 
 Pinedra is said "Pin-eh-dra". Its "Pi" sounds like the "Pi" in Pinterest,
 not like the Pi in Raspberry Pi.
@@ -158,7 +157,7 @@ downloaded once. gibletto's ports: https://github.com/gibletto/mvc2-naomi-dc and
 https://github.com/gibletto/cvs2-naomi-dc
 
 Ikaruga is hust's port, which Pinedra Collection installs the same way, from
-hust's GitHub, and starts through its own MiSTer main program. It needs the
+hust's archive.org item, and starts through its own MiSTer main program. It needs the
 arcade's GD-ROM as MAME's ikaruga set has it: gdl-0010.chd and ikaruga.zip.
 Its first start unpacks the GD-ROM, which takes under a minute. Until then its
 picture in Pinedra Collection is the title screen from libretro-thumbnails,
@@ -167,10 +166,16 @@ textures, chain box, mipmaps, Rotate and Flip for a screen that lies flat or a
 monitor on its side, HDMI integer scale) are on its Settings in Pinedra
 Collection, where a change counts from the next launch, and in its OSD, where
 a change takes effect after Reset game. hust's port:
-https://github.com/hellothere96/ikaruga-mister
+https://archive.org/details/ikaruga-mister
 
-While Pinedra Collection runs, it asks GitHub for new releases of these ports.
-A newer one puts UPDATE on the game's picture and an Update button beside
+Under Defeat is hust's port too, installed and started the same way. It needs
+the arcade's GD-ROM as MAME's undefeat set has it: gdl-0035.chd and
+undefeat.zip. Its first start unpacks the GD-ROM, which takes a minute or two.
+Its options are in its OSD. hust's port:
+https://archive.org/details/underdefeat-mister
+
+While Pinedra Collection runs, it asks for new releases of these ports. A
+newer one puts UPDATE on the game's picture and an Update button beside
 Launch. Settings, General, Check for updates turns this off: nothing is asked,
 no UPDATE shows and no title pictures are downloaded until you turn it on
 again.
@@ -460,10 +465,10 @@ folders to remove them too.
 
 ## Licences
 
-Pinedra's own parts are open source: the core under the GPL 3
-(https://github.com/catallo/pinedra-gpu), the driver under the LGPL 3
-(https://github.com/catallo/pinedra-driver), Pinedra Collection and its scripts
-under the MPL 2.0 (https://github.com/pinedra-collection/collection). Each game
+Pinedra's own parts are open source: the core under the GPL 3 and the driver
+under the LGPL 3 (https://github.com/catallo/pinedra-gpu), Pinedra Collection
+and its scripts under the MPL 2.0
+(https://github.com/pinedra-collection/collection). Each game
 runs on a source port under its own
 licence, as do the libraries (SDL2, OpenAL Soft and others). Their texts are
 in `pinedra/licenses`. The source code of every port and library as built

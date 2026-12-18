@@ -25,11 +25,12 @@
 # Pinedra's: the same hello and position, the error screen when it fails, the menu when it ends with
 # 0. Pinedra's own table comes first: a name there is Pinedra's. Only on Pinedra's core (/tmp/RBFNAME
 # Pinedra Collection or Pinedra): the daemon writes into the core's control block.
-# At its start it brings the menu's shortcuts up to date (Pinedra Collection's --sync-menu, which makes
+# At its start it marks Pinedra's programs executable (files from update_all can come without the bit,
+# where the card's file system keeps it), starts the program of the core that is loaded already, and
+# then brings the menu's shortcuts up to date (Pinedra Collection's --sync-menu, which makes
 # the menu folder too: update_all's files alone put nothing into the menu, and points the games'
-# shortcuts at the core for the player's GPU clock) and marks
-# Pinedra's programs executable (files from update_all can come without the bit, where the card's
-# file system keeps it). update_all replaces this file while it runs: at the next core load with no
+# shortcuts at the core for the player's GPU clock), in the background and while no program is on the
+# core. update_all replaces this file while it runs: at the next core load with no
 # program on the core it starts the new one in its place.
 # One program on the core at a time, whoever started it (an earlier daemon, a script by hand):
 # a program is a process with Pinedra's libGL mapped. At a core load one that runs still gets 5 s to
@@ -147,6 +148,7 @@ esac
 exec 9>> "$LOCK"
 flock -n 9 || { echo "$(date +%T) another pinedrad runs"; exit 0; }
 echo $$ > "$LOCK"
+read -r t_start _ < /proc/uptime      # (the watch line says how long the start took)
 
 log() { echo "$(date +%T) $*"; }
 # the boot's line as it should be (startup_fix): a file saved on Windows starts the daemon again from
@@ -786,21 +788,56 @@ started_as=$(self_stamp)
 newer() { [ -n "$started_as" ] && [ "$(self_stamp)" != "$started_as" ] && [ -z "$(programs)" ]; }
 
 # executable: the scripts and the engines (the install's GAMES, release/install.sh); a development
-# setup's own engines in overlay/executables beside, names separated by blanks or lines
-_pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip"
-[ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
-_pnd_f=
-for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done
-find "$PND" -maxdepth 4 -type f \( -name '*.sh' $_pnd_f \) ! -perm -u+x -exec chmod +x {} + 2> /dev/null
-unset _pnd_x _pnd_f _pnd_n
+# setup's own engines in overlay/executables beside, names separated by blanks or lines. Only where
+# the card's file system keeps the bit: on exFAT and FAT (their numbers in stat's %t) the mount gives
+# it to every file, and the walk through the folder found nothing there at every start
+up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
+since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
+keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
+if keeps_bit; then
+    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip"
+    [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
+    _pnd_f=
+    for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done
+    find "$PND" -maxdepth 4 -type f \( -name '*.sh' $_pnd_f \) ! -perm -u+x -exec chmod +x {} + 2> /dev/null
+    unset _pnd_x _pnd_f _pnd_n
+fi
 # a trial of the GPU at 125 MHz that never ended: the MiSTer was switched off during it (a freeze, most
 # likely), before Collection's --sync-menu writes the games' shortcuts by the clock
 if [ -f "$GPU_TRIAL" ] && [ -z "$(programs)" ]; then
     gpu_back "the MiSTer was switched off during $(cut -d ' ' -f 1 "$GPU_TRIAL" 2> /dev/null)'s trial"
 fi
-# the menu's shortcuts by the games' data (a database update brings a game, a demo, along)
-menu_old "$(menu_dir)"
-[ -x "$PND/config/run.sh" ] && "$PND/config/run.sh" --sync-menu 2>&1 < /dev/null 9>&- | sed "s/^/$(date +%T) /"
+# the menu's shortcuts by the games' data (a database update brings a game, a demo, along). Not before
+# the watch, as it was: on a MiSTer just switched on the walk above and this took 15 s together, and
+# a core loaded meanwhile (Pinedra Collection chosen as soon as the menu was there) showed black that long.
+# The loaded core's program starts first (handle, below). The shortcuts follow in the background while
+# no program is on the core: at once, or at the first core load that leaves the core without one
+# (Pinedra Collection brings them up to date itself at its start). A core load waits for them to end
+menu_sync() {
+    local t
+    t=$(up)
+    menu_old "$(menu_dir)"
+    [ -x "$PND/config/run.sh" ] && "$PND/config/run.sh" --sync-menu 2>&1 < /dev/null 9>&- | sed "s/^/$(date +%T) /"
+    log "the menu's shortcuts brought up to date in $(since "$t") s"
+}
+sync_due=1
+sync_pid=
+sync_go() {
+    [ -n "$sync_due" ] || return 0
+    [ -n "$game_pid" ] && [ -d "/proc/$game_pid" ] && return 0
+    [ -z "$(programs)" ] || return 0
+    sync_due=
+    ( menu_sync ) 9>&- 3<&- 4<&- &
+    sync_pid=$!
+}
+sync_wait() {
+    [ -n "$sync_pid" ] || return 0
+    if [ -d "/proc/$sync_pid" ]; then
+        log "a core was loaded: waiting for the menu's shortcuts"
+        wait "$sync_pid" 2> /dev/null
+    fi
+    sync_pid=
+}
 
 # MiSTer's screenshots (Win + Print Screen, or "screenshot" to /dev/MiSTer_cmd). Main takes the
 # picture out of the buffer MiSTer's own scaler keeps in memory; Pinedra's framework keeps none, and
@@ -849,7 +886,7 @@ if command -v python3 > /dev/null 2>&1 && [ -f "$PND/pinedra_shot.py" ]; then
       done ) 9>&- &
 fi
 
-log "pinedrad $$ watching /tmp/CORENAME (cores in $PND/DIR, shortcuts in $(cores_dir))${shot_pid:+ and $SHOTS}"
+log "pinedrad $$ watching /tmp/CORENAME (cores in $PND/DIR, shortcuts in $(cores_dir))${shot_pid:+ and $SHOTS}, $(up) s after the boot, $(since "$t_start") s after its own start"
 # the core loaded when the daemon starts (Main started it with Pinedra Collection, say)
 mode=start
 handle
@@ -859,6 +896,7 @@ mode=load
 exec 3< <(exec inotifywait -m -q -e close_write -e moved_to --format '%f' /tmp 2> /dev/null 9>&-)
 watch_pid=$!
 trap 'background_go wait; kill $watch_pid $shot_pid 2> /dev/null; exit 0' TERM INT
+sync_go
 # a second without an event: the OSD's Quit to Pinedra Collection looked at (quit_check); the end of
 # inotifywait's output ends the loop, as before
 while :; do
@@ -870,12 +908,14 @@ while :; do
     fi
     [ $r -eq 0 ] || break
     [ "$f" = CORENAME ] || continue
+    sync_wait
     if newer; then
         log "pinedrad.sh was updated: the new one takes over"
         kill $watch_pid $shot_pid 2> /dev/null
         exec "$PND/pinedrad.sh" --detached
     fi
     handle
+    sync_go
 done
 # (the daemons held for a game go on, the other programs back to their priority: nothing here would
 # do it later)

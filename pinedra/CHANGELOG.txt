@@ -3,6 +3,21 @@ after an update and on its About page (ports/config/README.md, "What's new"). A 
 an ISO date and nothing else starts a release's entry, the newest first; the line right below it
 is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
 
+2026-12-18
+A list of your games for other programs
+
+- Pinedra Collection now keeps a list of the games that are ready to play, for other programs such as launchers and card readers: each game's name, its shortcut in MiSTer's menu, its description and its picture. The list is the file /media/fat/pinedra/meta/pnd_titles.json, and the pictures are PNG files beside it. Nothing changes in Pinedra Collection itself. If you write such a program, Pinedra Collection's README on GitHub describes the format (github.com/pinedra-collection/collection).
+
+2026-12-17
+Homeworld and Under Defeat
+
+- Homeworld: Relic's 1999 real-time strategy game in full 3D space joins Pinedra Collection, through Gardens of Kadesh, the fan-maintained version of Relic's released source. You need your own copy of the game. The classic game that comes with the Homeworld Remastered Collection on GOG and Steam works, and so does an original CD version patched to 1.05. Copy Homeworld.big, HW_Comp.vce and HW_Music.wxd from the classic game's folder Homeworld1Classic/Data into the install folder and use Install game files. Copy its Movies folder too if you want the cutscenes between the missions. It plays with a gamepad, with mouse and keyboard, or with both: the left stick moves the cursor and the right stick the camera. Thanks to jschulbach for the port.
+- Under Defeat: hust's port of G.rev's 2005 arcade shooter joins Pinedra Collection, the one where you tilt your helicopter gunship to aim. You need the arcade's GD-ROM as MAME's undefeat set has it: gdl-0035.chd and undefeat.zip. Put both into the install folder and use Install game files. At Launch, Pinedra Collection downloads the port from hust's page on archive.org and sets it up. The first start unpacks the GD-ROM, which takes a minute or two. When that is done, the game goes back to MiSTer's menu once: start it again and it runs. The game's resolution and picture options are in the OSD. Hold Start and Coin for two seconds to quit. Thanks to hust.
+- Ikaruga 0.3: hust's Ikaruga can now start the way the arcade board does, through the NAOMI's own BIOS with its logo and its system menu. Turn on NAOMI BIOS in the OSD. It needs the BIOS files from your own ikaruga.zip or naomi.zip. If you already have Ikaruga, its page offers the update. Until you update it, Ikaruga is missing from Pinedra Collection's folder in MiSTer's menu.
+- hust's ports now come from archive.org. Ikaruga could not be installed for the last few days, because its old download address was gone. It installs again.
+- If you chose Pinedra Collection right after switching the MiSTer on, the screen stayed black up to 15 seconds longer than it had to. Now Pinedra Collection starts as soon as MiSTer is ready for it.
+- A new install downloads less: the programs of Quake, Quake II and Quake III Arena now come with their games, like all the others. Get the demo still brings Quake II's demo.
+
 2026-12-13
 Turning in Hexen after half an hour
 
