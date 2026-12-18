@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Jumping Cross (Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Jumping Cross</series>
+    <year>1984</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Driving</category>
+
+    <setname>jcrossa</setname>
+    <parent>jcross</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FD,F7">
+        <dip name="Upright Controls" bits="0" ids="Single,Dual" values="1,0"/>
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="5,6,7,3,4,0"/>
+        <dip name="Difficulty" bits="9,10" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Game mode" bits="11,12" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="No BG Collision (Cheat)" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 10 00 00 DF FF FF FF FD F7 FF FF 80 80 80 80
+            00 01 80 80 11 00 00 13 14 00 00 00 01 02 03 04
+            06 05 00 00 09 0A 0B 0C 0E 0D 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 28 48 58 68 68 00 00 08 00 20 00
+            20 00 20
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="jcrossa.zip|jcross.zip">
+        <part crc="3c93485d" name="p1.10b"/>
+        <part crc="15a55781" name="p2.12b"/>
+        <part crc="ac89e49c" name="p3.13b"/>
+        <part crc="4fd7848d" name="p4.14b"/>
+        <part crc="8500575d" name="p5.15b"/>
+        <part crc="77ed51e7" name="p6.15a"/>
+        <part crc="23cf0f70" name="p7.14a"/>
+        <part crc="5bed3118" name="p8.13a"/>
+        <part crc="cd75dc95" name="p9.12a"/>
+        <part crc="9ae8ea93" name="p10.1f"/>
+        <part crc="83785601" name="p11.1g"/>
+        <part crc="08ad93fe" name="p16.10a"/>
+        <part crc="3ebb5beb" name="p17.2d"/>
+        <part crc="b72a96a5" name="2.7j"/>
+        <part crc="35650448" name="1.8j"/>
+        <part crc="99f54d48" name="0.9j"/>
+        <part repeat="0x13400">00</part>
+        <part crc="ea3dfbc9" name="p15.2a"/>
+        <part crc="4532509b" name="p12.2l"/>
+        <part crc="70d219bf" name="p13.2k"/>
+        <part crc="42a12b9d" name="p14.2j"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 86 55 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 F5 AB 00 1E 00 49
+            00 00 DA 1C 00 03 00 54
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="33"></nvram>
+
+    <remark>Jumping Cross (Set 2) (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

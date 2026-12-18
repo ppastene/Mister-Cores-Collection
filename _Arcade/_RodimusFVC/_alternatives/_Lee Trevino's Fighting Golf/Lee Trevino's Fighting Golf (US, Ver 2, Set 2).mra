@@ -1,0 +1,82 @@
+<misterromdescription>
+    <name>Lee Trevino's Fighting Golf (US, Ver 2, Set 2)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lee Trevino's Fighting Golf</series>
+    <year>1988</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Sports</category>
+
+    <setname>fitegolfua</setname>
+    <parent>fitegolf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="3F,FF">
+        <dip name="Language" bits="0" ids="English,Japanese" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="2" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Unused" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Bonus Holes" bits="9" ids="More (Par 1;Birdie 2;Eagle 3),Less (Par 0;Birdie 1;Eagle 2)" values="1,0"/>
+        <dip name="Game Mode" bits="10,11" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Holes (Cheat)" values="1,3,0,2"/>
+        <dip name="Play Holes" bits="12,13" ids="2,3,4,5" values="3,2,1,0"/>
+        <dip name="Allow Continue" bits="14" ids="No,Yes"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Shot Time" bits="8" ids="Short (12 sec),Long (15 sec)"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 00 00 00 FE FF FF FF 3F FF FF FF 80 80 80 80
+            00 01 80 80 00 16 15 16 12 11 14 13 01 02 03 04
+            05 06 00 00 09 0A 0B 0C 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 A0 A0 00 00 20 00 80 00
+            80 00 01
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fitegolfua.zip|fitegolf.zip">
+        <part crc="4cc9ef0c" name="fg_ver2_6.4e"/>
+        <part crc="144b0beb" name="fg_ver2_7.g4"/>
+        <part crc="057888c9" name="fg_ver2_8.4h"/>
+        <part crc="cf8c29d7" name="fg_ver2_3.2e"/>
+        <part crc="90c1fb09" name="fg_ver2_4.2g"/>
+        <part crc="0ffbdbb8" name="fg_ver2_5.2h"/>
+        <part crc="811b87d7" name="fg_2.3e"/>
+        <part crc="2d998e2b" name="fg_1.2e"/>
+        <part crc="f1628dcf" name="fg_12.1e"/>
+        <part crc="6e4c7836" name="gl1.5f"/>
+        <part crc="29e7986f" name="gl2.5g"/>
+        <part crc="27ba9ff9" name="gl3.5h"/>
+        <part repeat="0x5400">00</part>
+        <part crc="29393a19" name="fg_14.3d"/>
+        <part crc="5cd57c93" name="fg_ver2_13.3c"/>
+        <part crc="d4957ec5" name="fg_ver2_11.7h"/>
+        <part crc="b3acdac2" name="fg_ver2_10.7g"/>
+        <part crc="b99cf73b" name="fg_ver2_9.7e"/>
+    </rom>
+
+    <remark>Lee Trevino's Fighting Golf (US, Ver 2, Set 2) (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

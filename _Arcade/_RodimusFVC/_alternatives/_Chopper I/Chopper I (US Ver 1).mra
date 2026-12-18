@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>Chopper I (US Ver 1?)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Chopper I</series>
+    <year>1988</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Shooter</category>
+
+    <setname>choppera</setname>
+    <parent>chopper</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="3B,FF">
+        <dip name="Flip Screen" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Lives" bits="3" ids="3,5" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Game Mode" bits="10,11" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="2,3,0,1"/>
+        <dip name="Allow Continue" bits="14" ids="No,Yes"/>
+        <dip name="Invulnerability (Cheat)" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            13 12 00 00 FE FF FF FF 3B FF FF FF 80 80 80 80
+            00 01 80 80 00 16 15 16 12 11 14 13 09 0A 0B 0C
+            01 02 03 04 05 06 00 0D 0E 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 B0 B0 00 00 00 01 80 01
+            80 03 01
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="choppera.zip|chopper.zip">
+        <part crc="a4e6e978" name="chpri-1.8g" offset="0x0" length="0xC000"/>
+        <part crc="56d10ba3" name="kk_a_4.6g" offset="0x0" length="0xC000"/>
+        <part crc="dbaafb87" name="kk3.3d" offset="0x0" length="0xC000"/>
+        <part crc="defc0987" name="kk5.8p"/>
+        <part crc="7f07a45c" name="1.9w"/>
+        <part crc="15359fc3" name="3.9u"/>
+        <part crc="79b50f7d" name="2.9v"/>
+        <part repeat="0x1400">00</part>
+        <part crc="5cf4d22b" name="kk10.8y"/>
+        <part crc="881ac259" name="kk_a_11.8z"/>
+        <part crc="de96b331" name="kk_a_12.8ab"/>
+        <part crc="2756817d" name="kk13.8ac"/>
+        <part crc="106c2dcc" name="kk_a_9.3k"/>
+        <part crc="d4f88f62" name="kk_a_8.3l"/>
+        <part crc="28ae39f9" name="kk_a_7.3n"/>
+        <part crc="16774a36" name="kk_a_6.3p"/>
+        <part crc="6abbff36" name="kk18.3ab"/>
+        <part crc="5283b4d3" name="kk19.2ad"/>
+        <part crc="6403ddf2" name="kk20.3y"/>
+        <part crc="9f411940" name="kk21.3aa"/>
+        <part crc="9bad9e25" name="kk14.3v"/>
+        <part crc="89faf590" name="kk15.3x"/>
+        <part crc="efb1fb6c" name="kk16.3s"/>
+        <part crc="6b7fb0a5" name="kk17.3t"/>
+        <part crc="06169ae0" name="kk2.3j"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0C DF E6 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E4 C5 00 3C 00 4B
+            00 00 E4 62 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="63"></nvram>
+
+    <remark>Chopper I (US Ver 1?) (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Athena</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Athena</series>
+    <year>1986</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Platform</category>
+
+    <setname>athena</setname>
+    <parent>athena</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="3D,FB">
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="3" ids="3,5" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Demo Sounds" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Freeze" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Energy" bits="15" ids="12,14" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            09 00 00 00 FE FF FF FF 3D FB FF FF 80 80 80 80
+            00 01 80 80 00 16 00 00 12 11 14 13 01 02 03 04
+            05 06 00 00 09 0A 0B 0C 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 A0 A0 00 00 20 00 80 00
+            80 00 01
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="athena.zip">
+        <part crc="900a113c" name="p1.4p"/>
+        <part crc="61c69474" name="p2.4m"/>
+        <part crc="df50af7e" name="p3.8p"/>
+        <part crc="f3c933df" name="p4.8m"/>
+        <part crc="42dbe029" name="p5.6g"/>
+        <part crc="596f1c8a" name="p6.6k"/>
+        <part crc="18b4bcca" name="p11.2d"/>
+        <part crc="294279ae" name="3.2c"/>
+        <part crc="d25c9099" name="2.1b"/>
+        <part crc="a4a4e7dc" name="1.1c"/>
+        <part repeat="0x5400">00</part>
+        <part crc="f269c0eb" name="p10.2b"/>
+        <part crc="c63a871f" name="p7.2p"/>
+        <part crc="760568d8" name="p8.2s"/>
+        <part crc="57b35c73" name="p9.2t"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0D F3 5E D5 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 FE 52 00 6F 41 30
+            00 00 D7 F5 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="114"></nvram>
+
+    <remark>Athena (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

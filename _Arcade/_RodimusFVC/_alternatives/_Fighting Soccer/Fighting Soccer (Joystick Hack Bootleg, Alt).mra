@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Fighting Soccer (Joystick Hack Bootleg, Alt)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Fighting Soccer</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Sports</category>
+
+    <setname>fsoccerba</setname>
+    <parent>fsoccer</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Run,Pass,Turn Left,Turn Right,Coin,Start (Mode by Pad),-,Pause,1P+2P vs 3P,-,-" default="A,B,L,R,Select,Start,X,Y"/>
+
+    <switches default="37,FF">
+        <dip name="Cabinet" bits="0,1" ids="Upright (With VS),Upright (Without VS),Cocktail (2 Players),Cocktail (4 Players)" values="3,2,0,1"/>
+        <dip name="Version" bits="2,3" ids="Europe,USA,Japan" values="1,0,2"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Allow Continue" bits="8" ids="No,Yes"/>
+        <dip name="Flip Screen" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Game Mode" bits="10,11" ids="Demo Sound Off,Demo Sound On,Freeze,Win Match Against CPU (Cheat)" values="2,3,0,1"/>
+        <dip name="Play Time (Type A)" bits="12,14" ids="1:00,1:10,1:20,1:30,1:40,1:50,2:00,2:10" values="1,6,5,4,3,2,7,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            16 02 00 00 F7 FF FF FF FF FF 37 FF 80 80 80 80
+            80 80 00 01 00 16 16 00 11 12 13 14 00 00 00 00
+            00 00 55 56 05 06 00 00 04 03 02 01 0D 0E 00 00
+            0C 0B 0A 09 44 45 00 32 43 42 41 40 4C 4D 00 00
+            4B 4A 49 48 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 B0 B0 00 00 80 00 80 00
+            80 02 08
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fsoccerba.zip|fsoccer.zip">
+        <part crc="e644d207" name="fs3.6c" offset="0x0" length="0xC000"/>
+        <part crc="97830108" name="fs1_ver4.2c" offset="0x0" length="0xC000"/>
+        <part crc="9ee54ea1" name="fs2.3j" offset="0x0" length="0xC000"/>
+        <part crc="0de7b7ad" name="fs13.4n"/>
+        <part crc="bf4ac706" name="2.8e"/>
+        <part crc="1bac8010" name="1.8d"/>
+        <part crc="dbeddb14" name="3.9e"/>
+        <part repeat="0x1400">00</part>
+        <part crc="38c38b40" name="fs14.8d"/>
+        <part crc="a614834f" name="fs15.8e"/>
+        <part crc="b2442c30" name="fs12.2t"/>
+        <part crc="022f3e96" name="fs11.2s"/>
+        <part crc="e42864d8" name="fs10.2r"/>
+        <part crc="d8112aa6" name="fs9.2p"/>
+        <part crc="11156a7d" name="fs8.2n"/>
+        <part crc="d584964b" name="fs7.2l"/>
+        <part crc="588d14b3" name="fs6.2k"/>
+        <part crc="def2f1d8" name="fs5.2j"/>
+        <part crc="435c3716" name="fs4.7p"/>
+    </rom>
+
+    <remark>Fighting Soccer (Joystick Hack Bootleg, Alt)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

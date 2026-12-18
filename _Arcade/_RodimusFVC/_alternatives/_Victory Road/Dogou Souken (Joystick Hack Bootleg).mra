@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Dogou Souken (Joystick Hack Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Victory Road</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>dogosokb</setname>
+    <parent>victroad</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="3F,BB">
+        <dip name="Kill friend & walk everywhere (Cheat)" bits="0" ids="No,Yes" values="1,0"/>
+        <dip name="P1 & P2 Fire Buttons" bits="1" ids="Separate,Common" values="1,0"/>
+        <dip name="Lives" bits="3" ids="3,5" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Game Mode" bits="10,11" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Allow Continue" bits="14" ids="No,Yes" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0E 10 00 00 FE FF FF FF 3F BB FF FF 80 80 80 80
+            00 01 80 80 00 16 15 00 12 11 14 13 01 02 03 04
+            00 00 00 00 09 0A 0B 0C 00 00 00 00 05 06 00 0D
+            0E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 A0 A0 00 00 80 00 E0 00
+            A0 01 01
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dogosokb.zip|victroad.zip">
+        <part crc="53b0ad90" name="01.4p" offset="0x0" length="0xC000"/>
+        <part crc="907fac83" name="p2.8p" offset="0x0" length="0xC000"/>
+        <part crc="173fa571" name="p3.7k" offset="0x0" length="0xC000"/>
+        <part crc="51a4ec83" name="p7.3b"/>
+        <part crc="10a2ce2b" name="c1.1k"/>
+        <part crc="99dc9792" name="c2.2l"/>
+        <part crc="e7213160" name="c3.1l"/>
+        <part repeat="0x5400">00</part>
+        <part crc="19d4518c" name="p17.4c"/>
+        <part crc="d818be43" name="p18.2c"/>
+        <part crc="d64e0f89" name="p19.4b"/>
+        <part crc="edba0f31" name="p20.2b"/>
+        <part crc="d43044f8" name="p8.3d"/>
+        <part crc="365ed2d8" name="p9.3f"/>
+        <part crc="92579bf3" name="p10.3h"/>
+        <part crc="668b25a4" name="p11.4m"/>
+        <part crc="a7031d4a" name="p14.2m"/>
+        <part crc="f44e95fa" name="p12.4p"/>
+        <part crc="120d2450" name="p15.2p"/>
+        <part crc="980ca3d8" name="p13.4r"/>
+        <part crc="9f820e8a" name="p16.2r"/>
+        <part crc="5b43fe9f" name="p4.5e"/>
+        <part crc="aae30cd6" name="p5.5g"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            12 35 DD 80 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 FF 2C 00 50 00 55
+            00 00 FC 5F 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="83"></nvram>
+
+    <remark>Dogou Souken (Joystick Hack Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

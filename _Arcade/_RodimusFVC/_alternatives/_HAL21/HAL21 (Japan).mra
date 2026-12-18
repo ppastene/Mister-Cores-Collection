@@ -1,0 +1,90 @@
+<misterromdescription>
+    <name>HAL21 (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>HAL21</series>
+    <year>1985</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Shooter</category>
+
+    <setname>hal21j</setname>
+    <parent>hal21</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,77">
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="4,3,7,6,5,0"/>
+        <dip name="Difficulty" bits="9,10" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Game mode" bits="11,12" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 10 00 00 DF FF FF FF FF 77 FF FF 80 80 80 80
+            00 01 80 80 11 00 16 13 14 00 00 00 01 02 03 04
+            05 06 00 00 09 0A 0B 0C 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 20 48 58 60 60 00 00 10 00 40 00
+            40 00 20
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="hal21j.zip|hal21.zip">
+        <part crc="9d193830" name="p1.1a"/>
+        <part crc="c1f00350" name="p2.2a"/>
+        <part crc="881d22a6" name="p3.3a"/>
+        <part crc="ce692534" name="p4.4a"/>
+        <part crc="3ce0684a" name="p5.1c"/>
+        <part crc="878ef798" name="p6.2c"/>
+        <part crc="72ebbe95" name="p7.3c"/>
+        <part crc="17e22ad3" name="p8.4c"/>
+        <part crc="b146f891" name="p9.6c"/>
+        <part crc="a182b3f0" name="p10.3j"/>
+        <part crc="9839a7cd" name="p12.2d"/>
+        <part crc="605afff8" name="3.7k"/>
+        <part crc="c5d84225" name="2.8k"/>
+        <part crc="195768fc" name="1.9k"/>
+        <part repeat="0x15400">00</part>
+        <part crc="24abc57e" name="p11.2b"/>
+        <part crc="052b4f4f" name="p13.3j"/>
+        <part crc="da0cb670" name="p14.3k"/>
+        <part crc="5c5ea945" name="p15.3l"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 E7 BA EB 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 FE 6B 00 3C 00 41
+            00 00 FC E1 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="63"></nvram>
+
+    <remark>HAL21 (Japan) (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

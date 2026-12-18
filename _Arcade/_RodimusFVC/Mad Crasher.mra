@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Mad Crasher</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Mad Crasher</series>
+    <year>1984</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Driving</category>
+
+    <setname>madcrash</setname>
+    <parent>madcrash</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FD,F4">
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="5C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="2,4,3,7,6,5,0"/>
+        <dip name="Bonus Life" bits="6,7" ids="20000 60000,40000 90000,50000 120000,None" values="3,2,1,0"/>
+        <dip name="Bonus Life Occurrence" bits="8" ids="1st; 2nd; then every 2nd,1st and 2nd only" values="1,0"/>
+        <dip name="Scroll Speed" bits="9,10" ids="Slow,Normal,Fast,Faster" values="3,2,1,0"/>
+        <dip name="Game mode" bits="11,12" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="14" ids="Easy,Hard" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 9F FF FF FF FD F4 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 13 14 00 00 16 01 02 03 04
+            06 05 00 00 09 0A 0B 0C 0E 0D 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 18 40 50 58 60 00 00 08 00 20 00
+            20 00 60
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="madcrash.zip">
+        <part crc="ecb2fdc9" name="p8.9a"/>
+        <part crc="0a87df26" name="p9.11a"/>
+        <part crc="6eb8a87c" name="p10.12a"/>
+        <part crc="5664d699" name="p4.5a"/>
+        <part crc="dea2865a" name="p5.6a"/>
+        <part crc="e25a9b9c" name="p6.7a"/>
+        <part crc="55b14a36" name="p7.8a"/>
+        <part crc="e3c8c2cb" name="p3.4a"/>
+        <part crc="2dcd036d" name="p1.6a"/>
+        <part crc="cc30ae8b" name="p2.8a"/>
+        <part crc="48c4ade0" name="p13.1f"/>
+        <part crc="67174956" name="p11.1a"/>
+        <part crc="d19e8a91" name="3.3j"/>
+        <part crc="9fc325af" name="2.4j"/>
+        <part crc="07678443" name="1.5j"/>
+        <part repeat="0x15400">00</part>
+        <part crc="085094c1" name="p12.1c"/>
+        <part crc="6153611a" name="p16.4l"/>
+        <part crc="a74149d4" name="p15.2l"/>
+        <part crc="07e807bc" name="p14.1l"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 05 FC 2B 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C2 B3 00 4B 00 4B
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="75"></nvram>
+
+    <remark>Mad Crasher (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

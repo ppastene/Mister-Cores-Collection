@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>TouchDown Fever 2 (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>TouchDown Fever</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Sports</category>
+
+    <setname>tdfever2b</setname>
+    <parent>tdfever</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Run,Pass,Turn Left,Turn Right,Coin,Start (Mode by Pad),-,Pause,1P+2P vs 3P,-,-" default="A,B,L,R,Select,Start,X,Y"/>
+
+    <switches default="33,FB">
+        <dip name="Allow Continue" bits="0" ids="No,Yes"/>
+        <dip name="Cabinet" bits="1" ids="2 Player Upright,4 Player Cocktail" values="1,0"/>
+        <dip name="1st Down Bonus Time" bits="2,3" ids="Every 1st Down,Every 4 1st Downs,Every 6 1st Downs,Every 8 1st Downs"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Game Mode" bits="10,11" ids="Demo Sound Off,Demo Sound On,Freeze,Never Finish (Cheat)" values="3,2,0,1"/>
+        <dip name="Play Time (Type A)" bits="12,14" ids="1:00,1:10,1:20,1:30,1:40,1:50,2:00,2:10" values="7,6,5,4,3,2,1,0"/>
+        <dip name="Flip Screen" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            16 92 00 00 F7 FF FF FF FF FF 33 FB 80 80 80 80
+            80 80 00 01 00 16 16 00 11 12 13 14 00 00 00 00
+            00 00 55 56 05 06 00 00 04 03 02 01 0D 0E 00 00
+            0C 0B 0A 09 44 45 00 32 43 42 41 40 4C 4D 00 00
+            4B 4A 49 48 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 B0 B0 00 00 80 01 80 01
+            80 03 08
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tdfever2b.zip|tdfever.zip">
+        <part crc="09647773" name="fa-3.h8" offset="0x0" length="0xC000"/>
+        <part crc="6ecfe4f1" name="fa-1.m3" offset="0x0" length="0xC000"/>
+        <part crc="d14eb61a" name="fa-2.d3" offset="0x0" length="0xC000"/>
+        <part crc="d6521b0d" name="fa-14.f17"/>
+        <part crc="1593c302" name="82s137-1.8e"/>
+        <part crc="ac9df947" name="82s137-2.8d"/>
+        <part crc="73cdf192" name="82s137-3.9e"/>
+        <part repeat="0x1400">00</part>
+        <part crc="ad6e0927" name="fa-15.b5"/>
+        <part crc="181db036" name="fa-16.b7"/>
+        <part crc="c5decca3" name="fa-17.b9"/>
+        <part crc="1f275a1c" name="fa-18.b10"/>
+        <part crc="f1081329" name="fa-19.b12"/>
+        <part crc="cb152997" name="fa-20.b12"/>
+        <part crc="88e2e819" name="fa-13.h23"/>
+        <part crc="047e618f" name="fa-12.h21"/>
+        <part crc="a0d53fbd" name="fa-11.h19"/>
+        <part crc="0efe5da6" name="fa-10.h18"/>
+        <part crc="a8979657" name="fa-9.h16"/>
+        <part crc="1aa38303" name="fa-8.h15"/>
+        <part crc="72a5590d" name="fa-7.h14"/>
+        <part crc="8cdc19cb" name="fa-6.h13"/>
+        <part crc="e332e41f" name="fa-5.c13"/>
+        <part crc="98af6d2d" name="fa-4.c12"/>
+        <part crc="34b4bce9" name="fa-22.c11"/>
+        <part crc="1b52357b" name="fa-21.c10"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0D EC 74 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 DF 28 00 2C 54 06
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="44"></nvram>
+
+    <remark>TouchDown Fever 2 (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

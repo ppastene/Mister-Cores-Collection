@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Alpha Mission</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>ASO - Armored Scrum Object</series>
+    <year>1985</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Shooter</category>
+
+    <setname>alphamis</setname>
+    <parent>aso</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="9C,F7">
+        <dip name="Allow Continue" bits="0" ids="No,3 Times" values="1,0"/>
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coin A" bits="3,4" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="5,6" ids="1C/2C,1C/3C,1C/4C,1C/6C" values="0,2,1,3"/>
+        <dip name="Difficulty" bits="9,10" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="All Ships at Start (Cheat)" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Start Area" bits="14,15" ids="1,2,3,4" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 10 00 00 DF FF FF FF 9C F7 FF FF 80 80 80 80
+            00 01 80 80 11 12 16 13 14 00 00 00 01 02 03 04
+            07 05 06 00 09 0A 0B 0C 0F 0D 0E 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 90 98 98 00 00 20 00 80 00
+            80 00 20
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="alphamis.zip|aso.zip">
+        <part crc="69af874b" name="p1.8d"/>
+        <part crc="7707bfe3" name="p2.7d"/>
+        <part crc="b970d642" name="p3.5d"/>
+        <part crc="91a89d3c" name="p4.3d"/>
+        <part crc="9879e506" name="p5.2d"/>
+        <part crc="c0bfdf1f" name="p6.1d"/>
+        <part crc="dbc19736" name="p7.4f"/>
+        <part crc="537726a9" name="p8.3f"/>
+        <part crc="aef5a4f4" name="p9.2f"/>
+        <part crc="acbe29b2" name="p14.1h"/>
+        <part crc="5b0a0059" name="mb7122h.12f"/>
+        <part crc="37e28dd8" name="mb7122h.13f"/>
+        <part crc="c3fd1dd3" name="mb7122h.14f"/>
+        <part repeat="0x7400">00</part>
+        <part crc="00dff996" name="p10.14h"/>
+        <part crc="7feac86c" name="p11.11h" offset="0x4000" length="0x4000"/>
+        <part crc="7feac86c" name="p11.11h" offset="0x0" length="0x4000"/>
+        <part crc="6895990b" name="p12.9h" offset="0x4000" length="0x4000"/>
+        <part crc="6895990b" name="p12.9h" offset="0x0" length="0x4000"/>
+        <part crc="87a81ce1" name="p13.8h" offset="0x4000" length="0x4000"/>
+        <part crc="87a81ce1" name="p13.8h" offset="0x0" length="0x4000"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0E B2 35 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 D8 3B 00 82 00 20
+            00 00 E7 7B 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="133"></nvram>
+
+    <remark>Alpha Mission (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

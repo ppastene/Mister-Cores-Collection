@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Gladiator 1984</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Gladiator 1984</series>
+    <year>1984</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Fighter</category>
+
+    <setname>sgladiat</setname>
+    <parent>sgladiat</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FD,F7">
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="5C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="2,4,3,7,6,5,0"/>
+        <dip name="Time" bits="9" ids="More,Less" values="1,0"/>
+        <dip name="Game Mode" bits="11,12" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="No Opponents (Cheat)" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            05 00 00 00 DF FF FF FF FD F7 FF FF 80 80 80 80
+            00 01 80 80 11 00 16 13 14 00 00 16 01 02 03 04
+            06 05 00 00 09 0A 0B 0C 0E 0D 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 28 48 58 60 60 00 00 08 00 20 00
+            20 00 20
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sgladiat.zip">
+        <part crc="4bc60f0b" name="glad.005"/>
+        <part crc="db557f46" name="glad.004"/>
+        <part crc="55ce82b4" name="glad.003"/>
+        <part crc="8350261c" name="glad.002"/>
+        <part crc="5ee9d3fb" name="glad.001"/>
+        <part crc="c25b6731" name="glad.007"/>
+        <part crc="2024d716" name="glad.006"/>
+        <part crc="305bb294" name="glad.011"/>
+        <part crc="d9184823" name="82s137.001"/>
+        <part crc="1a6b0953" name="82s137.002"/>
+        <part crc="c0e70308" name="82s137.003"/>
+        <part repeat="0x15400">00</part>
+        <part crc="b7dd519f" name="glad.012"/>
+        <part crc="bcf42587" name="glad.008"/>
+        <part crc="912a20e0" name="glad.009"/>
+        <part crc="8b1db3a5" name="glad.010"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 CF 75 D5 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 D9 B0 00 28 00 4B
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="40"></nvram>
+
+    <remark>Gladiator 1984 (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

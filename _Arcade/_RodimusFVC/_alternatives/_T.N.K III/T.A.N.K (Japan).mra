@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>T.A.N.K (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>T.N.K III</series>
+    <year>1985</year>
+    <manufacturer>SNK</manufacturer>
+    <category>Shooter</category>
+
+    <setname>tnk3j</setname>
+    <parent>tnk3</parent>
+    <mameversion>0289</mameversion>
+    <rbf>SNKZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>rotary joystick</special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,Rotate Left,Rotate Right,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,L,R,Select,Start,X,Y"/>
+
+    <switches default="FD,77">
+        <dip name="No BG Collision (Cheat)" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="1" ids="Upright,Cocktail"/>
+        <dip name="Lives" bits="2" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="4,3,7,6,5,0"/>
+        <dip name="Difficulty" bits="9,10" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Game Mode" bits="11,12" ids="Demo Sounds Off,Demo Sounds On,Freeze,Infinite Lives (Cheat)" values="3,2,0,1"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,5 Times" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 10 00 00 DF 0F 0F FF FD 77 FF FF 80 80 80 80
+            00 01 80 80 11 00 16 13 14 00 00 00 01 02 03 04
+            18 19 1A 1B 09 0A 0B 0C 1C 1D 1E 1F 05 06 0D 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 30 60 80 90 90 00 00 20 00 50 00
+            50 00 20
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tnk3j.zip|tnk3.zip">
+        <part crc="03aca147" name="p1.4e"/>
+        <part crc="0ae0a483" name="p2.4f"/>
+        <part crc="d16dd4db" name="p3.4h"/>
+        <part crc="01b45a90" name="p4.2e"/>
+        <part crc="60db6667" name="p5.2f"/>
+        <part crc="4761fde7" name="p6.2h"/>
+        <part crc="7bf0a517" name="p10.6f"/>
+        <part crc="0569ce27" name="p11.6d"/>
+        <part crc="6bd575ca" name="p14.1e" offset="0x0" length="0x2000"/>
+        <part crc="6bd575ca" name="p14.1e" offset="0x0" length="0x2000"/>
+        <part crc="34c06bc6" name="2.5f"/>
+        <part crc="6d0ac66a" name="1.5g"/>
+        <part crc="4662b4c8" name="0.5h"/>
+        <part repeat="0x9400">00</part>
+        <part crc="ff495a16" name="p12.3d"/>
+        <part crc="f8344843" name="p13.3c"/>
+        <part crc="06b92c88" name="p7.7h"/>
+        <part crc="63d0e2eb" name="p8.7f"/>
+        <part crc="872e3fac" name="p9.7e"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            24 86 FE 2B 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 FE D1 00 82 13 20
+            00 00 FC 59 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="133"></nvram>
+
+    <remark>T.A.N.K (Japan) (SNK)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
