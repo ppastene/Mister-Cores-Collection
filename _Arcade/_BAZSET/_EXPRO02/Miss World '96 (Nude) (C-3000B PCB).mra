@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Miss World '96 (Nude) (C-3000B PCB)</name>
+  <uuid>833E1F16-0972-5400-9F8D-C1FC133EEEB9</uuid>
+  <mameversion>0289</mameversion>
+  <setname>missw96c</setname>
+  <parent>missw96</parent>
+  <year>1996</year>
+  <manufacturer>Comad</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>4way</joystick>
+  <filename>missw96c</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>horizontal</rotation>
+  <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
+  <!-- board mode 2; selector is sent before the game image -->
+  <rom index="1"><part>02</part></rom>
+  <!-- high-score profile 4; 0 = no verified table -->
+  <rom index="3"><part>04</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="missw96c.zip|missw96.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="10_prog2.ue17" crc="36a7beb6" map="0001"/>
+      <part name="6_prog1.ud17" crc="e70b562f" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="9_im1-b.ue16b" crc="eedc24f8" map="0001"/>
+      <part name="5_im1-a.ue16a" crc="bb0eb7d7" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="8_im2-b.ue15b" crc="68dd67b2" map="0001"/>
+      <part name="4_im2-a.ue15a" crc="2b39ec56" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="7_im3_b.ue14b" crc="7fd5ca2c" map="0001"/>
+      <part name="3_im3-a.ue14a" crc="4ba5dab7" map="0010"/>
+    </interleave>
+    <part repeat="0x100000"> FF </part>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="20_obj1.u5" crc="3983152f"/>
+    <part repeat="0x180000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="1_music1.ub6" crc="e78a659e"/>
+      <part name="2_music2.uc6" crc="60fa0c00"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+    <part repeat="0x200000"> FF </part>
+  </rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal"/>
+    <dip name="Lives" bits="4,5" ids="5,2,4,3"/>
+    <dip name="Demo Sounds" bits="6" ids="Off,On"/>
+    <dip name="Coin Mode" bits="11" ids="Mode 2,Mode 1"/>
+    <dip name="Coin A" bits="12,13" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+    <dip name="Coin B" bits="14,15" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+  </switches>
+</misterromdescription>

@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <misterromdescription>
-  <name>Fantasia (940429 PCB, set 1)</name>
-  <uuid>DC166D26-885F-5B63-9E96-708BB8D53E93</uuid>
+  <name>Fantasia (940429 PCB, set 2)</name>
+  <uuid>5D482560-4916-58D2-A5BC-7CBABBEC05D2</uuid>
   <mameversion>0289</mameversion>
-  <setname>fantasia</setname>
-  <parent></parent>
+  <setname>fantasiab</setname>
+  <parent>fantasia</parent>
   <year>1994</year>
   <manufacturer>Comad &amp; New Japan System</manufacturer>
   <category>Puzzle / Adult</category>
   <players>2</players>
   <joystick>4way</joystick>
-  <filename>fantasia</filename>
-  <rbf>EXPRO02_bazset</rbf>
+  <filename>fantasiab</filename>
+  <rbf>EXPRO02B96</rbf>
   <resolution>256x224</resolution>
-  <rotation>rotate_ccw_90</rotation>
+  <rotation>vertical (cw)</rotation>
   <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
-  <!-- board mode 1; fixed index-0 image = 0xB00000 bytes -->
-  <rom index="0" zip="fantasia.zip">
+  <!-- board mode 1; selector is sent before the game image -->
+  <rom index="1"><part>81</part></rom>
+  <!-- high-score profile 1; 0 = no verified table -->
+  <rom index="3"><part>01</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="fantasiab.zip|fantasia.zip">
     <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
     <interleave input="8" output="16">
-      <part name="16.pro2" crc="e27c6c57" map="0001"/>
-      <part name="13.pro1" crc="68d27413" map="0010"/>
+      <part name="fantasia_16" crc="c5d93077" map="0001"/>
+      <part name="fantasia_13" crc="d88529bd" map="0010"/>
     </interleave>
     <interleave input="8" output="16">
       <part name="9.fg_ind87" crc="2a588393" map="0001"/>
@@ -55,6 +59,14 @@
       <part name="14.obj4" crc="4e7e6ed4" map="0010"/>
     </interleave>
   </rom>
-  <rom index="1"><part>01</part></rom>
   <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal" />
+    <dip name="Lives" bits="4,5" ids="5,2,4,3" />
+    <dip name="Demo Sounds" bits="6" ids="Off,On" />
+    <dip name="Flip Screen" bits="9" ids="On,Off" />
+    <dip name="Service Mode" bits="10" ids="On,Off" />
+    <dip name="Coin A" bits="11,13" ids="1C/4C,1C/6C,1C/3C,1C/2C,2C/1C,1C/1C" values="0,1,2,3,5,7" />
+    <dip name="Coin B" bits="14,15" ids="1 Coin/6 Credits,1 Coin/2 Credits,2 Coins/1 Credit,1 Coin/1 Credit" />
+  </switches>
 </misterromdescription>

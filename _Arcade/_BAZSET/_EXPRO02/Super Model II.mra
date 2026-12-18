@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Super Model II</name>
+  <uuid>07E8D063-BB23-561F-B2AC-85D8BB908E4E</uuid>
+  <mameversion>0289</mameversion>
+  <setname>supmodl2</setname>
+  <parent></parent>
+  <year>1997</year>
+  <manufacturer>Comad</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>4way</joystick>
+  <filename>supmodl2</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>horizontal</rotation>
+  <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
+  <!-- board mode 6; selector is sent before the game image -->
+  <rom index="1"><part>06</part></rom>
+  <!-- high-score profile 7; 0 = no verified table -->
+  <rom index="3"><part>07</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="supmodl2.zip|fantsia2.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="12_prog2.ue17" crc="9107f65d" map="0001"/>
+      <part name="7_prog1.ud17" crc="0d9253a7" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="11_i-scr2.ue16b" crc="b836c1f3" map="0001"/>
+      <part name="6_i-scr1.ue16a" crc="d56cac96" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="10_i-scr4.ue15b" crc="aa85a247" map="0001"/>
+      <part name="5_i-scr3.ue15a" crc="3e9bd17a" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="9_i-scr6.ue14b" crc="d21355dc" map="0001"/>
+      <part name="4_i-scr5.ue14a" crc="d1c9155c" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="8_i-scr8.ue20b" crc="7ffe761e" map="0001"/>
+      <part name="3_i-scr7.ue20a" crc="d2bb19ef" map="0010"/>
+    </interleave>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="13_obj1.u5" crc="52e6872a"/>
+      <part name="14_obj2.u4" crc="ea6e3861"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="1_music1.ub6" crc="23cc4f9c"/>
+      <part name="2_music2.uc6" crc="864167c2"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+    <part repeat="0x200000"> FF </part>
+  </rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal"/>
+    <dip name="Lives" bits="4,5" ids="5,2,4,3"/>
+    <dip name="Demo Sounds" bits="6" ids="Off,On"/>
+    <dip name="Coin Mode" bits="11" ids="Mode 2,Mode 1"/>
+    <dip name="Coin A" bits="12,13" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+    <dip name="Coin B" bits="14,15" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+  </switches>
+</misterromdescription>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Gals Panic (Taiwan, EXPRO-02 PCB)</name>
+  <uuid>F38D2FB4-01B5-583B-ACC6-FB7B81C475F8</uuid>
+  <mameversion>0289</mameversion>
+  <setname>galsnewt</setname>
+  <parent>galsnew</parent>
+  <year>1990</year>
+  <manufacturer>Kaneko</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>4way</joystick>
+  <filename>galsnewt</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>vertical (cw)</rotation>
+  <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
+  <!-- board mode 0; selector is sent before the game image -->
+  <rom index="1"><part>80</part></rom>
+  <!-- high-score profile 3; 0 = no verified table -->
+  <rom index="3"><part>03</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="galsnewt.zip|galsnew.zip|galpanic.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="pm110t_u87-01.u87" crc="356c65de" map="0001"/>
+      <part name="pm109t_u88-01.u88" crc="6d7b4131" map="0010"/>
+    </interleave>
+    <part repeat="0x40000"> FF </part>
+    <interleave output="16">
+      <part name="pm017e.u84" crc="bc41b6ca" map="12"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="pm005e.u85" crc="d7ec650c" map="0001"/>
+      <part name="pm004e.u86" crc="d3af52bc" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="pm001e.u73" crc="90433eb1" map="0001"/>
+      <part name="pm000e.u74" crc="5d220f3f" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="pm003e.u75" crc="6bb060fd" map="0001"/>
+      <part name="pm002e.u76" crc="713ee898" map="0010"/>
+    </interleave>
+    <part repeat="0x100000"> FF </part>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="pm006e.u83" crc="a7555d9a"/>
+      <part name="pm206e.u82" crc="cc978baa"/>
+      <part name="pm018e.u94" crc="f542d708"/>
+    <part repeat="0x80000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="pm008j.u46" crc="f394670e"/>
+      <part name="pm007j.u47" crc="06780287"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+      <part name="pm013e.u89" crc="10f27b05"/>
+      <part name="pm014e.u90" crc="2f367106"/>
+      <part name="pm015e.u91" crc="a563f8ef"/>
+      <part name="pm016e.u92" crc="c0b9494c"/>
+  </rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal"/>
+    <dip name="Lives" bits="4,5" ids="5,2,4,3"/>
+    <dip name="Demo Sounds" bits="6" ids="Off,On"/>
+    <dip name="Flip Screen" bits="9" ids="On,Off"/>
+    <dip name="Service Mode" bits="10" ids="On,Off"/>
+    <dip name="Coin A" bits="12,13" ids="2 Coins/3 Credits,2 Coins/1 Credit,1 Coin/2 Credits,1 Coin/1 Credit"/>
+    <dip name="Coin B" bits="14,15" ids="2 Coins/3 Credits,2 Coins/1 Credit,1 Coin/2 Credits,1 Coin/1 Credit"/>
+  </switches>
+</misterromdescription>

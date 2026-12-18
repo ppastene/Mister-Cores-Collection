@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Miss World 2002</name>
+  <uuid>583817AC-EBBC-57A2-B4DC-92B2ACF5FB18</uuid>
+  <mameversion>0289</mameversion>
+  <setname>missw02</setname>
+  <parent></parent>
+  <year>2002</year>
+  <manufacturer>Comad</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>4way</joystick>
+  <filename>missw02</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>horizontal</rotation>
+  <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
+  <!-- board mode 5; selector is sent before the game image -->
+  <rom index="1"><part>05</part></rom>
+  <!-- high-score profile 7; 0 = no verified table -->
+  <rom index="3"><part>07</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="missw02.zip|fantsia2.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="u81" crc="86ca4d5f" map="0001"/>
+      <part name="u80" crc="96d40592" map="0010"/>
+    </interleave>
+    <interleave output="16">
+      <part name="gfx1" crc="fdfe36ba" map="12"/>
+    </interleave>
+    <interleave output="16">
+      <part name="gfx2" crc="aa769a81" map="12"/>
+    </interleave>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="u113" crc="3e77ca1f"/>
+      <part name="u112" crc="51f4b604"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="u4" crc="06dc889e"/>
+      <part name="u1" crc="864167c2"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+    <part repeat="0x200000"> FF </part>
+  </rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal" />
+    <dip name="Lives" bits="4,5" ids="5,2,4,3" />
+    <dip name="Demo Sounds" bits="6" ids="Off,On" />
+    <dip name="Coin Mode" bits="11" ids="Mode 2,Mode 1" />
+    <dip name="Coin A" bits="12,13" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+    <dip name="Coin B" bits="14,15" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+  </switches>
+</misterromdescription>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Pocket Gals V.I.P (set 2)</name>
+  <uuid>A7D5A5C4-33EA-5ACC-82DB-EEF324BFFCED</uuid>
+  <mameversion>0289</mameversion>
+  <setname>pgalvipa</setname>
+  <parent>pgalvip</parent>
+  <year>1997</year>
+  <manufacturer>&lt;unknown&gt;</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>8way</joystick>
+  <filename>pgalvipa</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>horizontal</rotation>
+  <buttons names="Shot,Shot 2,Button 3,Start,Coin,Pause" default="A,B,X,Start,Select,Y" count="3"/>
+  <!-- board mode 7; selector is sent before the game image -->
+  <rom index="1"><part>07</part></rom>
+  <!-- high-score profile 0; 0 = no verified table -->
+  <rom index="3"><part>00</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="pgalvipa.zip|pgalvip.zip|galhustl.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="pgalvip_3.ue17" crc="a48e8255" map="0001"/>
+      <part name="pgalvip_4.ud17" crc="829a2085" map="0010"/>
+    </interleave>
+    <part repeat="0x400000"> FF </part>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="pgalvip_5.u5" crc="2d6e5a90"/>
+    <part repeat="0x180000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="pgalvip_1.ub6" crc="d32a6c0c"/>
+    <part repeat="0x60000"> FF </part>
+      <part name="pgalvip_2.uc6" crc="2168e54a"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+    <part repeat="0x200000"> FF </part>
+  </rom>
+  <switches default="ff,ff" base="16">
+    <dip name="Lives" bits="0,1" ids="6,7,10,8" />
+    <dip name="Demo Sounds" bits="6" ids="Off,On" />
+    <dip name="Service Mode" bits="7" ids="On,Off" />
+    <dip name="Coinage" bits="8,10" ids="4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,2 Coins/3 Credits,3 Coins/2 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit" />
+    <dip name="Difficulty" bits="11,12" ids="Hardest,Hard,Easy,Normal" />
+    <dip name="Play Time" bits="13,14" ids="70 Sec,80 Sec,120 Sec,100 Sec" />
+  </switches>
+</misterromdescription>

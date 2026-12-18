@@ -11,11 +11,15 @@
   <players>2</players>
   <joystick>4way</joystick>
   <filename>newfant</filename>
-  <rbf>EXPRO02_bazset</rbf>
+  <rbf>EXPRO02B96</rbf>
   <resolution>256x224</resolution>
-  <rotation>rotate_ccw_90</rotation>
+  <rotation>vertical (cw)</rotation>
   <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
-  <!-- board mode 2; fixed index-0 image = 0xB00000 bytes -->
+  <!-- board mode 2; selector is sent before the game image -->
+  <rom index="1"><part>82</part></rom>
+  <!-- high-score profile 5; 0 = no verified table -->
+  <rom index="3"><part>05</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
   <rom index="0" zip="newfant.zip">
     <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
     <interleave input="8" output="16">
@@ -48,5 +52,14 @@
     <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
     <part repeat="0x200000"> FF </part>
   </rom>
-  <rom index="1"><part>02</part></rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal"/>
+    <dip name="Lives" bits="4,5" ids="5,2,4,3"/>
+    <dip name="Demo Sounds" bits="6" ids="Off,On"/>
+    <dip name="Service Mode" bits="10" ids="On,Off"/>
+    <dip name="Coin Mode" bits="11" ids="Mode 2,Mode 1"/>
+    <dip name="Coin A" bits="12,13" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+    <dip name="Coin B" bits="14,15" ids="1C/4C or 1C/6C,1C/2C or 1C/3C,2C/1C,1C/1C" />
+  </switches>
 </misterromdescription>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<misterromdescription>
+  <name>Fantasia (940307 PCB)</name>
+  <uuid>979631C5-FB9C-5D1E-81F6-DCCCCBFC3963</uuid>
+  <mameversion>0289</mameversion>
+  <setname>fantasiaa</setname>
+  <parent>fantasia</parent>
+  <year>1994</year>
+  <manufacturer>Comad &amp; New Japan System</manufacturer>
+  <category>Puzzle / Adult</category>
+  <players>2</players>
+  <joystick>4way</joystick>
+  <filename>fantasiaa</filename>
+  <rbf>EXPRO02B96</rbf>
+  <resolution>256x224</resolution>
+  <rotation>vertical (cw)</rotation>
+  <buttons names="Shot,Shot 2,Start,Coin,Service,Tilt,Pause" default="A,B,Start,Select,R,L,X" count="2"/>
+  <!-- board mode 1; selector is sent before the game image -->
+  <rom index="1"><part>81</part></rom>
+  <!-- high-score profile 1; 0 = no verified table -->
+  <rom index="3"><part>01</part></rom>
+  <!-- fixed index-0 game image = 0xB00000 bytes -->
+  <rom index="0" zip="fantasiaa.zip|fantasia.zip">
+    <!-- main/program+bitmap data: fixed slot 0x500000 bytes -->
+    <interleave input="8" output="16">
+      <part name="prog2_16.ue17" crc="0b41ad10" map="0001"/>
+      <part name="prog1_13.ud17" crc="a3748726" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="i-scr6_9.ue16b" crc="2a588393" map="0001"/>
+      <part name="i-scr5_5.ue16a" crc="6160e0f0" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="i-scr4_8.ue15b" crc="f776b743" map="0001"/>
+      <part name="i-scr3_4.ue15a" crc="5df0dff2" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="i-scr2_7.ue14b" crc="5707d861" map="0001"/>
+      <part name="i-scr1_3.ue14a" crc="36cb811a" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="imag2_10.ue20b" crc="1f14a395" map="0001"/>
+      <part name="imag1_6.ue20a" crc="faf870e4" map="0010"/>
+    </interleave>
+    <!-- Kaneko sprite ROM: fixed slot 0x200000 bytes -->
+      <part name="obj1_17.u5" crc="aadb6eb7"/>
+    <part repeat="0x180000"> FF </part>
+    <!-- MSM6295 samples: fixed slot 0x200000 bytes -->
+      <part name="music1_1.ub6" crc="af0be817"/>
+      <part name="music2_2.uc6" crc="4cd4d6c3"/>
+    <part repeat="0x100000"> FF </part>
+    <!-- VIEW2 raw/encrypted tiles: fixed slot 0x200000 bytes -->
+    <interleave input="8" output="16">
+      <part name="g-scr1_12.ul16a" crc="4bd25be6" map="0001"/>
+      <part name="g-scr2_15.ul16b" crc="46666768" map="0010"/>
+    </interleave>
+    <interleave input="8" output="16">
+      <part name="g-scr3_11.ul19a" crc="6d00a4c5" map="0001"/>
+      <part name="g-scr4_14.ul19b" crc="4e7e6ed4" map="0010"/>
+    </interleave>
+  </rom>
+  <nvram index="2" size="100"/>
+  <switches default="ff,ff" base="16">
+    <dip name="Difficulty" bits="0,1" ids="Hardest,Hard,Easy,Normal" />
+    <dip name="Lives" bits="4,5" ids="5,2,4,3" />
+    <dip name="Demo Sounds" bits="6" ids="Off,On" />
+    <dip name="Flip Screen" bits="9" ids="On,Off" />
+    <dip name="Service Mode" bits="10" ids="On,Off" />
+    <dip name="Coin A" bits="11,13" ids="1C/4C,1C/6C,1C/3C,1C/2C,2C/1C,1C/1C" values="0,1,2,3,5,7" />
+    <dip name="Coin B" bits="14,15" ids="1 Coin/6 Credits,1 Coin/2 Credits,2 Coins/1 Credit,1 Coin/1 Credit" />
+  </switches>
+</misterromdescription>
