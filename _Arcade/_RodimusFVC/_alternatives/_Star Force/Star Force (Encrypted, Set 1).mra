@@ -1,0 +1,104 @@
+<misterromdescription>
+    <name>Star Force (Encrypted, Set 1)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Star Force</series>
+    <year>1984</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Shooter</category>
+
+    <setname>starforce</setname>
+    <parent>starforc</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="C0,00">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life" bits="8,10" ids="50k; 200k and 500k,100k; 300k and 800k,50k and 200k,100k and 300k,50k only,100k only,200k only,None"/>
+        <dip name="Difficulty" bits="11,13" ids="Easiest,Easy,Medium,Difficult,Hard,Hardest,Unused,Unused"/>
+        <dip name="Unknown" bits="14" ids="Off,On"/>
+        <dip name="Unknown" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 94 00 00 00 00 00 C0 00 FF FF FF 80 80 80 00
+            01 80 80 80 04 03 01 02 05 00 00 00 0C 0B 09 0A
+            0D 00 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 03 01 00 00 00 00 80 00 00 A0 00 FF
+            FF FF 00 00 08 00 30 08 00 90 08 00 F0 08 00 20
+            09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="starforce.zip|starforc.zip">
+        <part crc="825f7ebe" name="starfore.005"/>
+        <part crc="fbcecb65" name="starfore.004"/>
+        <part crc="9f8013b9" name="starfore.003"/>
+        <part crc="f8111eba" name="starfore.002"/>
+        <part crc="2735bb22" name="1.3hj"/>
+        <part crc="68db8300" name="07b.bin"/>
+        <part repeat="0x75FE0">00</part>
+        <part crc="f4803339" name="7.2fh"/>
+        <part crc="96979684" name="8.3fh"/>
+        <part crc="eead1d5c" name="9.3fh"/>
+        <part crc="c3bda12f" name="15.10jk"/>
+        <part crc="9e9384fe" name="14.9jk"/>
+        <part crc="84603285" name="13.8jk"/>
+        <part crc="fdd9e38b" name="12.10de"/>
+        <part crc="668aea14" name="11.9de"/>
+        <part crc="c62a19c1" name="10.8de"/>
+        <part crc="6455c3ad" name="18.10pq"/>
+        <part crc="68c60d0f" name="17.9pq"/>
+        <part crc="ce20b469" name="16.8pq"/>
+        <part crc="5468a21d" name="6.10lm"/>
+        <part crc="f71717f8" name="5.9lm"/>
+        <part crc="dd9d68a4" name="4.8lm"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            08 12 A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 38 00 70 00 00
+            00 00 83 48 00 04 00 00
+            00 00 92 61 00 01 23 23
+            00 00 92 41 00 01 23 23
+            00 00 92 21 00 01 23 23
+            00 00 92 01 00 01 1D 1D
+            00 00 91 E1 00 01 18 18
+            00 00 91 C1 00 01 21 21
+            00 00 91 A1 00 01 18 18
+            00 00 91 81 00 01 18 18
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="124"></nvram>
+
+    <remark>Star Force (Encrypted, Set 1) (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

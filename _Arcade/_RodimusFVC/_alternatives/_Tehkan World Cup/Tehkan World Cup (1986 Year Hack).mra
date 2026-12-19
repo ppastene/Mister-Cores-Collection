@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Tehkan World Cup (1986 Year Hack)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tehkan World Cup</series>
+    <year>1986</year>
+    <manufacturer>hack</manufacturer>
+    <category>Sports</category>
+
+    <setname>tehkanwch</setname>
+    <parent>tehkanwc</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FF,FF">
+        <dip name="Difficulty" bits="0,1" ids="Easy,Normal,Hard,Very Hard" values="2,3,1,0"/>
+        <dip name="Timer Speed" bits="2" ids="60/60,55/60" values="1,0"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Coin A" bits="8,10" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="1,7,0,6,5,4,3,2"/>
+        <dip name="Coin B" bits="11,13" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="1,7,0,6,5,4,3,2"/>
+        <dip name="Start Credits (P1&P2)/Extra" bits="14,15" ids="1&1/200%,1&2/100%,2&2/100%,2&3/67%" values="2,3,1,0"/>
+        <dip name="1P Game Time" bits="16,17" ids="2:30,2:00,1:30,1:00" values="0,1,3,2"/>
+        <dip name="2P Game Time" bits="18,22" ids="5:00/3:00 Extra,5:00/2:45 Extra,5:00/2:35 Extra,5:00/2:30 Extra,4:00/2:30 Extra,4:00/2:15 Extra,4:00/2:05 Extra,4:00/2:00 Extra,3:30/2:15 Extra,3:30/2:00 Extra,3:30/1:50 Extra,3:30/1:45 Extra,3:00/2:00 Extra,3:00/1:45 Extra,3:00/1:35 Extra,3:00/1:30 Extra,2:30/1:45 Extra,2:30/1:30 Extra,2:30/1:20 Extra,2:30/1:15 Extra,2:00/1:30 Extra,2:00/1:15 Extra,2:00/1:05 Extra,2:00/1:00 Extra,1:30/1:15 Extra,1:30/1:00 Extra,1:30/0:50 Extra,1:30/0:45 Extra,1:00/1:00 Extra,1:00/0:45 Extra,1:00/0:35 Extra,1:00/0:30 Extra" values="0,24,8,16,1,25,9,17,7,31,15,23,2,26,10,18,3,27,11,19,4,28,12,20,5,29,13,21,6,30,14,22"/>
+        <dip name="Game Type" bits="23" ids="Timer In,Credit In" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 03 FF FF 0F FF FF FF FF FF 00 80 80 80
+            01 02 80 80 00 00 00 00 00 05 00 00 00 00 00 00
+            00 0D 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 C0 00 00 40 01 00
+            00 08 00 40 08 00 40 09 00 40 0A
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tehkanwch.zip|tehkanwc.zip">
+        <part crc="dd3f789b" name="worldcup_3.bin"/>
+        <part crc="7017a221" name="worldcup_2.bin"/>
+        <part crc="8b662902" name="worldcup_1.bin"/>
+        <part crc="70a9f883" name="worldcup_6.bin"/>
+        <part crc="e3112be2" name="worldcup_5.bin"/>
+        <part repeat="0x68000">00</part>
+        <part crc="a9e274f8" name="worldcup_9.bin"/>
+        <part crc="055a5264" name="worldcup_7.bin"/>
+        <part crc="59faebe7" name="worldcup_8.bin"/>
+        <part crc="669389fc" name="worldcup_10.bin"/>
+        <part crc="4ea7586f" name="worldcup_11.bin"/>
+        <part crc="444b5544" name="worldcup_4.bin"/>
+        <part repeat="0x4000">00</part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 C9 F0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C6 00 00 80 03 17
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="128"></nvram>
+
+    <remark>Tehkan World Cup (1986 Year Hack)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

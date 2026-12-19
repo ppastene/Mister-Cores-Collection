@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>Bomb Jack (Tecfri, Spain)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Bomb Jack</series>
+    <year>1984</year>
+    <manufacturer>Tehkan (Tecfri license)</manufacturer>
+    <category>Platform</category>
+
+    <setname>bombjackt</setname>
+    <parent>bombjack</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="C0,50">
+        <dip name="Coin A" bits="0,1" ids="1C/1C,1C/2C,1C/3C,1C/6C"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life (Unused)" bits="8,10" ids="Every 30k,Every 100k,50k; 100k and 300k,50k and 100k,50k only,100k and 300k,100k only,None" values="2,1,7,5,3,6,4,0"/>
+        <dip name="Bird Speed" bits="11,12" ids="Easy,Medium,Hard,Hardest"/>
+        <dip name="Enemies Number & Speed" bits="13,14" ids="Easy,Medium,Hard,Hardest" values="1,0,2,3"/>
+        <dip name="Special Coin" bits="15" ids="Easy,Hard"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 00 00 00 F0 C0 50 FF FF FF 80 80 80 00
+            01 80 80 80 04 03 01 02 05 00 00 00 0C 0B 09 0A
+            0D 00 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 E0 00 00 00 08 00
+            60 08 00 C0 08 00 E0 08
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bombjackt.zip|bombjack.zip">
+        <part crc="4b59a3bb" name="9.1j"/>
+        <part crc="0a32506a" name="12.1n"/>
+        <part repeat="0x4000">00</part>
+        <part crc="964ac5c5" name="13.1r"/>
+        <part crc="8407917d" name="1.6h"/>
+        <part repeat="0x70000">00</part>
+        <part crc="54e1dac1" name="3.1e"/>
+        <part crc="05e428ab" name="4.1h"/>
+        <part crc="f282f29a" name="5.1k"/>
+        <part crc="51eebd89" name="6.1l"/>
+        <part crc="9dd98e9d" name="7.1n"/>
+        <part crc="3155ee7d" name="8.1r"/>
+        <part crc="de796158" name="2.5n"/>
+        <part crc="94694097" name="16.7m"/>
+        <part crc="013f58f2" name="15.7k"/>
+        <part crc="101c858d" name="14.7j"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            3A 33 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 90 5F 00 01 30 30
+            00 00 90 7F 00 01 30 30
+            00 00 90 9F 00 01 30 30
+            00 00 90 BF 00 01 30 30
+            00 00 90 DE 00 03 53 24
+            00 00 90 FE 00 03 2D 24
+            00 00 91 1F 00 01 00 00
+            00 00 91 3F 00 01 00 00
+            00 00 80 E2 00 04 00 00
+            00 00 81 00 00 96 00 FF
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="166"></nvram>
+
+    <remark>Bomb Jack (Tecfri, Spain) (Tehkan (Tecfri License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

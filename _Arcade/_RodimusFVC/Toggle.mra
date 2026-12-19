@@ -1,0 +1,75 @@
+<misterromdescription>
+    <name>Toggle</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Toggle</series>
+    <year>1985</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>toggle</setname>
+    <parent>toggle</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,7F,FF">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10" ids="2,3"/>
+        <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,3,1,0"/>
+        <dip name="High Scores" bits="23" ids="Keep Top 5,Keep All" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF 7F 7F FF FF FF FF FF 00 80 01 02
+            80 80 80 80 01 02 04 03 05 0D 11 00 13 14 09 0A
+            0C 0B 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="toggle.zip|sente6vb.zip">
+        <part crc="0e0e5d0e" name="tgle-gr0.bin"/>
+        <part crc="3b141ad2" name="tgle-gr1.bin"/>
+        <part repeat="0x1A000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="8c7b7fad" name="tgle-ab0.bin"/>
+        <part crc="771e5434" name="tgle-ab1.bin"/>
+        <part crc="9b4baa3f" name="tgle-ab2.bin"/>
+        <part crc="35308a41" name="tgle-ab3.bin"/>
+        <part crc="baf5617b" name="tgle-ab4.bin"/>
+        <part crc="88077dad" name="tgle-ab5.bin"/>
+        <part repeat="0x10000">00</part>
+        <part crc="0a2bb949" name="tgle-cd.bin"/>
+        <part crc="3ec10804" name="tgle-ef.bin"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Toggle (Prototype) (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

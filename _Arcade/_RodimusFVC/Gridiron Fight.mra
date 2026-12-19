@@ -1,0 +1,73 @@
+<misterromdescription>
+    <name>Gridiron Fight</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Gridiron Fight</series>
+    <year>1985</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Sports</category>
+
+    <setname>gridiron</setname>
+    <parent>gridiron</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Start Credits (P1&P2)/Extra" bits="0,1" ids="1&1/200%,1&2/100%,2&1/200% (duplicate),2&2/100%" values="1,3,0,2"/>
+        <dip name="Formation Time (Defense)" bits="2,3" ids="Same as Offense,7,5,3" values="3,0,2,1"/>
+        <dip name="Timer Speed" bits="4,5" ids="60/60,57/60,54/60,50/60" values="3,0,1,2"/>
+        <dip name="Formation Time (Offense)" bits="6,7" ids="25,20,15,10" values="0,1,3,2"/>
+        <dip name="1P Game Time" bits="8,9" ids="2:30,2:00,1:30,1:00" values="0,1,3,2"/>
+        <dip name="2P Game Time" bits="10,14" ids="5:00/3:00 Extra,5:00/2:45 Extra,5:00/2:35 Extra,5:00/2:30 Extra,4:00/2:30 Extra,4:00/2:15 Extra,4:00/2:05 Extra,4:00/2:00 Extra,3:30/2:15 Extra,3:30/2:00 Extra,3:30/1:50 Extra,3:30/1:45 Extra,3:00/2:00 Extra,3:00/1:45 Extra,3:00/1:35 Extra,3:00/1:30 Extra,2:30/1:45 Extra,2:30/1:30 Extra,2:30/1:20 Extra,2:30/1:15 Extra,2:00/1:30 Extra,2:00/1:15 Extra,2:00/1:05 Extra,2:00/1:00 Extra,1:30/1:15 Extra,1:30/1:00 Extra,1:30/0:50 Extra,1:30/0:45 Extra,1:00/1:00 Extra,1:00/0:45 Extra,1:00/0:35 Extra,1:00/0:30 Extra" values="24,0,8,16,25,1,9,17,26,2,10,18,27,3,11,19,31,7,15,23,28,4,12,20,29,5,13,21,30,6,14,22"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 03 FF FF 0F F0 FF FF FF FF 80 80 80 80
+            00 01 80 80 00 00 00 00 00 05 00 00 00 00 00 00
+            00 0D 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 C0 00 00 00 01 00
+            00 08 00 40 08 00 00 09 00 80 09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="gridiron.zip">
+        <part crc="51612741" name="gfight1.bin"/>
+        <part crc="a678db48" name="gfight2.bin"/>
+        <part crc="8c227c33" name="gfight3.bin"/>
+        <part crc="8821415f" name="gfight4.bin"/>
+        <part crc="92ca3c07" name="gfight5.bin"/>
+        <part repeat="0x6C000">00</part>
+        <part crc="04390cca" name="gfight7.bin"/>
+        <part crc="5de6a70f" name="gfight8.bin"/>
+        <part crc="eac9dc16" name="gfight9.bin"/>
+        <part crc="61d0690f" name="gfight10.bin"/>
+        <part crc="80b09c03" name="gfight11.bin"/>
+        <part crc="1b615eae" name="gfight12.bin"/>
+        <part crc="d05d463d" name="gfight6.bin"/>
+        <part repeat="0x4000">00</part>
+    </rom>
+
+    <remark>Gridiron Fight (World) (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

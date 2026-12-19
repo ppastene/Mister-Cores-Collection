@@ -1,0 +1,78 @@
+<misterromdescription>
+    <name>Off The Wall</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Off The Wall</series>
+    <year>1984</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Ball & Paddle</category>
+
+    <setname>otwalls</setname>
+    <parent>otwalls</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>dial</special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="-,-,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="A,Y,Select,Start,R,L,B,X"/>
+
+    <switches default="FF,7F,FF">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,3,1,0"/>
+        <dip name="Players Per Credit" bits="18" ids="1,1 Or 2"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF 7F 7F FF FF FF FF FF 00 80 01 02
+            80 80 80 80 0B 0C 03 04 00 00 11 00 13 14 00 00
+            00 00 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 09 19 00 00 80 80 00 00 14 14
+            C0
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="otwalls.zip|sente6vb.zip">
+        <part crc="210bad3c" name="off_the_wall_gr0_10-16-84.u9b"/>
+        <part crc="13e6aaa5" name="off_the_wall_gr1_10-16-84.u8b"/>
+        <part crc="5cfefee5" name="off_the_wall_gr2_10-16-84.u7b"/>
+        <part crc="6b17e4a9" name="off_the_wall_gr3_10-16-84.u6b"/>
+        <part crc="15985c8c" name="off_the_wall_gr4_10-16-84.u5b"/>
+        <part crc="448f7e3c" name="off_the_wall_gr5_10-16-84.u4b"/>
+        <part repeat="0x12000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="474441c7" name="off_the_wall_ab0_10-16-84.u9a"/>
+        <part crc="2e9e9411" name="off_the_wall_ab1_10-16-84.u8a"/>
+        <part crc="ba092128" name="off_the_wall_ab2_10-16-84.u7a"/>
+        <part crc="74bc479d" name="off_the_wall_ab3_10-16-84.u6a"/>
+        <part crc="f5f67619" name="off_the_wall_ab4_10-16-84.u5a"/>
+        <part crc="f5f67619" name="off_the_wall_ab5_10-16-84.u4a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="8e2d15ab" name="off_the_wall_cd_10-16-84.u3a"/>
+        <part crc="57eab299" name="off_the_wall_ef_10-16-84.u2a"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Off The Wall (Sente) (10/16/84) (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

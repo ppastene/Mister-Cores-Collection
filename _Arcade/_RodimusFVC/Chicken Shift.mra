@@ -1,0 +1,78 @@
+<misterromdescription>
+    <name>Chicken Shift</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Chicken Shift</series>
+    <year>1984</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>cshift</setname>
+    <parent>cshift</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,7F,FF">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10" ids="2,3"/>
+        <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,3,1,0"/>
+        <dip name="High Scores" bits="23" ids="Keep Top 5,Keep All" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF 7F 7F FF FF FF FF FF 00 80 01 02
+            80 80 80 80 05 06 00 00 00 00 11 00 13 14 00 00
+            00 00 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="cshift.zip|sente6vb.zip">
+        <part crc="67f9d3b3" name="chicken_shift_gr-0_11-23-84.u9b"/>
+        <part crc="78973d50" name="chicken_shift_gr-1_11-23-84.u8b"/>
+        <part crc="1784f939" name="chicken_shift_gr-2_11-23-84.u7b"/>
+        <part crc="b43916a2" name="chicken_shift_gr-3_11-23-84.u6b"/>
+        <part crc="a94cd35b" name="chicken_shift_gr-4_11-23-84.u5b"/>
+        <part repeat="0x14000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="d2069e75" name="chicken_shift_ab_0_11-23-84.u9a"/>
+        <part crc="198f25a8" name="chicken_shift_ab_1_11-23-84.u8a"/>
+        <part crc="2e2b2b82" name="chicken_shift_ab_2_11-23-84.u7a"/>
+        <part crc="b97fc520" name="chicken_shift_ab_3_11-23-84.u6a"/>
+        <part crc="b4f0d673" name="chicken_shift_ab_4_11-23-84.u5a"/>
+        <part crc="b1f8e589" name="chicken_shift_ab_5_11-23-84.u4a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="f555a0b2" name="chicken_shift_cd_11-23-84.u3a"/>
+        <part crc="368b1ce3" name="chicken_shift_ef_11-23-84.u2a"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Chicken Shift (11/23/84) (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

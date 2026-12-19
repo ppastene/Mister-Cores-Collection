@@ -1,0 +1,68 @@
+<misterromdescription>
+    <name>Sente Diagnostic Cartridge</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Sente Diagnostic Cartridge</series>
+    <year>1984</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Utility</category>
+
+    <setname>sentetst</setname>
+    <parent>sentetst</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>trackball</special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Fire,-,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="R,A,Y,Select,Start,,L,B,X"/>
+
+    <switches default="FF,74,FF">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Life" bits="8,9" ids="Every 10;000,Every 15;000,Every 20;000,Every 25;000"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,5"/>
+        <dip name="Difficulty" bits="14" ids="Easy,Hard" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,3,1,0"/>
+        <dip name="High Scores" bits="23" ids="Keep Top 5,Keep All" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF 7F 74 FF FF FF FF FF 00 80 01 02
+            80 80 80 80 01 02 04 03 00 00 11 00 13 14 05 00
+            00 00 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 81 09 00 00 80 80 00 00 14 14
+            02
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sentetst.zip|sente6vb.zip">
+        <part crc="5e0ff62a" name="sdiaggr0.bin"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x3E000">00</part>
+        <part crc="2a39fc53" name="sdiagef.bin"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Sente Diagnostic Cartridge (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,74 @@
+<misterromdescription>
+    <name>Pontoon</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Pontoon</series>
+    <year>1985</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Casino</category>
+
+    <setname>ponttehk</setname>
+    <parent>ponttehk</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>5</num_buttons>
+    <buttons names="Hit,Stand,Bonus Game,Use Credit,Coin,Start 1P,Start 2P,Pause,Remove Credit,-,-,-,Service,Reset All,Clear Stats,-,Call Attendant,Hopper Reset" default="A,B,X,Y,Select,Start,,L,R"/>
+
+    <switches default="FF,BF,F6">
+        <dip name="Service Mode" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Winning Percentage" bits="8,10" ids="70%,74%,78%,82%,86%,90%,94%,98%" values="6,5,4,3,2,7,1,0"/>
+        <dip name="Payment Method" bits="13,14" ids="Credit In/Coin Out,Coin In/Coin Out,Credit In/Credit Out" values="0,1,2"/>
+        <dip name="Reset All Switch" bits="15" ids="Disabled,Enabled" values="1,0"/>
+        <dip name="Coin A" bits="16,18" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="4,5,6,3,2,1,0,7"/>
+        <dip name="Coin B" bits="19,21" ids="2C/2C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/10C" values="5,6,4,7,3,2,1,0"/>
+        <dip name="Coin C (Service Switch)" bits="22" ids="1 Push/1 Credit,1 Push/10 Credits" values="1,0"/>
+        <dip name="Demo Sounds" bits="23" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 04 00 03 FF FF 9F BF F6 FF FF FF 00 80 80 01
+            02 80 80 80 00 32 33 34 35 36 00 00 00 00 00 07
+            06 05 08 20 00 00 12 11 17 00 09 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 03 00 00 00 00 00 00 04 00 60 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ponttehk.zip">
+        <part crc="1f8c1b38" name="ponttehk.001"/>
+        <part crc="befb4f48" name="ponttehk.002"/>
+        <part crc="a6a91b3d" name="ponttehk.003"/>
+        <part crc="976ed924" name="ponttehk.004"/>
+        <part crc="2b8e8ca7" name="ponttehk.005"/>
+        <part crc="6bc23965" name="ponttehk.006"/>
+        <part repeat="0x8000">00</part>
+        <part repeat="0x2A000">00</part>
+        <part crc="4623b7f3" name="pon24s10.003"/>
+        <part crc="117e1b67" name="pon24s10.002"/>
+        <part crc="c64ecee8" name="pon24s10.001"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Pontoon (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

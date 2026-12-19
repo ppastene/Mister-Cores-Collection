@@ -1,0 +1,72 @@
+<misterromdescription>
+    <name>Tee'd Off</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tee'd Off</series>
+    <year>1987</year>
+    <manufacturer>Tecmo</manufacturer>
+    <category>Sports</category>
+
+    <setname>teedoff</setname>
+    <parent>teedoff</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="BF,FF">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="2,3,1,0"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="2,3,1,0"/>
+        <dip name="Balls" bits="4,5" ids="5,6,7,8" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Penalty (Over Par)" bits="11,12" ids="1/1/2/3/4,1/2/3/3/4,1/2/3/4/4,2/3/3/4/4" values="2,3,1,0"/>
+        <dip name="Bonus Balls (Multiple coins)" bits="13" ids="None,+1" values="1,0"/>
+        <dip name="Difficulty?" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 94 00 03 FF FF 0F F0 BF FF FF FF 80 80 80 80
+            00 01 80 80 00 00 00 00 00 05 00 00 00 00 00 00
+            00 0D 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 C0 00 00 40 01 00
+            00 08 00 40 08 00 40 09 00 40 0A
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="teedoff.zip">
+        <part crc="0e18f6ee" name="1_m5m27c128_dip28.4a"/>
+        <part crc="70635a77" name="2_m5m27c128_dip28.4b"/>
+        <part crc="2c765def" name="3_m5m27c128_dip28.4d"/>
+        <part crc="a21315bf" name="4_hn27256g@dip28.9c"/>
+        <part crc="f87a43f5" name="6_m5m27c128_dip28.8r"/>
+        <part repeat="0x68000">00</part>
+        <part crc="4f44622c" name="12_m5m27c128_dip28.8u"/>
+        <part crc="363bd1ba" name="8_hn27256g_dip28.5j"/>
+        <part crc="6583fa5b" name="7_hn27256g_dip28.5e"/>
+        <part crc="1ec00cb5" name="11_hn27256g_dip28.8m"/>
+        <part crc="a14347f0" name="9_hn27256g_dip28.8j"/>
+        <part crc="90141093" name="5_m5m27c256k_dip28.4r"/>
+    </rom>
+
+    <remark>Tee'd Off (World) (Tecmo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

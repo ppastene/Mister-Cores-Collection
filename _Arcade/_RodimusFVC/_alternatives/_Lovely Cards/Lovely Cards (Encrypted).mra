@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Lovely Cards (Encrypted)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lovely Cards</series>
+    <year>1985</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Casino</category>
+
+    <setname>lvcardsa</setname>
+    <parent>lvcards</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Deal / Double,Bet,Black,Red,Coin,Start 1P,Start 2P,Pause,Hold 1,Hold 5,-,Analyzer,Service" default="A,B,X,Y,Select,Start,,,L,R"/>
+
+    <switches default="FF,FF">
+        <dip name="Unknown" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Reset?" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="1 COIN =" bits="8,10" ids="5$,10$,15$,20$,25$,50$,75$,100$" values="6,5,4,3,7,2,1,0"/>
+        <dip name="Unknown" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 04 00 03 FF FF FF FF FF FF FF FF 80 80 80 00
+            01 80 80 80 16 32 00 00 00 00 08 07 20 03 01 04
+            21 05 06 00 00 02 00 00 11 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 05 00 00 00 00 00 04 00 E0 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lvcardsa.zip|lvcards.zip">
+        <part crc="81a25f70" name="1.l4"/>
+        <part crc="d1c72fc2" name="2.k4"/>
+        <part repeat="0x6000">00</part>
+        <part crc="45cb4b4f" name="3.h4"/>
+        <part crc="dd705389" name="4.f4" offset="0x0" length="0x2000"/>
+        <part crc="60841508" name="5.d4" offset="0x0" length="0x2000"/>
+        <part crc="2991a6ec" name="6.c4" offset="0x0" length="0x2000"/>
+        <part crc="f1b84c56" name="7.a4" offset="0x0" length="0x2000"/>
+        <part crc="dd705389" name="4.f4" offset="0x2000" length="0x2000"/>
+        <part crc="60841508" name="5.d4" offset="0x2000" length="0x2000"/>
+        <part crc="2991a6ec" name="6.c4" offset="0x0" length="0x2000"/>
+        <part crc="f1b84c56" name="7.a4" offset="0x0" length="0x2000"/>
+        <part repeat="0x22000">00</part>
+        <part crc="c8ddd9d8" name="7052.c7"/>
+        <part crc="a7f37cb0" name="7052.b7"/>
+        <part crc="dcb970fd" name="7052.a7"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Lovely Cards (Encrypted) (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Back Fire</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Back Fire</series>
+    <year>1988</year>
+    <manufacturer>Tecmo</manufacturer>
+    <category>Shooter</category>
+
+    <setname>backfirt</setname>
+    <parent>backfirt</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,40">
+        <dip name="Coin A" bits="0,1" ids="1C/1C,1C/2C,1C/3C,1C/6C"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Unknown" bits="4" ids="Off,On"/>
+        <dip name="Unknown" bits="5" ids="Off,On"/>
+        <dip name="Unknown" bits="6" ids="Off,On"/>
+        <dip name="Unknown" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life" bits="8,10" ids="50k 200k 500k,100k 300k 800k,50k 200k,100k 300k,50k,100k,200k,None"/>
+        <dip name="Difficulty" bits="11,13" ids="0,1,2,3,4,5,6,7"/>
+        <dip name="Continue" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 00 00 01 F0 F0 F0 F0 F0 00 40 FF 80 80 80 80
+            80 00 01 80 03 04 02 01 00 00 00 00 06 05 00 00
+            00 00 00 00 0C 0B 0A 09 00 00 00 00 0E 0D 00 00
+            00 00 00 00 14 13 11 12 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 00 00 00 00 00 C0 00 00 00 08 00
+            40 09 00 C0 09 00 C0 0D 00 C0 11 00 C0 15
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="backfirt.zip">
+        <part crc="0ab3bd4d" name="4.5s" offset="0x0" length="0xC000"/>
+        <part crc="eb932b62" name="3.5j"/>
+        <part repeat="0x6C000">00</part>
+        <part crc="0ab3bd4d" name="4.5s" offset="0xC000" length="0x4000"/>
+        <part crc="150b6949" name="5.6s"/>
+        <part crc="08ce729f" name="2.3j"/>
+        <part crc="8c7138bb" name="10.1p"/>
+        <part crc="6c03c476" name="11.2p"/>
+        <part crc="0bc84b4b" name="12.3p"/>
+        <part crc="ec149ec3" name="13.4p"/>
+        <part crc="409df64b" name="14.1s"/>
+        <part crc="6e4052c9" name="15.2s"/>
+        <part crc="2b6cc20e" name="16.3s"/>
+        <part crc="afea5323" name="17.4s"/>
+        <part crc="c8c25e45" name="6.2c"/>
+        <part crc="25fb6a57" name="7.2d"/>
+        <part crc="6bccac4e" name="8.2e"/>
+        <part crc="566a99b8" name="9.2h"/>
+        <part crc="7d25ad01" name="1.6b"/>
+    </rom>
+
+    <remark>Back Fire (Tecmo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

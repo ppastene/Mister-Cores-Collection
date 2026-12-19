@@ -1,0 +1,113 @@
+<misterromdescription>
+    <name>Senjyo</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Senjyo</series>
+    <year>1983</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Shooter</category>
+
+    <setname>senjyo</setname>
+    <parent>senjyo</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="C0,43">
+        <dip name="Coin A" bits="0,1" ids="1C/1C,1C/2C,1C/3C,1C/6C"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Unknown" bits="8" ids="Off,On"/>
+        <dip name="Bonus Life" bits="9" ids="100k only,None" values="1,0"/>
+        <dip name="Unknown" bits="10" ids="Off,On"/>
+        <dip name="Unknown" bits="11" ids="Off,On"/>
+        <dip name="Unknown" bits="12" ids="Off,On"/>
+        <dip name="Unknown" bits="13" ids="Off,On"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Medium,Hard,Hardest" values="2,1,0,3"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 94 00 00 00 00 00 C0 43 FF FF FF 80 80 80 00
+            01 80 80 80 04 03 01 02 05 00 00 00 0C 0B 09 0A
+            0D 00 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 80 00 00 A0 00 FF
+            FF FF 00 00 08 00 30 08 00 80 08 00 D0 08 00 00
+            09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="senjyo.zip">
+        <part crc="b1f3544d" name="08m_05t.bin"/>
+        <part crc="e34468a8" name="08k_04t.bin"/>
+        <part crc="c33aedee" name="08j_03t.bin"/>
+        <part crc="0ef4db9e" name="08f_02t.bin"/>
+        <part crc="c1c24455" name="02h_01t.bin"/>
+        <part crc="68db8300" name="07b.bin"/>
+        <part repeat="0x75FE0">00</part>
+        <part crc="0c875994" name="08h_08b.bin"/>
+        <part crc="497bea8e" name="08f_07b.bin"/>
+        <part crc="4ef69b00" name="08d_06b.bin"/>
+        <part crc="0d3e00fb" name="05n_16m.bin"/>
+        <part repeat="0x1000">00</part>
+        <part crc="93442213" name="05k_15m.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x1000">00</part>
+        <part crc="93442213" name="05k_15m.bin" offset="0x1000" length="0x1000"/>
+        <part crc="d50fced3" name="07n_18m.bin"/>
+        <part repeat="0x1000">00</part>
+        <part crc="10c3a5f0" name="07k_17m.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x1000">00</part>
+        <part crc="10c3a5f0" name="07k_17m.bin" offset="0x1000" length="0x1000"/>
+        <part crc="54cb8126" name="09n_20m.bin"/>
+        <part crc="373e047c" name="09k_19m.bin"/>
+        <part crc="40127efd" name="08p_13b.bin"/>
+        <part crc="42648ffa" name="08s_14b.bin"/>
+        <part crc="ccc4680b" name="08m_11b.bin"/>
+        <part crc="742fafed" name="08n_12b.bin"/>
+        <part crc="1ee63b5c" name="08j_09b.bin"/>
+        <part crc="a9f41ec9" name="08k_10b.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            12 5E 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 60 00 03 00 00
+            00 00 80 80 00 38 00 06
+            00 00 92 61 00 01 24 24
+            00 00 92 41 00 01 24 24
+            00 00 92 21 00 01 24 24
+            00 00 92 01 00 01 24 24
+            00 00 91 E1 00 01 24 24
+            00 00 91 C1 00 01 24 24
+            00 00 91 A1 00 01 00 00
+            00 00 91 81 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="67"></nvram>
+
+    <remark>Senjyo (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

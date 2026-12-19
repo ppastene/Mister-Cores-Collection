@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Tecmo World Cup '90</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tecmo World Cup '90</series>
+    <year>1989</year>
+    <manufacturer>Tecmo</manufacturer>
+    <category>Sports</category>
+
+    <setname>twcup90</setname>
+    <parent>twcup90</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,7F">
+        <dip name="Coinage" bits="0,3" ids="10C/1C,9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="0,8,4,12,2,10,6,14,9,15,1,7,11,3,13,5"/>
+        <dip name="Difficulty" bits="4,5" ids="Easy,Normal,Hard,Hardest" values="3,1,2,0"/>
+        <dip name="Count Down" bits="6" ids="1 Count - 1 Second,1 Count - 56/60 Second" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="1 Player Game Time" bits="8,9" ids="1:00,1:30,2:00,2:30" values="1,2,3,0"/>
+        <dip name="2 Players Game Time" bits="10,12" ids="1:00,1:30,2:00,2:30,3:00,3:30,4:00,5:00" values="3,5,1,6,7,2,4,0"/>
+        <dip name="Language" bits="15" ids="English,Japanese"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            09 00 00 01 FF FF FC FF 7F FF FF FF 80 80 80 00
+            01 80 80 80 01 02 03 04 05 06 00 00 09 0A 0B 0C
+            0D 0E 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 80 00 00 40 01 00
+            00 08 00 80 09 00 C0 0A 00 C0 0B 00 C0 0F 00 C0
+            13 00 C0 17 00 C0 1B 00 C0 1D 00 E0 1D
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="twcup90.zip|ym2608.zip">
+        <part crc="4a1affbc" name="ic87_01.bin"/>
+        <part crc="dc6eaf00" name="ic67_04.bin" offset="0x0" length="0xC000"/>
+        <part crc="27c348b3" name="ic54_05.bin" offset="0x0" length="0xC000"/>
+        <part repeat="0x68000">00</part>
+        <part crc="847d439c" name="ic95_02.bin"/>
+        <part crc="dc6eaf00" name="ic67_04.bin" offset="0xC000" length="0x4000"/>
+        <part crc="1ac02b3b" name="ic56_03.bin"/>
+        <part crc="c5219426" name="ic85_07v.bin"/>
+        <part crc="8fa1a1ff" name="ic86_08v.bin"/>
+        <part crc="99f8841c" name="ic90_09v.bin"/>
+        <part crc="8232093d" name="ic87_10v.bin"/>
+        <part crc="188d3789" name="ic91_11v.bin"/>
+        <interleave input="8" output="16">
+            <part crc="da1fe922" name="ic50_12v.bin" offset="0x0" length="0x20000" map="01"/>
+            <part crc="9ad03c2c" name="ic54_13v.bin" offset="0x0" length="0x20000" map="01"/>
+            <part crc="499dfb1b" name="ic60_14v.bin" offset="0x0" length="0x20000" map="10"/>
+            <part crc="d8ea5c81" name="ic65_15v.bin" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part crc="2fd692ed" name="ic82_06.bin"/>
+        <part crc="23c9e0d8" name="ym2608_adpcm_rom.bin"/>
+        <part crc="27c348b3" name="ic54_05.bin" offset="0xC000" length="0x4000"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 5A 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 0F 00 1E 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="30"></nvram>
+
+    <remark>Tecmo World Cup '90 (World Set 1)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

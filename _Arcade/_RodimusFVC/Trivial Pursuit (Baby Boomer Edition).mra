@@ -1,0 +1,76 @@
+<misterromdescription>
+    <name>Trivial Pursuit (Baby Boomer Edition)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Trivial Pursuit</series>
+    <year>1984</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Quiz</category>
+
+    <setname>triviabb</setname>
+    <parent>triviabb</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Green Button,Red Button,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,77,9F">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Guesses" bits="10,11" ids="3,4,5,6"/>
+        <dip name="Coinage" bits="16,17" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,3,1,0"/>
+        <dip name="Sound" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="High Scores" bits="23" ids="Keep Top 5,Keep Top 10"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 3F 08 FF 7F 77 9F FF FF FF FF 00 80 01 02
+            80 80 80 80 01 02 04 03 05 00 11 00 13 14 55 56
+            06 05 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="triviabb.zip|sente6vb.zip">
+        <part crc="6829de8e" name="b.boomer_gr01r_3-20-85.u6b"/>
+        <part crc="89398700" name="b.boomer_gr23r_3-20-85.u5b"/>
+        <part crc="92fb6fb1" name="b.boomer_gr45r_3-20-85.u4b"/>
+        <part repeat="0x12000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="1b7c439d" name="b.boomer_rom_ab01r_3-20-85.u8a"/>
+        <part crc="e4f1e704" name="b.boomer_rom_ab23r_3-20-85.u7a"/>
+        <part crc="daa2d8bc" name="b.boomer_rom_ab45r_3-20-85.u6a"/>
+        <part crc="3622c4f1" name="b.boomer_rom_ab67r_3-20-85.u5a"/>
+        <part repeat="0x8000">00</part>
+        <part crc="07fd88ff" name="b.boomer_rom_cd45r_3-20-85.u2a"/>
+        <part crc="2d03f241" name="b.boomer_rom_cd6efr_3-20-85.u1a"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Trivial Pursuit (Baby Boomer Edition) (3/20/85) (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,69 @@
+<misterromdescription>
+    <name>Grudge Match (V00.90, Italy, Location Test?)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Grudge Match</series>
+    <year>1987</year>
+    <manufacturer>Bally Midway</manufacturer>
+    <category>Fighting</category>
+
+    <setname>grudgei</setname>
+    <parent>grudge</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>3 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls>dial</special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,7F,7F">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Players" bits="15" ids="2,3" values="1,0"/>
+        <dip name="Unknown" bits="16,17" ids="0,1,2,3"/>
+        <dip name="Free Play" bits="23" ids="Off,On (buggy)"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 3F 08 FF 7F 7F 7F FF FF FF FF 00 80 01 02
+            80 80 80 80 00 00 00 00 11 12 17 00 13 14 55 05
+            0D 44 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 11 21 00 40 40 40 00 14 14 14 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="grudgei.zip|grudge.zip|sente6vb.zip">
+        <part crc="b9681f53" name="gm-6b.u6b"/>
+        <part repeat="0x16000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="eabeec2b" name="gm-3a.bin"/>
+        <part crc="72664f18" name="gm-4a.bin"/>
+        <part crc="ad168726" name="gm-1a.bin"/>
+        <part crc="1de8dd2e" name="gm-5a.u5a" offset="0x0" length="0x6000"/>
+        <part crc="513d8cdd" name="gm-6a.u6a"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Grudge Match (V00.90, Italy, Location Test?) (Bally Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

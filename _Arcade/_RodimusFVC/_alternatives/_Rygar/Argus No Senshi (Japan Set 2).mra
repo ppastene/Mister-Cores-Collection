@@ -1,0 +1,79 @@
+<misterromdescription>
+    <name>Argus No Senshi (Japan Set 2)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Rygar</series>
+    <year>1986</year>
+    <manufacturer>Tecmo</manufacturer>
+    <category>Platform</category>
+
+    <setname>rygarj2</setname>
+    <parent>rygar</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-,-,Service" default="A,B,Select,Start,R,L"/>
+
+    <switches default="40,80">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Bonus Life" bits="8,9" ids="50k 200k 500k,100k 300k 600k,200k 500k,100k"/>
+        <dip name="Difficulty" bits="12,13" ids="Normal,Hard,Harder,Hardest"/>
+        <dip name="2P Can Start Anytime" bits="14" ids="No,Yes"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 00 00 01 F0 F0 F0 F0 F0 40 80 FF 80 80 80 80
+            80 00 01 80 03 04 02 01 00 00 00 00 05 06 32 00
+            00 00 00 00 0C 0B 0A 09 00 00 00 00 0D 0E 00 00
+            00 00 00 00 14 13 12 11 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 C0 00 00 00 08 00
+            C0 08 00 40 09 00 40 0B 00 40 0D 00 40 0F
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="rygarj2.zip|rygar.zip">
+        <part crc="c5d9af81" name="5.5p"/>
+        <part crc="af5d4a2a" name="4.5m"/>
+        <part crc="e4a2fa87" name="cpu_4h.bin"/>
+        <part repeat="0x76000">00</part>
+        <part crc="69e44e8f" name="cpuj_5j.bin"/>
+        <part crc="45047707" name="cpuj_8k.bin"/>
+        <part crc="9eae5f8e" name="vid_6p.bin"/>
+        <part crc="5a10a396" name="vid_6o.bin"/>
+        <part crc="7b12cf3f" name="vid_6n.bin"/>
+        <part crc="3cea7eaa" name="vid_6l.bin"/>
+        <part crc="9840edd8" name="vid_6f.bin"/>
+        <part crc="ff65e074" name="vid_6e.bin"/>
+        <part crc="89868c85" name="vid_6c.bin"/>
+        <part crc="35389a7b" name="vid_6b.bin"/>
+        <part crc="aba6db9e" name="vid_6k.bin"/>
+        <part crc="ae1f2ed6" name="vid_6j.bin"/>
+        <part crc="46d9e7df" name="vid_6h.bin"/>
+        <part crc="45839c9a" name="vid_6g.bin"/>
+        <part crc="3cc98c5a" name="cpu_1f.bin"/>
+    </rom>
+
+    <remark>Argus No Senshi (Japan Set 2) (Tecmo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

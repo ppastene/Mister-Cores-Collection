@@ -1,0 +1,102 @@
+<misterromdescription>
+    <name>Baluba-Louk No Densetsu</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Baluba-Louk No Densetsu</series>
+    <year>1986</year>
+    <manufacturer>Able Corp, Ltd.</manufacturer>
+    <category>Platform</category>
+
+    <setname>baluba</setname>
+    <parent>baluba</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="C0,00">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Unknown" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life" bits="8,10" ids="30k; 100k and 200k,50k; 200k and 500k,30k and 100k,50k and 200k,30k only,100k only,200k only,None"/>
+        <dip name="Difficulty" bits="11,13" ids="0,1,2,3,4,5,6,7"/>
+        <dip name="Unknown" bits="14" ids="Off,On"/>
+        <dip name="Unknown" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 94 00 00 00 00 00 C0 00 FF FF FF 80 80 80 00
+            01 80 80 80 04 03 01 02 05 00 00 00 0C 0B 09 0A
+            0D 00 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 01 00 00 00 00 00 80 00 00 A0 00 FF
+            FF FF 00 00 08 00 30 08 00 90 08 00 F0 08 00 20
+            09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="baluba.zip">
+        <part crc="0e2ebe32" name="0"/>
+        <part crc="cde97076" name="1"/>
+        <part crc="441fbc64" name="2"/>
+        <part crc="68db8300" name="07b.bin"/>
+        <part repeat="0x75FE0">00</part>
+        <part crc="3dda0d84" name="15"/>
+        <part crc="3ebc79d8" name="16"/>
+        <part crc="c4430deb" name="17"/>
+        <part crc="90f88c43" name="9"/>
+        <part crc="ab117070" name="10"/>
+        <part crc="e13b44b0" name="11"/>
+        <part crc="a6541c8d" name="12"/>
+        <part crc="afccdd18" name="13"/>
+        <part crc="69542e65" name="14"/>
+        <part crc="31e97ef9" name="8"/>
+        <part crc="5915c5e2" name="7"/>
+        <part crc="ad6881da" name="6"/>
+        <part crc="3b6b6e96" name="5"/>
+        <part crc="dd954124" name="4"/>
+        <part crc="7ac24983" name="3"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 AD 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 F6 00 04 00 00
+            00 00 80 F8 00 01 03 03
+            00 00 92 61 00 01 8A 8A
+            00 00 92 41 00 01 8A 8A
+            00 00 92 21 00 01 8A 8A
+            00 00 92 01 00 01 83 83
+            00 00 91 E1 00 01 80 80
+            00 00 91 C1 00 01 80 80
+            00 00 91 A1 00 01 80 80
+            00 00 91 81 00 01 80 80
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="13"></nvram>
+
+    <remark>Baluba-Louk No Densetsu (Japan) (Able Corp, Ltd.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

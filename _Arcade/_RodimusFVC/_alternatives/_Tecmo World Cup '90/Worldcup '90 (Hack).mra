@@ -1,0 +1,102 @@
+<misterromdescription>
+    <name>Worldcup '90 (Hack)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tecmo World Cup '90</series>
+    <year>1989</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Sports</category>
+
+    <setname>twcup90b2</setname>
+    <parent>twcup90</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,7F">
+        <dip name="Coinage" bits="0,3" ids="10C/1C,9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="0,8,4,12,2,10,6,14,9,15,1,7,11,3,13,5"/>
+        <dip name="Difficulty" bits="4,5" ids="Easy,Normal,Hard,Hardest" values="3,1,2,0"/>
+        <dip name="Countdown Speed" bits="6" ids="Normal,Fast" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="1 Player Game Time" bits="8,9" ids="1:00,1:30,2:00,2:30" values="1,2,3,0"/>
+        <dip name="2 Player Game Time" bits="10,12" ids="1:00,1:30,2:00,2:30,3:00,3:30,4:00,5:00" values="3,5,1,6,7,2,4,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Language" bits="15" ids="English,Japanese"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0A 00 00 02 FF FF FF 7F FF FF FF FF 80 80 00 01
+            80 80 80 80 04 03 02 01 05 06 13 11 0C 0B 0A 09
+            0D 0E 14 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 80 00 00 80 01 00
+            00 08 00 00 09 00 00 0A 00 80 0A 00 80 0B 00 80
+            13
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="twcup90b2.zip|twcup90.zip">
+        <part crc="84cb2bf5" name="a02"/>
+        <part crc="3d535e2f" name="a04.bin"/>
+        <part crc="3d317622" name="a01.bin" offset="0x0" length="0x8000"/>
+        <part repeat="0x68000">00</part>
+        <part crc="68156be5" name="a03.bin"/>
+        <part crc="9e421c4b" name="a05.bin"/>
+        <part crc="3d317622" name="a01.bin" offset="0x8000" length="0x8000"/>
+        <interleave input="8" output="32">
+            <part crc="0c054481" name="a06" offset="0x4000" length="0x4000" map="0001"/>
+            <part crc="ebb3eb48" name="a08" offset="0x4000" length="0x4000" map="0010"/>
+            <part crc="c0232af8" name="a10" offset="0x4000" length="0x4000" map="0100"/>
+            <part crc="a36e17fb" name="a20" offset="0x4000" length="0x4000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="38c31817" name="a07.bin" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="32e39e29" name="a09.bin" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="5ccec796" name="a11.bin" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="0c54a091" name="a21.bin" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="516b6c09" name="152_a18.bin" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="8caa2745" name="153_a19" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="0da825f9" name="150_a16.bin" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="af98778e" name="151_a17" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="26371c18" name="148_a14.bin" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="b2423962" name="149_a15" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="d5a60096" name="146_a12.bin" offset="0x0" length="0x10000" map="1000"/>
+            <part crc="5b16fd48" name="147_a13" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 20 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 0F 00 1E 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="30"></nvram>
+
+    <remark>Worldcup '90 (Hack) (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

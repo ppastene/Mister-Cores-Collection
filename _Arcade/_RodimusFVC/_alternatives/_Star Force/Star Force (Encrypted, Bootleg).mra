@@ -1,0 +1,110 @@
+<misterromdescription>
+    <name>Star Force (Encrypted, Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Star Force</series>
+    <year>1984</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>starforcb</setname>
+    <parent>starforc</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="C0,00">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life" bits="8,10" ids="50k; 200k and 500k,100k; 300k and 800k,50k and 200k,100k and 300k,50k only,100k only,200k only,None"/>
+        <dip name="Difficulty" bits="11,13" ids="Easiest,Easy,Medium,Difficult,Hard,Hardest,Unused,Unused"/>
+        <dip name="Unknown" bits="14" ids="Off,On"/>
+        <dip name="Unknown" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 94 00 00 00 00 00 C0 00 FF FF FF 80 80 80 00
+            01 80 80 80 04 03 01 02 05 00 00 00 0C 0B 09 0A
+            0D 00 00 00 11 12 13 14 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 01 00 00 00 00 80 00 00 A0 00 00
+            A1 00 00 00 08 00 30 08 00 90 08 00 F0 08 00 20
+            09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="starforcb.zip|starforc.zip">
+        <part crc="e81e8b7d" name="a2.8m"/>
+        <part crc="7e98f0ab" name="a3.8k"/>
+        <part crc="285bc599" name="a4.8j"/>
+        <part crc="74d328b1" name="a5.8f"/>
+        <part crc="5ab0e2fa" name="a0.2e"/>
+        <part crc="68db8300" name="a18s030.7b"/>
+        <part repeat="0xE0">00</part>
+        <part crc="a439a677" name="tbp21s10n.bin"/>
+        <part crc="d74eb481" name="tbp18s030n.bin"/>
+        <part repeat="0x75DE0">00</part>
+        <part crc="f4803339" name="b8.8h"/>
+        <part crc="96979684" name="b7.8f"/>
+        <part crc="eead1d5c" name="b6.8d"/>
+        <part crc="c3bda12f" name="c17.8a"/>
+        <part crc="9e9384fe" name="c16.7a"/>
+        <part crc="84603285" name="c15.6a"/>
+        <part crc="fdd9e38b" name="c20.8k"/>
+        <part crc="668aea14" name="c19.7k"/>
+        <part crc="c62a19c1" name="c18.6k"/>
+        <part crc="6455c3ad" name="c5.8n"/>
+        <part crc="68c60d0f" name="c4.7n"/>
+        <part crc="ce20b469" name="c3.6n"/>
+        <part crc="1cfc88a8" name="b13.8p"/>
+        <part crc="902060b4" name="b14.8r"/>
+        <part crc="7676b970" name="b11.8m"/>
+        <part crc="6f4a5d67" name="b12.8n"/>
+        <part crc="e7d51959" name="b9.8j"/>
+        <part crc="6ea27bec" name="b10.8l"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            08 12 A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 38 00 70 00 00
+            00 00 83 48 00 04 00 00
+            00 00 92 61 00 01 23 23
+            00 00 92 41 00 01 23 23
+            00 00 92 21 00 01 23 23
+            00 00 92 01 00 01 1D 1D
+            00 00 91 E1 00 01 18 18
+            00 00 91 C1 00 01 21 21
+            00 00 91 A1 00 01 18 18
+            00 00 91 81 00 01 18 18
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="124"></nvram>
+
+    <remark>Star Force (Encrypted, Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

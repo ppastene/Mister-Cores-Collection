@@ -1,0 +1,74 @@
+<misterromdescription>
+    <name>Rescue Raider (Stand-Alone)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Rescue Raider</series>
+    <year>1987</year>
+    <manufacturer>Bally Midway</manufacturer>
+    <category>Shooter</category>
+
+    <setname>rescraida</setname>
+    <parent>rescraid</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>twin stick</special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Fire,-,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="R,A,Y,Select,Start,,L,B,X"/>
+
+    <switches default="FF,77,00">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8" ids="4,5"/>
+        <dip name="Minimum Game Time" bits="10,11" ids="45,60,90,120" values="2,1,0,3"/>
+        <dip name="Keep High Scores" bits="14" ids="No,Yes" values="1,0"/>
+        <dip name="Bonus Coins" bits="18,20" ids="None,2 Coins = 1 Bonus,3 Coins = 1 Bonus,4 Coins = 1 Bonus,4 Coins = 2 Bonus,5 Coins = 1 Bonus,5 Coins = 2 Bonus,5 Coins = 3 Bonus"/>
+        <dip name="Left Coin Mech" bits="21" ids="x1,x2"/>
+        <dip name="Right Coin Mech" bits="22,23" ids="x1,x4,x5,x6"/>
+        <dip name="Coinage" bits="16,17" ids="3C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 00 3F 08 FF 7F 77 00 FF FF FF FF 00 80 01 02
+            80 80 80 80 01 02 04 03 05 00 11 00 13 14 29 28
+            26 27 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="rescraida.zip|rescraid.zip|sente6vb.zip">
+        <part crc="e0dfc133" name="gr0.a5"/>
+        <part crc="952ade30" name="gr4.a7"/>
+        <part repeat="0xE000">00</part>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part repeat="0x20000">00</part>
+        <part crc="aa0a9f48" name="ab1-sa.a10"/>
+        <part crc="16d4da86" name="ab12-sa.a12"/>
+        <part crc="9dfb50c2" name="cd8-sa.a16"/>
+        <part crc="18c62613" name="cd12-sa.a18"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Rescue Raider (Stand-Alone) (Bally Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

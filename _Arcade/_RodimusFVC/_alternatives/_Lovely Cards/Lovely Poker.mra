@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Lovely Poker</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Lovely Cards</series>
+    <year>1985</year>
+    <manufacturer>Tehkan</manufacturer>
+    <category>Casino</category>
+
+    <setname>lvpoker</setname>
+    <parent>lvcards</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Deal / Double,Bet,Black,Red,Coin,Start 1P,Start 2P,Pause,Hold 1,Hold 5,-,Analyzer,Service,Memory Reset,Clear Stats,Remove Credit,-,Hopper Reset" default="A,B,X,Y,Select,Start,,,L,R"/>
+
+    <switches default="BF,F6">
+        <dip name="Winning Percentage" bits="0,2" ids="70%,74%,78%,82%,86%,90%,94%,98%" values="6,5,4,3,2,7,1,0"/>
+        <dip name="Max. Payout Adjustment" bits="3" ids="Free,2000" values="1,0"/>
+        <dip name="Bonus Game Difficulty" bits="4" ids="Easy,Hard" values="1,0"/>
+        <dip name="Payment Method" bits="5,6" ids="Credit In/Coin Out,Credit In/Credit Out,Coin In/Coin Out" values="0,1,2"/>
+        <dip name="Memory Reset Switch" bits="7" ids="Disabled,Enabled" values="1,0"/>
+        <dip name="Coin A" bits="8,10" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="4,5,6,3,2,1,0,7"/>
+        <dip name="Coin B" bits="11,13" ids="2C/2C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/10C" values="5,6,4,7,3,2,1,0"/>
+        <dip name="Coin C (Service Switch)" bits="14" ids="1 Push/1 Credit,1 Push/10 Credits" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 04 00 03 FF FF 1F BF F6 FF FF FF 80 80 80 00
+            01 80 80 80 16 32 33 34 00 36 08 07 20 03 01 04
+            21 05 06 37 00 02 11 12 17 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 00 04 00 E0 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lvpoker.zip|lvcards.zip">
+        <part crc="ecfefa91" name="lp1.bin"/>
+        <part crc="06d5484f" name="lp2.bin"/>
+        <part repeat="0x6000">00</part>
+        <part crc="05e17de8" name="lp3.bin"/>
+        <part crc="04fd2a6b" name="lp4.bin" offset="0x0" length="0x2000"/>
+        <part crc="9b5b531c" name="lp5.bin" offset="0x0" length="0x2000"/>
+        <part crc="2991a6ec" name="lc6.bin" offset="0x0" length="0x2000"/>
+        <part crc="217e9cfb" name="lp7.bin" offset="0x0" length="0x2000"/>
+        <part crc="04fd2a6b" name="lp4.bin" offset="0x2000" length="0x2000"/>
+        <part crc="9b5b531c" name="lp5.bin" offset="0x2000" length="0x2000"/>
+        <part crc="2991a6ec" name="lc6.bin" offset="0x0" length="0x2000"/>
+        <part crc="217e9cfb" name="lp7.bin" offset="0x0" length="0x2000"/>
+        <part repeat="0x22000">00</part>
+        <part crc="0c2ead4a" name="3.7c"/>
+        <part crc="f4bc51e2" name="2.7b"/>
+        <part crc="e40f2363" name="1.7a"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Lovely Poker (Tehkan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

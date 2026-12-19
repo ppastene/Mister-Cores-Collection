@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>Shrike Avenger</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Shrike Avenger</series>
+    <year>1986</year>
+    <manufacturer>Bally/Sente</manufacturer>
+    <category>Shooter</category>
+
+    <setname>shrike</setname>
+    <parent>shrike</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallySenteSAC1</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>analog stick</special_controls>
+    <num_buttons>5</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,Button 5,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,7F,FC">
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Minimum Game Time" bits="8,9" ids="1:00,1:30,2:00,2:30"/>
+        <dip name="Coinage" bits="16,17" ids="4C/1C,3C/1C,2C/1C,Free Play" values="2,1,0,3"/>
+        <dip name="Reset High Scores" bits="22" ids="No,Yes" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 00 00 14 FF 7F 7F FC FF FF FF FF 00 80 01 02
+            80 80 80 80 07 06 05 08 00 00 11 00 13 14 00 00
+            00 20 12 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 82 02 00 00 80 80 00 00 14 14 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="shrike.zip|sente6vb.zip">
+        <part crc="499a1d06" name="savgu8.bin"/>
+        <part crc="ce0607f9" name="savgu7.bin"/>
+        <part crc="01d1b31e" name="savgu6.bin"/>
+        <part crc="8bc6d101" name="savgu5.bin"/>
+        <part crc="72644753" name="savgu4.bin"/>
+        <part crc="606a9cfd" name="savgu3.bin"/>
+        <part crc="69f600f6" name="savgu2.bin"/>
+        <part crc="303b8e7b" name="savgu1.bin"/>
+        <part crc="b8f60607" name="savgu16.bin"/>
+        <part crc="6b332a5d" name="savgu15.bin"/>
+        <part crc="8d5117aa" name="savgu14.bin"/>
+        <part crc="d3ce645e" name="savgu13.bin"/>
+        <part crc="ccdfedb1" name="savgu12.bin"/>
+        <part crc="db11ff4c" name="savgu11.bin"/>
+        <part crc="6f3d9aa1" name="savgu10.bin"/>
+        <part crc="4dd0a525" name="8002-10 9-25-84.5"/>
+        <part crc="c7787162" name="savgu22.bin"/>
+        <part crc="a9105ca8" name="savgu24.bin"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="dd2230a0" name="savgu35.bin"/>
+        <part crc="3d140edc" name="savgu20.bin"/>
+        <part crc="779eca9d" name="savgu34.bin"/>
+        <part crc="9ec89a80" name="savgu19.bin"/>
+        <part crc="20596f48" name="savgu33.bin"/>
+        <part crc="7abc3f14" name="savgu18.bin"/>
+        <part crc="807f0a3b" name="savgu32.bin"/>
+        <part crc="e0dbf6ad" name="savgu17.bin"/>
+        <part repeat="0xC000">00</part>
+        <part crc="c22b93e1" name="savgu21.bin"/>
+        <part crc="28431c4a" name="savgu36.bin"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="512"></nvram>
+
+    <remark>Shrike Avenger (Prototype) (Bally/Sente)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

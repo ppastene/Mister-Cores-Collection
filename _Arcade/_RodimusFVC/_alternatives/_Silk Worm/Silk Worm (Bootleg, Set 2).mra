@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Silk Worm (Bootleg, Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Silk Worm</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>silkwormb2</setname>
+    <parent>silkworm</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TehkanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="80,60">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Coin B" bits="2,3" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="1,0,2,3"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="3,0,1,2"/>
+        <dip name="Allow Vehicle Swap" bits="6" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Bonus Life" bits="8,10" ids="50k 200k 500k,100k 300k 800k,50k 200k,100k 300k,50k,100k,200k,None"/>
+        <dip name="Difficulty" bits="12,14" ids="1,2,3,4,5" values="0,4,6,3,5"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 00 00 01 F0 F0 F0 F0 F0 FE 80 60 80 80 80 80
+            80 80 00 01 03 04 02 01 00 00 00 00 06 05 07 00
+            00 00 00 00 0B 0C 0A 09 00 00 00 00 0E 0D 0F 00
+            00 00 00 00 13 14 12 11 00 00 00 00 08 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 05 00 00 00 00 00 C0 00 00 00 08 00
+            40 09 00 C0 09 00 40 0D 00 40 11 FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="silkwormb2.zip|silkworm.zip">
+        <part crc="a10f2414" name="280100_pc-4.4" offset="0x0" length="0xC000"/>
+        <part crc="5a880df9" name="280100_pc-3.3"/>
+        <part repeat="0x6C000">00</part>
+        <part crc="a10f2414" name="280100_pc-4.4" offset="0xC000" length="0x4000"/>
+        <part crc="a6c7bb51" name="280100_pc-5.5"/>
+        <part crc="e80a1cd9" name="280100_pc-2.2"/>
+        <part crc="8c7138bb" name="280100_pc-10.10"/>
+        <part crc="c0c4687d" name="280100_pc-11.11"/>
+        <part repeat="0x8000">00</part>
+        <part crc="bb0f568f" name="280100_pc-12.12"/>
+        <part crc="fc472811" name="280100_pc-13.13"/>
+        <part crc="409df64b" name="280100_pc-14.14"/>
+        <part crc="b02acdb6" name="280100_pc-15.15"/>
+        <part repeat="0x8000">00</part>
+        <part crc="caf7b25e" name="280100_pc-16.16"/>
+        <part repeat="0x10000">00</part>
+        <part crc="7ec93873" name="280100_pc-17.17"/>
+        <part crc="1138d159" name="280100_pc-6.6"/>
+        <part crc="d96214f7" name="280100_pc-7.7"/>
+        <part crc="0494b38e" name="280100_pc-8.8"/>
+        <part crc="8ce3cdf5" name="280100_pc-9.9"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            25 CD 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 D2 62 00 64 00 10
+            00 00 D5 4E 00 04 00 00
+            00 00 D5 72 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="108"></nvram>
+
+    <remark>Silk Worm (Bootleg, Set 2)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
