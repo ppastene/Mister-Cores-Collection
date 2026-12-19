@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- BAZSET CORE
+RBF FILE: Arcade-Toki.rbf
+T1138 OWNER PRIVATE TEST ONLY
+-->
+<misterromdescription>
+ <rbf>Arcade-Toki</rbf>
+ <name>Toki (World) - T1138 PRIVATE TEST</name>
+ <setname>toki</setname>
+ <year>1989</year>
+ <manufacturer>TAD Corporation</manufacturer>
+ <players>2</players>
+ <buttons names="Fire,Jump,Start 1P,Coin 1,Pause" default="A,B,Start,Select,R" />
+ <joystick>8way</joystick>
+ <rotation>horizontal</rotation>
+ <region>World</region>
+ <category>Arcade</category>
+ <rom index="0" zip="toki.zip" type="merged" md5="none">
+  <interleave output="16">
+   <part name="6e.m10" crc="94015d91" map="01" />
+   <part name="4e.k10" crc="531bd3ef" map="10" />
+  </interleave>
+  <interleave output="16">
+   <part name="5.m12" crc="d6a82808" map="01" />
+   <part name="3.k12" crc="a01a5b10" map="10" />
+  </interleave>
+  <part name="9.m1" crc="ae7a6b8b" />
+  <part repeat="0x10000">00</part>
+  <part name="toki_bk1.cd8" crc="fdaa5f4b" />
+  <part name="toki_bk2.ef8" crc="d86ac664" />
+  <part name="toki_obj1.c20" crc="a27a80ba" />
+  <part name="toki_obj2.c22" crc="fa687718" />
+  <part name="1.c5" crc="8aa964a2" />
+  <part name="2.c3" crc="86e87e48" />
+  <part name="8.m3" crc="6c87c4c5" />
+  <part repeat="0xe000">FF</part>
+  <part name="7.m7" crc="a67969c4" />
+  <part name="prom26.b6" crc="ea6312c6" />
+  <part name="prom27.j3" crc="e616ae85" />
+ </rom>
+<switches page_id="1" page_name="Game Settings" default="DF,FF" base="16">
+  <dip name="Coinage (A/B combined)" bits="0,1,2,3,4" ids="6C/1C,5C/1C,4C/1C,3C/1C,8C/3C,2C/1C,5C/3C,3C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,A1/1 B1/2,A2/1 B1/3,A3/1 B1/5,A5/1 B1/6,Free Play" values="21,23,25,27,3,29,5,7,31,9,19,17,15,13,11,30,20,10,0,1" />
+  <dip name="Joysticks" bits="5" ids="2,1" />
+  <dip name="Cabinet" bits="6" ids="Cocktail,Upright" />
+  <dip name="Flip Screen" bits="7" ids="On,Off" />
+  <dip name="Lives" bits="8,9" ids="Infinite (Cheat),5,2,3" />
+  <dip name="Bonus Life" bits="10,11" ids="70000/140000/210000,100000/200000,50000/150000,70000" />
+  <dip name="Difficulty" bits="12,13" ids="Hardest,Hard,Easy,Medium" />
+  <dip name="Allow Continue" bits="14" ids="No,Yes" />
+  <dip name="Demo Sounds" bits="15" ids="Off,On" />
+</switches><nvram index="2" size="185" /></misterromdescription>
