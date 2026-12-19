@@ -3,6 +3,13 @@ after an update and on its About page (ports/config/README.md, "What's new"). A 
 an ISO date and nothing else starts a release's entry, the newest first; the line right below it
 is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
 
+2026-12-19
+MDK
+
+- MDK: Shiny Entertainment's third-person shooter of 1997 joins Pinedra Collection, ported by Andrea Bogazzi through MDK SDL. You guide Kurt Hectic through six minecrawlers, with a ribbon parachute and a sniper rifle built into his helmet. You need your own copy of the game. Put GOG's setup file into the install folder and use Install game files, or copy the TRAVERSE, FALL3D, STREAM and MISC folders of a game installed from GOG or Steam. It plays with a gamepad or with mouse and keyboard: the left stick moves, the right stick aims, the right trigger fires and the left trigger is the sniper scope. Options, Video in the game sets the resolution, up to 1280 x 720, the frame limit, texture filtering and anti-aliasing. Thanks to Andrea for the port.
+- A GOG setup file can hold a game in several languages, as MDK's does. The install window now has a Language row for such a file. It starts on English, and A opens the list of the languages the file has.
+- Under Defeat: a new install now takes hust's version 0.2.2, which has fewer slowdowns in heavy moments and starts the game right after the first start's unpacking. If you already have Under Defeat, its page offers the update.
+
 2026-12-18
 A few percent more speed when the processor is the limit
 

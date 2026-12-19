@@ -29,17 +29,28 @@ This release has:
 - Quake III Arena (ioquake3) with Team Arena
 - Doom (PrBoom+) with Doom II and Final Doom (The Plutonia Experiment and
   TNT: Evilution)
+- Hexen with Deathkings of the Dark Citadel, and Heretic (dsda-doom)
 - Tomb Raider (OpenLara)
 - Duke Nukem 3D (EDuke32)
+- Homeworld (Gardens of Kadesh, ported by jschulbach)
+- MDK (MDK SDL, ported by Andrea Bogazzi)
+- Abuse (Abuse 1.0.9, ported by Turbochop)
 - Cave Story (NXEngine-evo)
 - Tyrian (OpenTyrian)
 - Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
   Collection installs from his GitHub)
+- Ikaruga and Under Defeat (hust's ports, which Pinedra Collection installs
+  from archive.org)
+- Super Geometry Dust (Turbochop's port, which Pinedra Collection installs
+  from their GitHub)
+- GLExcess, an OpenGL demo from 2001, and Voodoo Lights, a screensaver for
+  3dfx's Voodoo from 1997
 
-Pinedra Collection downloads the Quake, Doom and Duke Nukem 3D shareware
-episodes and the Quake III Arena demo for you ("Get the demo"), and Cave
-Story and Tyrian, which are freeware, whole ("Get the game"). More games are coming in
-later releases.
+Pinedra Collection downloads the Quake, Doom, Heretic and Duke Nukem 3D
+shareware episodes and the Quake III Arena demo for you ("Get the demo"), and
+Cave Story and Tyrian, which are freeware, whole ("Get the game"). "Get the
+game" also downloads Abuse, GLExcess, Voodoo Lights and Super Geometry Dust.
+More games are coming in later releases.
 
 This is a beta: please report anything that breaks (see "When something goes
 wrong"). News and new versions: https://www.patreon.com/pinedragpu
@@ -48,29 +59,11 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
 
 - A MiSTer (DE10-Nano) with an up-to-date setup (MiSTer main and Linux as
   installed by `update_all` or the downloader).
-- About 25 MB on the SD card for Pinedra itself, plus each game's engine
-  data, which only gets installed along with the game: Quake II with its
-  demo 70 MB, Quake 15 MB, Quake III Arena 12 MB, Doom (all four games)
-  20 MB plus 71 MB of instruments for its music (33 MB of them come with
-  Pinedra, 38 MB are downloaded when its music first plays),
-  Duke Nukem 3D 2 MB plus the same instruments, Tomb Raider 5 MB, Cave
-  Story 5 MB, Tyrian under 1 MB, Marvel vs. Capcom 2 and Capcom vs. SNK 2
-  5 MB each. The
-  offline package also keeps a copy of itself on the card (about 100 MB) for
-  the engine data of games you install later. Then the game data. Demos take
-  about 5 to 50 MB each (Quake III's needs 99 MB during install). Full games:
-  Quake II with both mission packs about 0.5 GB, Quake with both about
-  0.2 GB, Quake III Arena about 0.5 GB plus 0.35 GB for Team Arena, Doom's
-  four games about 60 MB, Duke Nukem 3D about 45 MB (its shareware
-  episode 12 MB), Tomb Raider about 0.2 GB with its videos and music. Cave
-  Story is about 6 MB, in almost 600 small files, which take up to 80 MB on
-  a card formatted with large clusters. Tyrian is about 12 MB. Marvel vs. Capcom 2's and Capcom vs.
-  SNK 2's arcade games take about 150 MB each once unpacked (on their first
-  start), a Dreamcast disc about 1.2 GB.
 - For the full games and mission packs: the files from your own copy (GOG or
-  Steam). The demos, Cave Story and Tyrian need nothing else. For Marvel vs.
-  Capcom 2 and Capcom vs. SNK 2: the arcade's ROM set or GD-ROM, or an image
-  of your own Dreamcast disc.
+  Steam). The demos and the titles "Get the game" downloads need nothing
+  else. For Marvel vs. Capcom 2 and Capcom vs. SNK 2: the arcade's ROM set or
+  GD-ROM, or an image of your own Dreamcast disc. For Ikaruga and Under
+  Defeat: the arcade's GD-ROM.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -139,8 +132,8 @@ The Quake II demo comes with Pinedra: "Get the demo" on Quake II's page
 installs it, and it plays the demo's three levels until you add the full
 game (with update_all it's there right away). Other demos can't ship with
 Pinedra, so Pinedra Collection downloads them on the MiSTer ("Get the demo" on the
-game's page): the Quake, Doom and Duke Nukem 3D shareware episodes and the
-Quake III Arena demo. Cave Story is freeware: "Get the game" downloads all
+game's page): the Quake, Doom, Heretic and Duke Nukem 3D shareware episodes
+and the Quake III Arena demo. Cave Story is freeware: "Get the game" downloads all
 of it, with Aeon Genesis' English translation. So is Tyrian 2.1, which "Get
 the game" downloads too. Tyrian 2000 (GOG) works as well: put its folder into
 the install folder and use "Install game files".
@@ -221,6 +214,18 @@ Files packed in a `.7z` archive can go into the install folder as they are:
 Pinedra Collection unpacks the archive while it installs.
 
 Mission packs need the full version of their game.
+
+Homeworld needs three files from your own copy: `Homeworld.big`,
+`HW_Comp.vce` and `HW_Music.wxd`. They are in the classic game's folder
+`Homeworld1Classic/Data` of the Homeworld Remastered Collection (GOG or
+Steam). An original CD version works too, in English and patched to 1.05.
+Add the `Movies` folder if you want the cutscenes.
+
+MDK installs from GOG's setup file, `setup_mdk_1.0_hotfix_(56405).exe`, or
+from the `TRAVERSE`, `FALL3D`, `STREAM` and `MISC` folders of the game
+installed on a PC (GOG or Steam). GOG's setup file holds the game's texts in
+several languages: the install window has a Language row for them, set to
+English.
 
 Doom's games take add-ons, map packs and mods. Put a `.wad` file (with a
 `.deh` file of the same name if it comes with one), or a folder with one

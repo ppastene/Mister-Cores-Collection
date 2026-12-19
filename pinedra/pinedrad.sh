@@ -295,7 +295,7 @@ usb_irq_home() {
 USERS=$PND/cores.d
 lookup() {
     local key=$1 by=${2:-name} n d s f held=
-    while IFS='|' read -r n d s; do
+    while IFS='|' read -r n d s _; do
         case "$n" in '' | '#'*) continue ;; esac
         if [ "$by" = name ] && [ "$n" = "$key" ]; then
             if [ "$s" = main ] || [ -x "$PND/$d/$s.sh" ]; then echo "$n|$d|$s"; return 0; fi
@@ -315,6 +315,14 @@ lookup() {
     done
     [ -n "$held" ] && { echo "$held"; return 0; }
     return 1
+}
+# a game's own core file (cores.txt's fourth field, below /media/fat without .rbf: a game on Pinedra GPU's core
+# with the OpenGL ES 2 profile, pinedra/config/Pinedra ES2), empty for the shared one
+own_core() {
+    local n d s c
+    while IFS='|' read -r n d s c; do
+        [ "$n" = "$1" ] && { echo "${c%$'\r'}"; return 0; }
+    done < "$TABLE"
 }
 # a program of others: its path ("/media/fat/..." or below /media/fat)
 user_prog() { case "$1" in /*) echo "$1" ;; *) echo "$FAT/$1" ;; esac; }
@@ -500,7 +508,8 @@ run_game() {
         [ "$dir" = - ] || last_game "$dir" "$script"
         note=/tmp/pinedra_gone.$BASHPID                 # the driver's note that the core went away
         rm -f "$note"
-        [ "$dir" != config ] && gpu_trial_due && gpu_trial "$core" &
+        # (not for a game on a core of its own: the shared core's clock, and its frame count, are not that core's)
+        [ "$dir" != config ] && [ -z "$(own_core "$core")" ] && gpu_trial_due && gpu_trial "$core" &
         PND_GONE_NOTE=$note "$prog" >> /tmp/pinedra_launch.log 2>&1 < /dev/null
         status=$?
         gone=; [ -f "$note" ] && gone=1; rm -f "$note"
@@ -509,7 +518,8 @@ run_game() {
         [ -n "$gone" ] && exit 0                        # or its note (an engine that ends with its own)
         [ "$(corename)" = "$core" ] || exit 0           # another core was loaded meanwhile
         if [ $status -ne 0 ]; then
-            if [ "$dir" != config ] && [ -x "$PND/config/run.sh" ]; then
+            # (Collection's error screen on the shared core's driver: not on a game's core of its own)
+            if [ "$dir" != config ] && [ -x "$PND/config/run.sh" ] && [ -z "$(own_core "$core")" ]; then
                 log "$core: the error screen"
                 "$PND/config/run.sh" --error "$core" "$status" /tmp/pinedra_launch.log \
                     >> /tmp/pinedra_launch.log 2>&1 < /dev/null
@@ -534,10 +544,11 @@ run_game() {
             name=${line%%|*}
             CORES=$(cores_dir)
             rbf=$CORES/${name#p_}.mgl           # (a game's core p_NAME, its shortcut NAME.mgl)
-            if [ ! -f "$rbf" ] && [ -n "$line" ] && [ -f "$FAT/$SHARED.rbf" ]; then
+            own=$(own_core "$name")
+            if [ ! -f "$rbf" ] && [ -n "$line" ] && [ -f "$FAT/${own:-$SHARED}.rbf" ]; then
                 rbf=/tmp/pinedra_load.mgl       # no shortcut (its data on a drive not mounted yet)
                 printf '<mistergamedescription>\n  <rbf>%s</rbf>\n  <setname>%s</setname>\n</mistergamedescription>\n' \
-                    "$(game_shared)" "$name" > "$rbf"
+                    "${own:-$(game_shared)}" "$name" > "$rbf"
             fi
             [ -f "$rbf" ] || rbf=$PND/$d/$name.rbf
             [ -f "$rbf" ] || rbf=$CORES/$name.rbf
@@ -810,7 +821,7 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip"
+    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk"
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done

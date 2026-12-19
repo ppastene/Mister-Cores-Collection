@@ -5,6 +5,8 @@
 # the menu folder have the game's name. Programs of others: pinedra/cores.d/*.txt (pinedrad.sh).
 # Script "main": the game's own MiSTer main starts it (gibletto's ports: his setup's MiSTer.ini section
 # names it), the daemon starts nothing; their core names are his shortcuts' setnames.
+# A fourth field: the game's own core file, below /media/fat without .rbf (a game on Pinedra GPU's core with the
+# OpenGL ES 2 profile, pinedra/config/Pinedra ES2): its shortcuts load that core, and no GPU clock trial runs on it.
 Pinedra Collection|config|run
 p_Doom|doom|run
 p_Doom II|doom|doom2
@@ -34,3 +36,4 @@ p_Abuse|abuse|run
 p_Tyrian|tyrian|run
 p_Voodoo Lights|voodoo-lights|run
 p_Homeworld|homeworld|run
+p_MDK|mdk|run

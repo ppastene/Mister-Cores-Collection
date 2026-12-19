@@ -1,8 +1,8 @@
-release 20261218
+release 20261219
 core 1.6.3
 driver 0.5.82
-config 0.40.1
-collection v20261218 cb11781275da
+config 0.42.1
+collection v20261219 dae7a4c9d286
 abuse 0.1.0
 cavestory 0.1.2
 cvs2 0.7
@@ -12,6 +12,7 @@ glexcess 0.1.0
 hexen 0.4.4
 homeworld 0.1.1
 ikaruga 0.3
+mdk 0.1.0
 mvc2 0.8.2
 openlara 0.4.2
 q2 0.2.2
@@ -19,5 +20,5 @@ q3 0.2.1
 quake 0.2.1
 super-geometry-dust 20261128
 tyrian 0.1.0
-underdefeat 0.2
+underdefeat 0.2.2
 voodoo-lights 0.1.0
