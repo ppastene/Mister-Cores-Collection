@@ -1,0 +1,104 @@
+<misterromdescription>
+    <name>Hissatsu Buraiken (Japan, Bootleg)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Avengers</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Fighter</category>
+
+    <setname>buraikenb</setname>
+    <parent>avengers</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Service Mode" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Coin B" bits="2,4" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,4,2,7,3,5,1,6"/>
+        <dip name="Coin A" bits="5,7" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,4,2,7,3,5,1,6"/>
+        <dip name="Allow Continue" bits="8" ids="No,Yes"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Normal,Hard,Very Hard" values="1,3,2,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="20k 60k,20k 70k,20k 80k,30k 80k" values="3,1,2,0"/>
+        <dip name="Lives" bits="14,15" ids="3,4,5,6" values="3,1,2,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0D 90 00 00 FF FF FF FF FF FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 11 12 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 01 80 00 02 00 00
+            FF FF FF 02 A0 00 03 20 00 07 20 00 08 20 00 0C
+            20 00 FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="buraikenb.zip|avengers.zip">
+        <part crc="b4ac7928" name="a4"/>
+        <part crc="b1c6d40d" name="a6"/>
+        <part crc="9a214b42" name="av_05.12n"/>
+        <part crc="5e991c96" name="a2"/>
+        <part crc="c1e5d258" name="av_01.6d"/>
+        <part repeat="0x1000">00</part>
+        <part crc="d96bcc98" name="tbb_2bpr.7j"/>
+        <part crc="5052fa9d" name="tbb_1bpr.1e"/>
+        <part repeat="0xE00">00</part>
+        <part crc="efb5883e" name="av_03.8k"/>
+        <part crc="9b5ff305" name="av_13.6b"/>
+        <part crc="08323355" name="av_09.6a"/>
+        <part crc="6d5261ba" name="av_12.4b"/>
+        <part crc="a13d9f54" name="av_08.4a"/>
+        <part crc="a2911d8b" name="av_11.3b"/>
+        <part crc="cde78d32" name="av_07.3a"/>
+        <part crc="44ac2671" name="av_14.8b"/>
+        <part crc="b1a717cb" name="av_10.8a"/>
+        <part crc="88a505a7" name="av_25.15n"/>
+        <part crc="1f4463c8" name="av_24.13n"/>
+        <part crc="3c876a17" name="av_18.7l"/>
+        <part crc="4b1ff3ac" name="av_16.3l"/>
+        <part crc="4eb543ef" name="av_17.5l"/>
+        <part crc="8041de7f" name="av_15.2l"/>
+        <part crc="bdaa8b22" name="av_22.7n"/>
+        <part crc="566e3059" name="av_20.3n"/>
+        <part crc="301059aa" name="av_21.5n"/>
+        <part crc="a00485ec" name="av_19.2n"/>
+        <part crc="c0a93ef6" name="av_23.9n"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 4F 50 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 CE 00 00 5B 00 2E
+            00 00 CE 97 00 03 00 60
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="94"></nvram>
+
+    <remark>Hissatsu Buraiken (Japan, Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

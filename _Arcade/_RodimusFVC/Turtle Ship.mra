@@ -1,0 +1,99 @@
+<misterromdescription>
+    <name>Turtle Ship</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Turtle Ship</series>
+    <year>1988</year>
+    <manufacturer>Philko (Sharp Image license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>turtship</setname>
+    <parent>turtship</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="BD,EB">
+        <dip name="Invulnerability (Cheat)" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="1" ids="No,Yes" values="1,0"/>
+        <dip name="Unknown" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="4" ids="Normal,Hard" values="1,0"/>
+        <dip name="Lives" bits="5,7" ids="1,2,3,4,5,6,7,8" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Service Mode" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Life" bits="10,11" ids="Every 150000,Every 200000,150000 only,200000 only" values="2,0,3,1"/>
+        <dip name="Demo Sounds" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="13,15" ids="4C/1C,3C/1C,2C/1C,1C/1C,1 Coin/1 Credit (duplicate),1C/2C,1C/3C,1C/4C" values="0,4,2,7,6,3,5,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            14 00 00 00 F7 FF FF BD EB FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 16 11 12 04 03 02 01
+            05 06 07 00 0C 0B 0A 09 0D 0E 0F 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 01 00 00 01 80 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 0A E0 00 0E
+            E0 00 FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="turtship.zip">
+        <part crc="b73ed7f2" name="t-3.5g"/>
+        <part crc="2327b35a" name="t-2.3g"/>
+        <part crc="a258ffec" name="t-1.3e"/>
+        <part crc="1cbe48e8" name="t-4.8a"/>
+        <part repeat="0x9000">00</part>
+        <part crc="75af3553" name="82s129.11p"/>
+        <part crc="c47c182a" name="82s129.11r"/>
+        <part crc="c5817816" name="82s123.9e"/>
+        <part repeat="0xDE0">00</part>
+        <part crc="35c3dbc5" name="t-5.8k" offset="0x4000" length="0x4000"/>
+        <part crc="30a857f0" name="t-8.1d"/>
+        <part crc="76bb73bb" name="t-10.3c" offset="0x0" length="0x10000"/>
+        <part crc="53da6cb1" name="t-11.3d"/>
+        <part crc="76bb73bb" name="t-10.3c" offset="0x0" length="0x10000"/>
+        <part crc="45ce41ad" name="t-6.1a"/>
+        <part crc="3ccf11b9" name="t-7.1c" offset="0x0" length="0x10000"/>
+        <part crc="44762916" name="t-9.3a"/>
+        <part crc="3ccf11b9" name="t-7.1c" offset="0x0" length="0x10000"/>
+        <part crc="599f5246" name="t-13.1i"/>
+        <part crc="6489b7b4" name="t-15.3i"/>
+        <part crc="fb54cd33" name="t-12.1g"/>
+        <part crc="1b67b674" name="t-14.3g"/>
+        <part crc="1a5a45d7" name="t-16.9f"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 78 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C5 04 00 96 00 0A
+            00 00 C2 02 00 02 00 1E
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="152"></nvram>
+
+    <remark>Turtle Ship (North America) (Philko (Sharp Image License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

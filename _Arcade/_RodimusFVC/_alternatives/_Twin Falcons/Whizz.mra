@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Whizz</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Twin Falcons</series>
+    <year>1989</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Shooter</category>
+
+    <setname>whizz</setname>
+    <parent>twinfalc</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FC,FF,FF">
+        <dip name="Difficulty" bits="0,2" ids="0 (Easiest),1,2,3 (Normal),4,5,6,7 (Hardest)" values="7,6,5,4,3,2,1,0"/>
+        <dip name="Flip Screen" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,10" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Bonus Life" bits="11,12" ids="100000 Only,Every 100000,Every 150000,Every 200000" values="3,2,1,0"/>
+        <dip name="Coin B" bits="16,18" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Demo Sounds" bits="19" ids="Off,On"/>
+        <dip name="Lives" bits="20" ids="3,5" values="1,0"/>
+        <dip name="Allow Continue" bits="21" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            16 00 00 00 FC FF FF FF FF FF EF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 11 12
+            00 00 00 00 04 03 02 01 16 00 00 00 0C 0B 0A 09
+            00 00 00 00 05 06 00 00 00 00 00 00 0D 0E 00 00
+            00 00 00 00 00 00 00 01 00 00 01 80 00 FF FF FF
+            FF FF FF 02 A0 00 03 20 00 FF FF FF 0B 20 00 0F
+            20 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="whizz.zip|twinfalc.zip">
+        <part crc="73161302" name="t-15.l11"/>
+        <part crc="bf248879" name="t-14.k11" offset="0x0" length="0x8000"/>
+        <part crc="bf248879" name="t-14.k11" offset="0x8000" length="0x8000"/>
+        <part crc="b84bc980" name="t-1.b4"/>
+        <part repeat="0xA000">00</part>
+        <part crc="8e4ca776" name="t-6.r6" offset="0x4000" length="0x4000"/>
+        <part crc="8e4ca776" name="t-6.r6" offset="0x0" length="0x4000"/>
+        <part crc="b678ef5b" name="t-10.y10"/>
+        <part crc="d7345fb9" name="t-9.w10" offset="0x0" length="0x10000"/>
+        <part crc="41428dac" name="t-8.u10"/>
+        <part crc="d7345fb9" name="t-9.w10" offset="0x0" length="0x10000"/>
+        <part crc="0eba10bd" name="t-13.y11"/>
+        <part crc="c65050ce" name="t-12.w11" offset="0x0" length="0x10000"/>
+        <part crc="51a2c65d" name="t-11.u11"/>
+        <part crc="c65050ce" name="t-12.w11" offset="0x0" length="0x10000"/>
+        <part crc="9c106835" name="t-2.a5"/>
+        <part crc="9b421ccf" name="t-3.b5"/>
+        <part crc="3a1db986" name="t-4.a7"/>
+        <part crc="9bd22190" name="t-5.b7"/>
+        <part crc="a8b5f750" name="t-7.y8"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 74 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E6 80 00 50 00 3B
+            00 00 E6 00 00 08 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="88"></nvram>
+
+    <remark>Whizz (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

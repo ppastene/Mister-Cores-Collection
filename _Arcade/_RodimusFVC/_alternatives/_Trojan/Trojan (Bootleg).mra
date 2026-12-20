@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Trojan (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Trojan</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Fighter</category>
+
+    <setname>trojanb</setname>
+    <parent>trojan</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FC">
+        <dip name="Coin A" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="0,3,2,1"/>
+        <dip name="Coin B" bits="2,3" ids="4C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Lives" bits="4,5" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="7" ids="No,Yes"/>
+        <dip name="Cabinet" bits="8,9" ids="Upright 1 Player,Upright 2 Players,Cocktail" values="0,2,3"/>
+        <dip name="Bonus Life" bits="10,12" ids="20000 60000,20000 70000,20000 80000,30000 60000,30000 70000,30000 80000,40000 80000,None" values="4,3,2,7,6,5,1,0"/>
+        <dip name="Starting Level" bits="13,15" ids="1,2,3,4,5,6" values="7,6,5,4,3,2"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 00 00 00 FF FF FF FF FC FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 11 12 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 01 80 00 02 00 00
+            FF FF FF 02 A0 00 02 E0 00 06 E0 00 07 E0 00 0B
+            E0 00 FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="trojanb.zip|trojan.zip">
+        <part crc="aad03bc7" name="4.11l"/>
+        <part crc="8ad19c83" name="6.11p"/>
+        <part crc="9273b264" name="5.11m"/>
+        <part crc="21154797" name="2.6q"/>
+        <part crc="83c715b2" name="1.3f"/>
+        <part repeat="0x1000">00</part>
+        <part crc="d96bcc98" name="82s129.8g"/>
+        <part crc="5052fa9d" name="82s129.4a"/>
+        <part repeat="0xE00">00</part>
+        <part crc="581a2b4c" name="3.8h"/>
+        <part crc="285a052b" name="13.3e"/>
+        <part crc="aeb693f7" name="9.1e"/>
+        <part crc="dfb0fe5c" name="12.3d"/>
+        <part crc="d3a4c9d1" name="8.1d"/>
+        <part crc="00f0f4fd" name="11.3b"/>
+        <part crc="dff2ee02" name="7.1b"/>
+        <part crc="14bfac18" name="14.3g"/>
+        <part crc="71ba8a6d" name="10.1g"/>
+        <part crc="6e38c6fa" name="25.12q"/>
+        <part crc="14fc6cf2" name="24.12o"/>
+        <part crc="862c4713" name="18.10f"/>
+        <part crc="d86f8cbd" name="16.10c"/>
+        <part crc="12a73b3f" name="17.10e"/>
+        <part crc="bb1a2769" name="15.10b"/>
+        <part crc="39daafd4" name="22.12f"/>
+        <part crc="94615d2a" name="20.12c"/>
+        <part crc="66c642bd" name="21.12e"/>
+        <part crc="81d5ab36" name="19.12b"/>
+        <part crc="eda13c0e" name="23.12h"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 4F 50 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 CE 00 00 5B 00 2E
+            00 00 CE 97 00 03 00 60
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="94"></nvram>
+
+    <remark>Trojan (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

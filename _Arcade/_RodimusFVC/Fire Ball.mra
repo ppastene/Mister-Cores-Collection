@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Fire Ball</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Fire Ball</series>
+    <year>1992</year>
+    <manufacturer>FM Work</manufacturer>
+    <category>Platform</category>
+
+    <setname>fball</setname>
+    <parent>fball</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="6D">
+        <dip name="Difficulty" bits="0" ids="Easy,Hard" values="1,0"/>
+        <dip name="Lives" bits="1,2" ids="1,2,3,4"/>
+        <dip name="Coinage" bits="3,4" ids="2C/1C,1C/1C,1C/2C,1C/4C"/>
+        <dip name="Flip Screen" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Unused" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0E 00 00 00 FF FF FF 6D FF FF FF FF 80 80 80 00
+            80 80 80 80 13 14 55 56 00 00 11 12 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 43 42 41 40 44 45 00 00 4B 4A 49 48
+            4C 4D 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 01 00 00 02 00 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 06 E0 00 FF
+            FF FF 0A E0 00 FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fball.zip">
+        <part crc="6122b3dc" name="d4.bin" offset="0x0" length="0x10000"/>
+        <part crc="6122b3dc" name="d4.bin" offset="0x10000" length="0x10000"/>
+        <part crc="474dd19e" name="a05.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x9000">00</part>
+        <part crc="be11627f" name="j03.bin" offset="0x0" length="0x4000"/>
+        <part crc="89a761d2" name="e15.bin" offset="0x0" length="0x10000"/>
+        <part crc="0f77b03e" name="c15.bin" offset="0x0" length="0x10000"/>
+        <part crc="2169ad3e" name="b15.bin" offset="0x0" length="0x10000"/>
+        <part crc="34b3f9a2" name="f15.bin" offset="0x0" length="0x10000"/>
+        <part crc="ed7be8e7" name="j15.bin"/>
+        <part crc="6ffb5433" name="h15.bin"/>
+        <part crc="22b0d089" name="a03.bin" offset="0x0" length="0x40000"/>
+        <part crc="22b0d089" name="a03.bin" offset="0x0" length="0x40000"/>
+        <part crc="951d6579" name="a02.bin"/>
+        <part crc="020b5261" name="a01.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 34 E0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 D8 40 00 69 00 48
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="105"></nvram>
+
+    <remark>Fire Ball (FM Work)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

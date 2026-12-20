@@ -1,0 +1,99 @@
+<misterromdescription>
+    <name>Turtle Ship (Korea, Older)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Turtle Ship</series>
+    <year>1988</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Shooter</category>
+
+    <setname>turtshipko</setname>
+    <parent>turtship</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="BD,EB">
+        <dip name="Invulnerability (Cheat)" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="1" ids="No,Yes" values="1,0"/>
+        <dip name="Unknown" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="4" ids="Normal,Hard" values="1,0"/>
+        <dip name="Lives" bits="5,7" ids="1,2,3,4,5,6,7,8" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Service Mode" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Life" bits="10,11" ids="Every 150000,Every 200000,150000 only,200000 only" values="2,0,3,1"/>
+        <dip name="Demo Sounds" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="13,15" ids="4C/1C,3C/1C,2C/1C,1C/1C,1 Coin/1 Credit (duplicate),1C/2C,1C/3C,1C/4C" values="0,4,2,7,6,3,5,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            14 00 00 00 F7 FF FF BD EB FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 16 11 12 04 03 02 01
+            05 06 07 00 0C 0B 0A 09 0D 0E 0F 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 01 00 00 01 80 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 0A E0 00 0E
+            E0 00 FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="turtshipko.zip|turtship.zip">
+        <part crc="cd789535" name="t-3.g5"/>
+        <part crc="253678c0" name="t-2.g3"/>
+        <part crc="d6fdc376" name="t-1.e3"/>
+        <part crc="1cbe48e8" name="t-4.a8"/>
+        <part repeat="0x9000">00</part>
+        <part crc="75af3553" name="82s129.11p"/>
+        <part crc="c47c182a" name="82s129.11r"/>
+        <part crc="c5817816" name="82s123.9e"/>
+        <part repeat="0xDE0">00</part>
+        <part crc="35c3dbc5" name="t-5.k8" offset="0x4000" length="0x4000"/>
+        <part crc="2f0b2336" name="t-8.d1"/>
+        <part crc="6a0072f4" name="t-10.c3" offset="0x0" length="0x10000"/>
+        <part crc="53da6cb1" name="t-11.d3"/>
+        <part crc="6a0072f4" name="t-10.c3" offset="0x0" length="0x10000"/>
+        <part crc="a7cce654" name="t-6.a1"/>
+        <part crc="90dd8415" name="t-7.c1" offset="0x0" length="0x10000"/>
+        <part crc="44762916" name="t-9.a3"/>
+        <part crc="90dd8415" name="t-7.c1" offset="0x0" length="0x10000"/>
+        <part crc="1cc87f50" name="t-13.i1"/>
+        <part crc="775ee5d9" name="t-15.i3"/>
+        <part crc="57783312" name="t-12.g1"/>
+        <part crc="a30e3346" name="t-14.g3"/>
+        <part crc="9b377277" name="t-16.f9"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 78 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C5 04 00 96 00 0A
+            00 00 C2 02 00 02 00 1E
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="152"></nvram>
+
+    <remark>Turtle Ship (Korea, Older) (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

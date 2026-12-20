@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Mach-9 (Bootleg Of Vulgus)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vulgus</series>
+    <year>1984</year>
+    <manufacturer>bootleg (Itisa)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>mach9</setname>
+    <parent>vulgus</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,7F">
+        <dip name="Lives" bits="0,1" ids="1,2,3,5" values="1,2,3,0"/>
+        <dip name="Coin B" bits="2,4" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Invalid" values="4,2,6,1,7,3,5,0"/>
+        <dip name="Coin A" bits="5,7" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="4,2,6,1,7,3,5,0"/>
+        <dip name="Demo Music" bits="10" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On"/>
+        <dip name="Bonus Life" bits="12,14" ids="10000 50000,10000 60000,10000 70000,20000 60000,20000 70000,20000 80000,30000 70000,None" values="3,5,1,7,6,2,4,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 10 00 00 FF FF FF FF 7F FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 12 11 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 FF FF FF 00 A0 00 FF FF FF
+            FF FF FF 02 A0 00 02 C0 00 FF FF FF 03 80 00 FF
+            FF FF FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="mach9.zip|vulgus.zip">
+        <part crc="b3310b0c" name="02_4n.bin"/>
+        <part crc="51acef76" name="03_5n.bin"/>
+        <part crc="489e7f60" name="04_6n.bin"/>
+        <part crc="ef3e4278" name="05_7n.bin"/>
+        <part crc="6ca5ca41" name="06_8n.bin"/>
+        <part crc="3bd2acf4" name="07_11c.bin"/>
+        <part repeat="0x1D000">00</part>
+        <part crc="32b10521" name="82s129_9k.bin"/>
+        <part crc="06a83606" name="82s129_8e.bin"/>
+        <part crc="beacf13c" name="82s129_9e.bin"/>
+        <part crc="8404067c" name="82s129_10e.bin"/>
+        <part crc="7179080d" name="82s129_1d.bin"/>
+        <part crc="d0842029" name="82s129_2j.bin"/>
+        <part crc="7a1f0bd6" name="82s129_9c.bin"/>
+        <part crc="4921635c" name="82s129_8n.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="be556775" name="01_3d.bin"/>
+        <part crc="e10aaca1" name="08_2a.bin"/>
+        <part crc="9193f2f1" name="09_3a.bin"/>
+        <part crc="206a13f1" name="10_4a.bin"/>
+        <part crc="d729b5b7" name="11_5a.bin"/>
+        <part crc="5a26b38f" name="12_6a.bin"/>
+        <part crc="8033cd4f" name="13_7a.bin"/>
+        <part crc="6db1b10d" name="14_2n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="5d8c34ec" name="15_3n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="0071a2e3" name="16_4n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="4023a1ec" name="17_5n.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 31 20 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 EE 00 00 41 00 2E
+            00 00 EE 47 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="68"></nvram>
+
+    <remark>Mach-9 (Bootleg Of Vulgus) (Itisa Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Dyger</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Dyger</series>
+    <year>1989</year>
+    <manufacturer>Philko</manufacturer>
+    <category>Shooter</category>
+
+    <setname>dyger</setname>
+    <parent>dyger</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="BD,F7">
+        <dip name="Allow Continue" bits="1" ids="No,Yes" values="1,0"/>
+        <dip name="Flip Screen" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="4" ids="Easy,Hard" values="1,0"/>
+        <dip name="Lives" bits="5,7" ids="1,2,3,4,5,6,7,8" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Service Mode" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Life" bits="10,11" ids="Every 150000,Every 200000,150000 only,200000 only" values="1,0,3,2"/>
+        <dip name="Demo Sounds" bits="12" ids="Off,On"/>
+        <dip name="Coinage" bits="13,15" ids="4C/1C,3C/1C,2C/1C,1C/1C,1 Coin/1 Credit (duplicate),1C/2C,1C/3C,1C/4C" values="0,4,2,7,6,3,5,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            15 10 00 00 F7 FF FF BD F7 FF FF FF 80 80 80 00
+            01 80 80 80 13 00 00 00 00 00 11 00 04 03 02 01
+            05 06 07 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 01 00 00 01 80 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 0A E0 00 0E
+            E0 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dyger.zip">
+        <part crc="bae9882e" name="d-3.5g"/>
+        <part crc="059ac4dc" name="d-2.3g"/>
+        <part crc="d8440f66" name="d-1.3e"/>
+        <part crc="8a256c09" name="d-4.8a"/>
+        <part repeat="0xA000">00</part>
+        <part crc="c4bc72a5" name="d-5.8k" offset="0x4000" length="0x4000"/>
+        <part crc="9715880d" name="d-10.1d"/>
+        <part crc="628dae72" name="d-9.3c" offset="0x0" length="0x10000"/>
+        <part crc="23248db1" name="d-11.3d"/>
+        <part crc="628dae72" name="d-9.3c" offset="0x0" length="0x10000"/>
+        <part crc="4ba7a437" name="d-6.1a"/>
+        <part crc="6c0f0e0c" name="d-8.1c" offset="0x0" length="0x10000"/>
+        <part crc="2c50a229" name="d-7.3a"/>
+        <part crc="6c0f0e0c" name="d-8.1c" offset="0x0" length="0x10000"/>
+        <part crc="99c60b26" name="d-14.1i"/>
+        <part crc="d6475ecc" name="d-15.3i"/>
+        <part crc="e345705f" name="d-12.1g"/>
+        <part crc="faf4be3a" name="d-13.3g"/>
+        <part crc="0792e8f2" name="d-16.9f"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 30 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 D0 00 23 37 06
+            00 00 C0 86 00 02 37 37
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="37"></nvram>
+
+    <remark>Dyger (Korea, Set 1) (Philko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

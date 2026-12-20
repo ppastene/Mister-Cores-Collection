@@ -1,0 +1,89 @@
+<misterromdescription>
+    <name>Pirate Ship Higemaru</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Pirate Ship Higemaru</series>
+    <year>1984</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Maze</category>
+
+    <setname>higemaru</setname>
+    <parent>higemaru</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FE">
+        <dip name="Coin A" bits="0,2" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="1,2,3,4,7,6,5,0"/>
+        <dip name="Coin B" bits="3,5" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="1,2,3,4,7,6,5,0"/>
+        <dip name="Lives" bits="6,7" ids="1,2,3,5" values="2,1,3,0"/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
+        <dip name="Bonus Life" bits="9,11" ids="10k 50k 50k+,10k 60k 60k+,20k 60k 60k+,20k 70k 70k+,30k 70k 70k+,30k 80k 80k+,40k 100k 100k+,None" values="7,6,5,4,3,2,1,0"/>
+        <dip name="Demo Sounds" bits="12" ids="Off,On"/>
+        <dip name="Demo Music" bits="13" ids="Off,On"/>
+        <dip name="Flip Screen" bits="14" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 01 00 00 FF FF FF FF FE FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 00 00 00 00 0C 0B 0A 09
+            00 00 00 00 00 0D 00 05 14 13 12 11 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF
+            FF FF FF 02 A0 00 FF FF FF FF FF FF 02 C0 00 FF
+            FF FF FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="higemaru.zip">
+        <part crc="dc67a7f9" name="hg4.p12"/>
+        <part crc="f65a4b68" name="hg5.m12"/>
+        <part crc="5f5296aa" name="hg6.p11"/>
+        <part crc="dc5d455d" name="hg7.m11"/>
+        <part repeat="0x21000">00</part>
+        <part crc="712ac508" name="hgb4.l9"/>
+        <part crc="629cebd8" name="hgb3.l6"/>
+        <part crc="dbaa4443" name="hgb5.m4"/>
+        <part crc="07c607ce" name="hgb1.h7"/>
+        <part crc="4921635c" name="hgb2.k7"/>
+        <part repeat="0xBE0">00</part>
+        <part crc="b37b88c8" name="hg3.m1"/>
+        <part crc="ef4c2f5d" name="hg1.c14"/>
+        <part crc="9133f804" name="hg2.e14"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            04 82 70 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 EE 00 00 82 00 4F
+            00 00 EE 97 00 03 00 00
+            00 00 D0 4E 00 07 20 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="140"></nvram>
+
+    <remark>Pirate Ship Higemaru (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

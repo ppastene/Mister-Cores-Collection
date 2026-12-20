@@ -1,0 +1,99 @@
+<misterromdescription>
+    <name>Commando (US Set 1)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Commando</series>
+    <year>1985</year>
+    <manufacturer>Capcom (Data East USA license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>commandou</setname>
+    <parent>commando</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,1F">
+        <dip name="Starting Area" bits="0,1" ids="0 (Forest 1),2 (Desert 1),4 (Forest 2),6 (Desert 2)" values="3,1,2,0"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5" values="1,3,2,0"/>
+        <dip name="Coin B" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="0,2,1,3"/>
+        <dip name="Coin A" bits="6,7" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="0,3,1,2"/>
+        <dip name="Bonus Life" bits="8,10" ids="10K 50K+,10K 60K+,20K 60K+,20K 70K+,30K 70K+,30K 80K+,40K 100K+,None" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Difficulty" bits="12" ids="Normal,Difficult" values="1,0"/>
+        <dip name="Flip Screen" bits="13" ids="Off,On"/>
+        <dip name="Cabinet" bits="14,15" ids="Upright,Upright Two Players,Cocktail" values="0,1,3"/>
+        <dip name="Service Mode" bits="11" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 10 01 00 FF FF FF FF 1F FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 12 11 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 FF FF FF 00 C0 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 04 60 00 FF
+            FF FF FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="commandou.zip|commando.zip">
+        <part crc="a6118935" name="u4-f.9m"/>
+        <part crc="24f49684" name="u3-f.8m"/>
+        <part crc="f9cc4a74" name="cm02.9f"/>
+        <part repeat="0x19000">00</part>
+        <part crc="712ac508" name="vtb5.6l"/>
+        <part crc="3aba15a1" name="vtb1.1d"/>
+        <part crc="88865754" name="vtb2.2d"/>
+        <part crc="4c14c3f6" name="vtb3.3d"/>
+        <part crc="b388c246" name="vtb4.1h"/>
+        <part crc="0eaf5158" name="vtb6.6e"/>
+        <part repeat="0xA00">00</part>
+        <part crc="505726e0" name="vt01.5d"/>
+        <part crc="7b2e1b48" name="vt11.5a"/>
+        <part crc="81b417d3" name="vt12.6a"/>
+        <part crc="5612dbd2" name="vt13.7a"/>
+        <part crc="2b2dee36" name="vt14.8a"/>
+        <part crc="de70babf" name="vt15.9a"/>
+        <part crc="14178237" name="vt16.10a"/>
+        <part crc="79f16e3d" name="vt05.7e"/>
+        <part crc="26fee521" name="vt06.8e"/>
+        <part crc="ca88bdfd" name="vt07.9e"/>
+        <part crc="2019c883" name="vt08.7h"/>
+        <part crc="98703982" name="vt09.8h"/>
+        <part crc="f069d2f8" name="vt10.9h"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 55 F8 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 EE 00 00 5B 00 2E
+            00 00 EE 97 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="94"></nvram>
+
+    <remark>Commando (US Set 1) (Capcom (Data East USA License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

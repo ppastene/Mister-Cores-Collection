@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Vulgus (Japan?)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vulgus</series>
+    <year>1984</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Shooter</category>
+
+    <setname>vulgusj</setname>
+    <parent>vulgus</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,7F">
+        <dip name="Lives" bits="0,1" ids="1,2,3,5" values="1,2,3,0"/>
+        <dip name="Coin B" bits="2,4" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Invalid" values="4,2,6,1,7,3,5,0"/>
+        <dip name="Coin A" bits="5,7" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="4,2,6,1,7,3,5,0"/>
+        <dip name="Demo Music" bits="10" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On"/>
+        <dip name="Bonus Life" bits="12,14" ids="10000 50000,10000 60000,10000 70000,20000 60000,20000 70000,20000 80000,30000 70000,None" values="3,5,1,7,6,2,4,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 10 00 00 FF FF FF FF 7F FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 12 11 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 FF FF FF 00 A0 00 FF FF FF
+            FF FF FF 02 A0 00 02 C0 00 FF FF FF 03 80 00 FF
+            FF FF FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vulgusj.zip|vulgus.zip">
+        <part crc="fe5a5ca5" name="1-4n.bin"/>
+        <part crc="847e437f" name="1-5n.bin"/>
+        <part crc="4666c436" name="1-6n.bin"/>
+        <part crc="ff2097f9" name="1-7n.bin"/>
+        <part crc="6ca5ca41" name="1-8n.bin"/>
+        <part crc="3bd2acf4" name="1-11c.bin"/>
+        <part repeat="0x1D000">00</part>
+        <part crc="32b10521" name="82s126.9k"/>
+        <part crc="06a83606" name="e8.bin"/>
+        <part crc="beacf13c" name="e9.bin"/>
+        <part crc="de1fb621" name="e10.bin"/>
+        <part crc="7179080d" name="d1.bin"/>
+        <part crc="d0842029" name="j2.bin"/>
+        <part crc="7a1f0bd6" name="c9.bin"/>
+        <part crc="4921635c" name="82s129.8n"/>
+        <part repeat="0x800">00</part>
+        <part crc="8bc5d7a5" name="1-3d.bin"/>
+        <part crc="e10aaca1" name="2-2a.bin"/>
+        <part crc="8da520da" name="2-3a.bin"/>
+        <part crc="206a13f1" name="2-4a.bin"/>
+        <part crc="b6d81984" name="2-5a.bin"/>
+        <part crc="5a26b38f" name="2-6a.bin"/>
+        <part crc="1e1ca773" name="2-7a.bin"/>
+        <part crc="6db1b10d" name="2-2n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="5d8c34ec" name="2-3n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="0071a2e3" name="2-4n.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="4023a1ec" name="2-5n.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 31 20 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 EE 00 00 41 00 2E
+            00 00 EE 47 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="68"></nvram>
+
+    <remark>Vulgus (Japan?) (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

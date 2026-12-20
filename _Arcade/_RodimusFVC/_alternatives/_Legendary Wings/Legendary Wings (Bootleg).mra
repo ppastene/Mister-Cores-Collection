@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Legendary Wings (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Legendary Wings</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>lwingsb</setname>
+    <parent>lwings</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Flip Screen" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Coin B" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="0,2,1,3"/>
+        <dip name="Coin A" bits="6,7" ids="1C/1C,2C/4C,1C/2C,1C/3C" values="3,0,1,2"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5" values="3,1,2,0"/>
+        <dip name="Difficulty" bits="9,10" ids="Easy,Medium,Hard,Hardest" values="1,3,2,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Bonus Life" bits="13,15" ids="20000 and every 50000,20000 and every 60000,20000 and every 70000,30000 and every 60000,30000 and every 70000,30000 and every 80000,40000 and every 100000,None" values="7,3,5,1,6,2,4,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0A 90 00 00 FF FF FF FF FF FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 11 12 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 01 80 00 FF FF FF
+            FF FF FF 02 A0 00 02 E0 00 FF FF FF 06 E0 00 FF
+            FF FF FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lwingsb.zip|lwings.zip">
+        <part crc="fe8a8823" name="ic17.bin"/>
+        <part crc="2a00cde8" name="ic18.bin"/>
+        <part crc="ec5cc201" name="ic19.bin"/>
+        <part crc="a20337a2" name="ic37.bin"/>
+        <part repeat="0x9000">00</part>
+        <part crc="d96bcc98" name="63s141.15g"/>
+        <part repeat="0xF00">00</part>
+        <part crc="091d923c" name="ic60.bin"/>
+        <part crc="5436392c" name="ic50.bin"/>
+        <part crc="ffdbdd69" name="ic49.bin"/>
+        <part crc="fdd1908a" name="ic26.bin"/>
+        <part crc="5c73d406" name="ic25.bin"/>
+        <part crc="32e17b3c" name="ic2.bin"/>
+        <part crc="52e533c1" name="ic1.bin"/>
+        <part crc="99e134ba" name="ic63.bin"/>
+        <part crc="c8f28777" name="ic62.bin"/>
+        <part crc="163946da" name="ic99.bin"/>
+        <part crc="7cc90a1d" name="ic98.bin"/>
+        <part crc="bca275ac" name="ic87.bin"/>
+        <part crc="3e396eda" name="ic86.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 34 E0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 CE 00 00 5B 00 2E
+            00 00 CE 97 00 0D 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="104"></nvram>
+
+    <remark>Legendary Wings (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

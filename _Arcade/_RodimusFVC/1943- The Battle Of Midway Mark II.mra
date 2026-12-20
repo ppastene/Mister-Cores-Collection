@@ -1,0 +1,122 @@
+<misterromdescription>
+    <name>1943: The Battle Of Midway Mark II</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>1943: The Battle Of Midway Mark II</series>
+    <year>1987</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Shooter</category>
+
+    <setname>1943mii</setname>
+    <parent>1943mii</parent>
+    <mameversion>0289</mameversion>
+    <rbf>CapcomZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="F8,FF">
+        <dip name="Difficulty" bits="0,3" ids="1 (Easy),2,3,4,5,6,7,8 (Normal),9,10,11,12,13,14,15,16 (Difficult)" values="15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0"/>
+        <dip name="2 Player Game" bits="4" ids="1 Credit/2 Players,2 Credits/2 Players"/>
+        <dip name="Flip Screen" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Screen Stop" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,10" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="11,13" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Allow Continue" bits="14" ids="No,Yes"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            11 10 00 00 F7 FF FF F8 FF FF FF FF 80 80 80 00
+            01 80 80 80 13 14 00 00 00 00 11 12 04 03 02 01
+            05 06 00 00 0C 0B 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 02 A0 00 00 80 00 FF FF FF
+            01 00 00 04 A0 00 05 20 00 09 20 00 0A 20 00 0E
+            20 00 FF FF FF 02 90 00 FF FF FF FF FF FF FF FF
+            FF FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="1943mii.zip">
+        <part crc="8ba22485" name="01.12d"/>
+        <part crc="25f37957" name="05.4k"/>
+        <part crc="cf4781bf" name="bm.7k"/>
+        <part repeat="0x18000">00</part>
+        <part crc="e001ea33" name="bmk1.12a"/>
+        <part crc="af34d91a" name="bmk2.13a"/>
+        <part crc="43e9f6ef" name="bmk3.14a"/>
+        <part crc="41878934" name="5.7f"/>
+        <part crc="db53adf0" name="10.7l"/>
+        <part crc="75d5cc90" name="9.6l"/>
+        <part crc="784bdf33" name="12.12m"/>
+        <part crc="6fb2e170" name="11.12l"/>
+        <part crc="dad17e2d" name="8.8c"/>
+        <part crc="76307f8d" name="7.7c"/>
+        <part crc="91a8a2e1" name="4.12c"/>
+        <part crc="0eaf5158" name="6.4b"/>
+        <part repeat="0x400">00</part>
+        <part crc="659a5455" name="02.13d"/>
+        <part crc="159ea771" name="03.14d"/>
+        <part crc="8190e092" name="04.5h"/>
+        <part crc="6b1a0443" name="bm15.10f"/>
+        <part crc="23c908c2" name="bm16.11f"/>
+        <part crc="3d5acab9" name="17.12f"/>
+        <part crc="7b62da1d" name="18.14f"/>
+        <part crc="868ababc" name="bm19.10j"/>
+        <part crc="0917e5d4" name="bm20.11j"/>
+        <part crc="8c7fe74a" name="21.12j"/>
+        <part crc="d5ef8a0e" name="22.14j"/>
+        <part crc="a0074c68" name="24.14k"/>
+        <part crc="f979b2f2" name="25.14l"/>
+        <part crc="b261d5d7" name="06.10a"/>
+        <part crc="2af8a6f2" name="07.11a"/>
+        <part crc="159d51bd" name="08.12a"/>
+        <part crc="70d9f9a7" name="09.14a"/>
+        <part crc="de539920" name="10.10c"/>
+        <part crc="a6abf183" name="11.11c"/>
+        <part crc="0f50c001" name="12.12c"/>
+        <part crc="f065f619" name="13.14c"/>
+        <part crc="02a899f1" name="14.5f"/>
+        <part crc="b6dfdf85" name="23.8k"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 7A D0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E6 00 00 60 00 00
+            00 00 E1 10 00 08 00 00
+            00 00 D1 BE 00 01 24 24
+            00 00 D1 DE 00 01 24 24
+            00 00 D1 FE 00 01 02 02
+            00 00 D2 1E 00 01 00 00
+            00 00 D2 3E 00 01 00 00
+            00 00 D2 5E 00 01 00 00
+            00 00 D2 7E 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="111"></nvram>
+
+    <remark>1943: The Battle Of Midway Mark II (US) (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
