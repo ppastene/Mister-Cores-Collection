@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Son Son</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Son Son</series>
+    <year>1984</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Platform</category>
+
+    <setname>sonson</setname>
+    <parent>sonson</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="DF,CB">
+        <dip name="Coinage" bits="0,3" ids="4C/1C,3C/1C,2C/1C,3C/2C,4C/3C,1C/1C,3C/4C,2C/3C,1C/2C,2C/5C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,Free Play" values="2,5,8,4,1,15,3,7,14,6,13,12,11,10,9,0"/>
+        <dip name="Coinage affects" bits="4" ids="Coin A,Coin B" values="1,0"/>
+        <dip name="Demo Sounds" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="2 Players Game" bits="10" ids="1 Credit,2 Credits" values="1,0"/>
+        <dip name="Bonus Life" bits="11,12" ids="20000 80000 100000,30000 90000 120000,20000,30000" values="1,0,3,2"/>
+        <dip name="Difficulty" bits="13,14" ids="Easy,Normal,Hard,Very Hard" values="3,2,1,0"/>
+        <dip name="Freeze" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 01 00 00 FF FF FF DF CB FF 80 80 80 00 01 80
+            13 14 00 00 11 12 00 00 05 00 03 04 01 02 00 00
+            0D 00 0B 0C 09 0A 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 01 C0 00 02 00 00 FF FF FF 02
+            80 00 FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sonson.zip">
+        <part crc="cd40cc54" name="ss.01e"/>
+        <part crc="c3476527" name="ss.02e"/>
+        <part crc="1fd0e729" name="ss.03e"/>
+        <part crc="1135c48a" name="ss_6.c11"/>
+        <part repeat="0xE000">00</part>
+        <part crc="c8eaf234" name="ssb4.b2"/>
+        <part crc="0e434add" name="ssb5.b1"/>
+        <part crc="c53321c6" name="ssb2.c4"/>
+        <part crc="7d2c324a" name="ssb3.h7"/>
+        <part crc="a04b0cfe" name="ssb1.k11"/>
+        <part repeat="0x3CC0">00</part>
+        <part crc="990890b1" name="ss_7.b6"/>
+        <part crc="9388ff82" name="ss_8.b5"/>
+        <part repeat="0x4000">00</part>
+        <part crc="8cb1cacf" name="ss_9.m5"/>
+        <part crc="f802815e" name="ss_10.m6"/>
+        <part crc="4dbad88a" name="ss_11.m3"/>
+        <part crc="aa05e687" name="ss_12.m4"/>
+        <part crc="66119bfa" name="ss_13.m1"/>
+        <part crc="e14ef54e" name="ss_14.m2"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            32 9A 60 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 D8 00 04 00 00
+            00 00 03 00 00 64 00 1D
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="104"></nvram>
+
+    <remark>Son Son (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

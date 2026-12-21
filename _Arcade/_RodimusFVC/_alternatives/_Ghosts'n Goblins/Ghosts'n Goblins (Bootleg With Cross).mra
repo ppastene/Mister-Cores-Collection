@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Ghosts'n Goblins (Bootleg With Cross)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Ghosts'n Goblins</series>
+    <year>1985</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Platform</category>
+
+    <setname>gngbl</setname>
+    <parent>gng</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="DF,FB">
+        <dip name="Coinage" bits="0,3" ids="4C/1C,3C/1C,2C/1C,3C/2C,4C/3C,1C/1C,3C/4C,2C/3C,1C/2C,2C/5C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,Free Play" values="2,5,8,4,1,15,3,7,14,6,13,12,11,10,9,0"/>
+        <dip name="Coinage affects" bits="4" ids="Coin A,Coin B" values="1,0"/>
+        <dip name="Demo Sounds" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="10" ids="Upright,Cocktail"/>
+        <dip name="Bonus Life" bits="11,12" ids="20K 70K Every 70K,30K 80K Every 80K,20K and 80K Only,30K and 80K Only" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="13,14" ids="Easy,Normal,Difficult,Very Difficult" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 00 FF FF FF DF FB FF 80 80 80 00 01 80
+            13 14 00 00 00 16 11 12 04 03 02 01 05 06 00 00
+            0C 0B 0A 09 0D 0E 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 01 40 00 01 C0 00 02 00 00 02 40 00 03
+            C0 00 FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="gngbl.zip|gng.zip">
+        <part crc="66606beb" name="5.84490.10n"/>
+        <part crc="527f5c39" name="4.84490.9n"/>
+        <part crc="1c5175d5" name="3.84490.8n"/>
+        <part crc="fd9a8dda" name="7.84490.13n"/>
+        <part crc="c83dbd10" name="6.84490.12n"/>
+        <part crc="55cfb196" name="2.8529.13h"/>
+        <part repeat="0x4000">00</part>
+        <part crc="ecfccf07" name="1.84490.11e"/>
+        <part crc="ddd56fa9" name="13.84490.3e"/>
+        <part crc="7302529d" name="12.84490.1e"/>
+        <part crc="20035bda" name="11.84490.3c"/>
+        <part crc="f12ba271" name="10.84490.1c"/>
+        <part crc="e525207d" name="9.84490.3b"/>
+        <part crc="2d77e9b2" name="8.84490.1b"/>
+        <part crc="4613afdc" name="19.84472.4n"/>
+        <part crc="06d7e5ca" name="18.84472.3n"/>
+        <part crc="bc1fe02d" name="17.84472.1n"/>
+        <part repeat="0x4000">FF</part>
+        <part crc="608d68d5" name="16.84472.4l"/>
+        <part crc="e80c3fca" name="15.84490.3l"/>
+        <part crc="7780a925" name="14.84490.1l"/>
+        <part repeat="0x4000">FF</part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0E F7 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 15 18 00 5A 15 72
+            00 00 00 D0 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="94"></nvram>
+
+    <remark>Ghosts'n Goblins (Bootleg With Cross)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
