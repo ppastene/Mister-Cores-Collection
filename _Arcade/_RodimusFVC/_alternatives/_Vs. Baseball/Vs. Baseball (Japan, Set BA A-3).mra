@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Vs. Baseball (Japan, Set BA A-3)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Baseball</series>
+    <year>1984</year>
+    <manufacturer>Nintendo Co., Ltd.</manufacturer>
+    <category>Sports</category>
+
+    <setname>vsbballj</setname>
+    <parent>vsbball</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="A5,B0">
+        <dip name="Player Defense Strength" bits="0,1" ids="Weak,Normal,Medium,Strong" values="0,2,1,3"/>
+        <dip name="Player Offense Strength" bits="2,3" ids="Weak,Normal,Medium,Strong" values="0,2,1,3"/>
+        <dip name="Computer Defense Strength" bits="4,5" ids="Weak,Normal,Medium,Strong" values="0,2,1,3"/>
+        <dip name="Computer Offense Strength" bits="6,7" ids="Weak,Normal,Medium,Strong" values="0,2,1,3"/>
+        <dip name="Service Mode" bits="8" ids="Off,On"/>
+        <dip name="Coinage" bits="9,10" ids="2C/1C,1C/1C,1C/2C,Free Play" values="1,0,2,3"/>
+        <dip name="Starting Points" bits="11,13" ids="80 Pts,100 Pts,150 Pts,200 Pts,250 Pts,300 Pts,350 Pts,400 Pts" values="0,4,2,6,1,5,3,7"/>
+        <dip name="Bonus Play" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 04 00 10 00 00 00 00 00 00 A5 B0 80 80 80 80
+            80 80 00 01 0E 0D 35 37 09 0A 0B 0C 06 05 36 38
+            01 02 03 04 4D 4C 39 3B 48 49 4A 4B 45 44 3A 3C
+            40 41 42 43 00 00 16 00 00 11 12 00 00 00 16 00
+            00 17 54 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            00 80 00 00 80 00 00 40 02 00 40 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 80 02 C0 00 00 00 81 02 C0 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vsbballj.zip|vsbball.zip">
+        <part crc="e234d609" name="mds-ba a-3.1d"/>
+        <part crc="ca1a9591" name="mds-ba a-3.1c"/>
+        <part crc="50e1f6cf" name="mds-ba a-3.1b"/>
+        <part crc="f796df5b" name="mds-ba a-3.1a"/>
+        <part crc="6eb9e36e" name="mds-ba a-3.6d"/>
+        <part crc="dca4dc75" name="mds-ba a-3.6c"/>
+        <part crc="46cf6f84" name="mds-ba a-3.6b"/>
+        <part crc="4cbc2cac" name="mds-ba a-3.6a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="919147d0" name="mds-ba a.2b"/>
+        <part crc="3f7edb00" name="mds-ba a.2a"/>
+        <part crc="919147d0" name="mds-ba a.8b"/>
+        <part crc="3f7edb00" name="mds-ba a.8a"/>
+        <part crc="a6293faa" name="rp2c04-0001.pal" offset="0x0" length="0xC0"/>
+        <part repeat="0x40">00</part>
+        <part crc="a6293faa" name="rp2c04-0001.pal" offset="0x0" length="0xC0"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Baseball (Japan, Set BA A-3) (Nintendo Co., Ltd.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,79 @@
+<misterromdescription>
+    <name>Vs. Excitebike (Set EB4-4 A)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Excitebike</series>
+    <year>1984</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Racing</category>
+
+    <setname>excitebkj</setname>
+    <parent>excitebk</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="3,5,1,0,4,2,6,7"/>
+        <dip name="Bonus Bike" bits="3,4" ids="100k and Every 50k,Every 100k,100k Only,None" values="0,2,1,3"/>
+        <dip name="1st Half Qualifying Time" bits="5" ids="Easy,Hard"/>
+        <dip name="2nd Half Qualifying Time" bits="6" ids="Easy,Hard"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 00 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="excitebkj.zip|excitebk.zip">
+        <part crc="6aa87037" name="mds-eb4-4 a.6d"/>
+        <part crc="bdb317db" name="mds-eb4-4 a.6c"/>
+        <part crc="d1afe2dd" name="mds-eb4-4 a.6b"/>
+        <part crc="46711d0e" name="mds-eb4-4 a.6a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="62a76c52" name="mds-eb4-4 a.8b"/>
+        <part crc="a9b49a05" name="mds-eb4-4 a.8a"/>
+        <part crc="0c2e8e4d" name="rp2c04-0004.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 2B 9F C0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 06 30 01 4F 00 0E
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2383"></nvram>
+
+    <remark>Vs. Excitebike (Set EB4-4 A) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

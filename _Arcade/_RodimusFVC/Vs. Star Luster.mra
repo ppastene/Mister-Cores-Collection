@@ -1,0 +1,70 @@
+<misterromdescription>
+    <name>Vs. Star Luster</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Star Luster</series>
+    <year>1985</year>
+    <manufacturer>Namco</manufacturer>
+    <category>Shooter</category>
+
+    <setname>starlstr</setname>
+    <parent>starlstr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00">
+        <dip name="Coinage" bits="0,1" ids="3C/1C,2C/1C,1C/1C,1C/2C" values="3,1,0,2"/>
+        <dip name="PPU Type" bits="5,7" ids="RP2C03,RP2C04-0001,RP2C04-0002,RP2C04-0003,RP2C04-0004" values="0,1,3,5,7"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 00 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="starlstr.zip">
+        <part crc="4fd5b385" name="sl_04.1d"/>
+        <part crc="f26cd7ca" name="sl_03.1c"/>
+        <part crc="9308f34e" name="sl_02.1b"/>
+        <part crc="d87296e4" name="sl_01.1a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="25f0e027" name="sl_06.2b"/>
+        <part crc="2bbb45fd" name="sl_05.2a"/>
+        <part crc="48de65dc" name="rp2c0x.pal"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Star Luster (Namco)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

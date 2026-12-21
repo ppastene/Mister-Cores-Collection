@@ -1,0 +1,89 @@
+<misterromdescription>
+    <name>Vs. Wrecking Crew</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Wrecking Crew</series>
+    <year>1984</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Platform</category>
+
+    <setname>wrecking</setname>
+    <parent>wrecking</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="F8,09">
+        <dip name="Lives" bits="0,1" ids="3,4,5,6" values="0,2,1,3"/>
+        <dip name="1st Bonus Life" bits="2,4" ids="20;000 Pts,30;000 Pts,40;000 Pts,50;000 Pts,70;000 Pts,80;000 Pts,100;000 Pts,None" values="0,4,2,6,1,5,3,7"/>
+        <dip name="Additional Bonus Lives" bits="5,7" ids="20;000 Pts,30;000 Pts,40;000 Pts,50;000 Pts,70;000 Pts,80;000 Pts,100;000 Pts,None" values="0,4,2,6,1,3,5,7"/>
+        <dip name="Coinage" bits="8,10" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Difficulty" bits="11,12" ids="Easy,Normal,Medium,Hard"/>
+        <dip name="Copyright" bits="13" ids="Japan,USA"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 04 00 10 00 00 00 00 00 00 F8 09 80 80 80 80
+            80 80 00 01 0E 0D 35 37 09 0A 0B 0C 06 05 36 38
+            01 02 03 04 4D 4C 39 3B 48 49 4A 4B 45 44 3A 3C
+            40 41 42 43 00 00 16 00 00 11 12 00 00 00 16 00
+            00 17 54 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            00 80 00 00 80 00 00 40 02 00 40 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 80 02 C0 00 00 00 81 02 C0 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="wrecking.zip">
+        <part crc="8897e1b9" name="wr.1d"/>
+        <part crc="d4dc5ebb" name="wr.1c"/>
+        <part crc="8ee4a454" name="wr.1b"/>
+        <part crc="63d6490a" name="wr.1a"/>
+        <part crc="90e49ce7" name="wr.6d"/>
+        <part crc="a12ae745" name="wr.6c"/>
+        <part crc="03947ca9" name="wr.6b"/>
+        <part crc="2c0a13ac" name="wr.6a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="455d77ac" name="wr.2b"/>
+        <part crc="653350d8" name="wr.2a"/>
+        <part crc="455d77ac" name="wr.8b"/>
+        <part crc="653350d8" name="wr.8a"/>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal" offset="0x0" length="0xC0"/>
+        <part repeat="0x40">00</part>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal" offset="0x0" length="0xC0"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 2B 9F C0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 A1 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2051"></nvram>
+
+    <remark>Vs. Wrecking Crew (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

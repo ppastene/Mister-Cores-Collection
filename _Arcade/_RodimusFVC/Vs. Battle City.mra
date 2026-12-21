@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Vs. Battle City</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Battle City</series>
+    <year>1985</year>
+    <manufacturer>Namco</manufacturer>
+    <category>Shooter</category>
+
+    <setname>btlecity</setname>
+    <parent>btlecity</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01">
+        <dip name="Credits for 2 Players" bits="0" ids="1,2"/>
+        <dip name="Lives" bits="1" ids="3,5"/>
+        <dip name="Demo Sounds" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="PPU Type" bits="6,7" ids="RP2C04-0001,RP2C04-0002,RP2C04-0003,RP2C04-0004"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 01 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="btlecity.zip">
+        <part crc="6aa87037" name="bc.1d"/>
+        <part crc="bdb317db" name="bc.1c"/>
+        <part crc="1a0088b8" name="bc.1b"/>
+        <part crc="86307c89" name="bc.1a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="634f68bd" name="bc.2b"/>
+        <part crc="a9b49a05" name="bc.2a"/>
+        <part crc="a6293faa" name="rp2c04-0001.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 87 B0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 3E 00 06 00 00
+            00 00 00 3F 00 01 02 02
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2055"></nvram>
+
+    <remark>Vs. Battle City (Namco)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

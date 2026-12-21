@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Vs. Mahjong</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Mahjong</series>
+    <year>1984</year>
+    <manufacturer>Nintendo Co., Ltd.</manufacturer>
+    <category>Mahjong</category>
+
+    <setname>vsmahjng</setname>
+    <parent>vsmahjng</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,80">
+        <dip name="Rules" bits="0" ids="Kansai,Kantou"/>
+        <dip name="Difficulty" bits="1,2" ids="Easy,Normal,Hard,Hardest" values="0,2,1,3"/>
+        <dip name="Timer" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Initial Time" bits="4,5" ids="30,45,60,90" values="3,1,2,0"/>
+        <dip name="Additional Time" bits="6,7" ids="8,12,15,20" values="3,1,2,0"/>
+        <dip name="Service Mode" bits="8" ids="Off,On"/>
+        <dip name="Coinage" bits="9,10" ids="2C/1C,1C/1C,1C/2C,Free Play" values="1,0,2,3"/>
+        <dip name="Mawashi" bits="11" ids="Tonnan,Tonton" values="1,0"/>
+        <dip name="Dora" bits="12" ids="Genbutsu,Next"/>
+        <dip name="Starting Points" bits="13,14" ids="15000,20000,25000,30000" values="3,1,2,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 04 00 10 00 00 00 00 00 00 00 80 80 80 80 80
+            80 80 00 01 0E 0D 35 37 09 0A 0B 0C 06 05 36 38
+            01 02 03 04 4D 4C 39 3B 48 49 4A 4B 45 44 3A 3C
+            40 41 42 43 00 00 16 00 00 11 12 00 00 00 16 00
+            00 17 54 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 20 00
+            00 80 00 00 80 00 00 20 02 00 20 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 00 41 02 C0 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vsmahjng.zip">
+        <part repeat="0x2000">00</part>
+        <part crc="ec77671f" name="mj.1c"/>
+        <part crc="ac53398b" name="mj.1b"/>
+        <part crc="62f0df8e" name="mj.1a"/>
+        <part repeat="0x2000">00</part>
+        <part crc="3cee11e9" name="mj.6c"/>
+        <part crc="e8341f7b" name="mj.6b"/>
+        <part crc="0ee69f25" name="mj.6a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="9dae3502" name="mj.2b"/>
+        <part crc="9dae3502" name="mj.8b"/>
+        <part crc="48de65dc" name="rp2c0x.pal" offset="0x0" length="0xC0"/>
+        <part repeat="0x40">00</part>
+        <part crc="48de65dc" name="rp2c0x.pal" offset="0x0" length="0xC0"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Mahjong (Japan) (Nintendo Co., Ltd.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Vs. Pinball</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Pinball</series>
+    <year>1984</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Pinball</category>
+
+    <setname>vspinbal</setname>
+    <parent>vspinbal</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Side Drain Walls" bits="3" ids="High,Low"/>
+        <dip name="Bonus Life" bits="4" ids="50000,70000"/>
+        <dip name="Balls" bits="5,6" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Ball speed" bits="7" ids="Slow,Fast"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 01 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vspinbal.zip">
+        <part crc="69fc575e" name="mds-pn4_1__6d_e.6d"/>
+        <part crc="fa9472d2" name="mds-pn4_1__6c_e.6c"/>
+        <part crc="f57d89c5" name="mds-pn4_1__6b_e.6b"/>
+        <part crc="640c4741" name="mds-pn4_1__6a_e.6a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="8822ee9e" name="mds-pn4_1__8b_e.8b"/>
+        <part crc="cbe98a28" name="mds-pn4_1__8a_e.8a"/>
+        <part crc="a6293faa" name="rp2c04-0001.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 20 B7 D0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 0B A0 00 10 1C 00
+            00 00 01 18 00 05 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2069"></nvram>
+
+    <remark>Vs. Pinball (US, Set PN4 E-1) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

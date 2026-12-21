@@ -1,0 +1,71 @@
+<misterromdescription>
+    <name>Vs. Soccer</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Soccer</series>
+    <year>1985</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Sports</category>
+
+    <setname>vssoccer</setname>
+    <parent>vssoccer</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="40">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="3,5,1,0,4,2,6,7"/>
+        <dip name="Points Timer" bits="3,4" ids="1000 Pts,1500 Pts,2000 Pts,600 Pts" values="0,2,1,3"/>
+        <dip name="Difficulty" bits="5,6" ids="Easy,Normal,Medium,Hard" values="0,2,1,3"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 40 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vssoccer.zip">
+        <part crc="722fc5bc" name="mds-sc4-2 a.1d or 6d"/>
+        <part crc="6407cb08" name="mds-sc4-2 a.1c or 6c"/>
+        <part crc="d156b824" name="mds-sc4-2 a.1b or 6b"/>
+        <part crc="2d75ca32" name="mds-sc4-2 a.1a or 6a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="307b19ab" name="mds-sc4-2 a.2b or 8b"/>
+        <part crc="7263613a" name="mds-sc4-2 a.2a or 8a"/>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Soccer (Set SC4-2 A) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

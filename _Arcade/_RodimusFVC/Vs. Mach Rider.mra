@@ -1,0 +1,78 @@
+<misterromdescription>
+    <name>Vs. Mach Rider</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Mach Rider</series>
+    <year>1985</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Racing</category>
+
+    <setname>nvs_machrider</setname>
+    <parent>nvs_machrider</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="3,5,1,0,4,2,6,7"/>
+        <dip name="Time" bits="3,4" ids="280 (Easy),250,220,200 (Hard)" values="0,2,1,3"/>
+        <dip name="Enemies" bits="6" ids="More,Less" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 00 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="nvs_machrider.zip">
+        <part crc="379c44b9" name="mr-1d"/>
+        <part crc="cb864802" name="mr-1c"/>
+        <part crc="5547261f" name="mr-1b"/>
+        <part crc="e3e3900d" name="mr-1a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="33a2b41a" name="mr-2b"/>
+        <part crc="685899d8" name="mr-2a"/>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 2B 9F C0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 07 14 00 50 00 4B
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2128"></nvram>
+
+    <remark>Vs. Mach Rider (Endurance Course Version) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

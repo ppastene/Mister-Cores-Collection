@@ -1,0 +1,82 @@
+<misterromdescription>
+    <name>Vs. Ice Climber Dual</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Ice Climber Dual</series>
+    <year>1984</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Platform</category>
+
+    <setname>iceclmrd</setname>
+    <parent>iceclmrd</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00">
+        <dip name="Coinage (Left Side)" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="3,5,1,0,4,2,6,7"/>
+        <dip name="Lives (Left Side)" bits="3,4" ids="3,4,5,7" values="0,2,1,3"/>
+        <dip name="Service Mode (Left Side)" bits="7" ids="Off,On"/>
+        <dip name="Coinage (Right Side)" bits="8,10" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="3,5,1,0,4,2,6,7"/>
+        <dip name="Lives (Right Side)" bits="11,12" ids="3,4,5,7" values="0,2,1,3"/>
+        <dip name="Service Mode (Right Side)" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 04 00 10 00 00 00 00 00 00 00 00 80 80 80 80
+            80 80 00 01 0E 0D 35 37 09 0A 0B 0C 06 05 36 38
+            01 02 03 04 4D 4C 39 3B 48 49 4A 4B 45 44 3A 3C
+            40 41 42 43 00 00 16 00 00 11 12 00 00 00 16 00
+            00 17 54 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            00 80 00 00 80 00 00 40 02 00 40 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 80 02 C0 00 00 00 81 02 C0 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="iceclmrd.zip">
+        <part crc="94e3197d" name="mds-ic4-4 a.1d"/>
+        <part crc="b253011e" name="mds-ic4-4 a.1c"/>
+        <part crc="f3795874" name="mds-ic4-4 a-1.1b"/>
+        <part crc="094c246c" name="mds-ic4-4 a.1a"/>
+        <part crc="94e3197d" name="mds-ic4-4 a.6d"/>
+        <part crc="b253011e" name="mds-ic4-4 a.6c"/>
+        <part crc="2ee9c1f9" name="mds-ic4-4 a.6b"/>
+        <part crc="094c246c" name="mds-ic4-4 a.6a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="331460b4" name="mds-ic4-4 a.2b"/>
+        <part crc="4ec44fb3" name="mds-ic4-4 a.2a"/>
+        <part crc="331460b4" name="mds-ic4-4 a.8b"/>
+        <part crc="4ec44fb3" name="mds-ic4-4 a.8a"/>
+        <part crc="0c2e8e4d" name="rp2c04-0004.pal" offset="0x0" length="0xC0"/>
+        <part repeat="0x40">00</part>
+        <part crc="0c2e8e4d" name="rp2c04-0004.pal" offset="0x0" length="0xC0"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Ice Climber Dual (Set IC4-4 A-1) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

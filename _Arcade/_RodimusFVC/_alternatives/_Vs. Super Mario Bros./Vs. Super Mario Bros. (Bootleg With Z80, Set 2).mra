@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Vs. Super Mario Bros. (Bootleg With Z80, Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Super Mario Bros.</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Platform</category>
+
+    <setname>suprmriobl2</setname>
+    <parent>suprmrio</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="10">
+        <dip name="Coinage" bits="0,2" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="2,4,0,6,1,5,3,7"/>
+        <dip name="Lives" bits="3" ids="2,3" values="1,0"/>
+        <dip name="Bonus Life" bits="4,5" ids="100 Coins,150 Coins,200 Coins,250 Coins" values="0,2,1,3"/>
+        <dip name="Timer" bits="6" ids="Slow,Fast"/>
+        <dip name="Continue Lives" bits="7" ids="3,4" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 0D 05 00 00 00 10 FF FF FF FF 80 80 80 00
+            80 80 80 80 06 05 13 00 01 02 03 04 0E 0D 14 00
+            09 0A 0B 0C 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 00 00 01 00
+            20 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+            00 40 02 00 01 00 00 41 02 00 01 00 00 80 00 00
+            80 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="suprmriobl2.zip|suprmrio.zip">
+        <part crc="663b1753" name="4-27256.bin"/>
+        <part crc="67a467f9" name="3-27256.bin"/>
+        <part crc="95856e07" name="1-2764.bin"/>
+        <part repeat="0xE000">00</part>
+        <part crc="42418d40" name="2-2764.bin"/>
+        <part crc="15506b86" name="5-2764.bin"/>
+        <part crc="a31dc330" name="prom6301.1"/>
+        <part crc="019c6141" name="prom6301.2"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 22 AF 83 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 66 75 00 8B 05 00
+            00 00 07 D7 00 06 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="145"></nvram>
+
+    <remark>Vs. Super Mario Bros. (Bootleg With Z80, Set 2)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

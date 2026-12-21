@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Vs. Skate Kids. (Graphic Hack Of Super Mario Bros.)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Super Mario Bros.</series>
+    <year>1988</year>
+    <manufacturer>hack (Two-Bit Score)</manufacturer>
+    <category>Platform</category>
+
+    <setname>skatekds</setname>
+    <parent>suprmrio</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="10">
+        <dip name="Coinage" bits="0,2" ids="3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,Free Play" values="2,4,0,6,1,5,3,7"/>
+        <dip name="Lives" bits="3" ids="2,3" values="1,0"/>
+        <dip name="Bonus Life" bits="4,5" ids="100 Coins,150 Coins,200 Coins,250 Coins" values="0,2,1,3"/>
+        <dip name="Timer" bits="6" ids="Slow,Fast"/>
+        <dip name="Continue Lives" bits="7" ids="3,4" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 10 FF FF FF FF 80 80 80 00
+            80 80 80 80 06 05 13 00 01 02 03 04 0E 0D 14 00
+            09 0A 0B 0C 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="skatekds.zip|suprmrio.zip">
+        <part crc="be4d5436" name="mds-sm4-4__1dor6d_e.1d or 6d"/>
+        <part crc="5e3fb550" name="mds-sm4-4__1cor6c_e.1c or 6c"/>
+        <part crc="b1b87893" name="mds-sm4-4__1bor6b_e.1b or 6b"/>
+        <part crc="1abf053c" name="mds-sm4-4__1aor6a_e.1a or 6a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="f3980303" name="__skatekds,.2b"/>
+        <part crc="7a0ab7eb" name="__skatekds,.2a"/>
+        <part crc="0c2e8e4d" name="rp2c04-0004.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 41 6F A0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 07 D7 00 06 00 00
+            00 00 07 D8 00 01 02 02
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2055"></nvram>
+
+    <remark>Vs. Skate Kids. (Graphic Hack Of Super Mario Bros.) (Hack (Two-Bit Score))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

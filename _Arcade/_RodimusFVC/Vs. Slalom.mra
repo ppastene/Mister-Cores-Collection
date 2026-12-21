@@ -1,0 +1,72 @@
+<misterromdescription>
+    <name>Vs. Slalom</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Slalom</series>
+    <year>1986</year>
+    <manufacturer>Rare Coin-It Inc.</manufacturer>
+    <category>Sports</category>
+
+    <setname>vsslalom</setname>
+    <parent>vsslalom</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="10">
+        <dip name="Coinage" bits="0,2" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="3,5,1,6,0,4,2,7"/>
+        <dip name="Freestyle Points" bits="3" ids="Left / Right,Hold Time"/>
+        <dip name="Difficulty" bits="4,5" ids="Easy,Normal,Medium,Hard"/>
+        <dip name="Allow Continue" bits="6" ids="No,Yes" values="1,0"/>
+        <dip name="Inverted input" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 10 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 00 09 0A 0B 0C 06 05 14 00
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 20 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 20 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vsslalom.zip">
+        <part crc="6240a07d" name="mds-sl4.1d"/>
+        <part crc="27c355e4" name="mds-sl4.1c"/>
+        <part crc="d4825fbf" name="mds-sl4.1b"/>
+        <part crc="82333f80" name="mds-sl4.1a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="977bb126" name="mds-sl4.2a"/>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Slalom (Rare Coin-It Inc.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

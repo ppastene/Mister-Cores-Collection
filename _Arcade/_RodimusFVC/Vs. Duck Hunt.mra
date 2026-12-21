@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Vs. Duck Hunt</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Duck Hunt</series>
+    <year>1985</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Shooter</category>
+
+    <setname>duckhunt</setname>
+    <parent>duckhunt</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="10,28">
+        <dip name="Gun Alarm Wire" bits="4" ids="Disconnected,Connected"/>
+        <dip name="Coinage" bits="8,10" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="3,5,1,6,0,4,2,7"/>
+        <dip name="Difficulty" bits="11,12" ids="Easy,Normal,Medium,Hard"/>
+        <dip name="Misses per game" bits="13" ids="3,5"/>
+        <dip name="Bonus Life" bits="14,15" ids="30000,50000,80000,100000"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 01 10 10 00 00 28 FF FF FF FF 00 80 80 01
+            80 80 80 80 00 00 00 00 00 00 00 05 00 00 00 00
+            00 00 00 00 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="duckhunt.zip">
+        <part crc="3f51f0ed" name="mds-dh3 e.1d or 6d"/>
+        <part crc="8bc7376c" name="mds-dh3 e.1c or 6c"/>
+        <part crc="a042b6e1" name="mds-dh3 e.1b or 6b"/>
+        <part crc="1906e3ab" name="mds-dh3 e.1a or 6a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="0c52ec28" name="mds-dh3 e.2b or 8b"/>
+        <part crc="3d238df3" name="mds-dh3 e.2a or 8a"/>
+        <part crc="48de65dc" name="rp2c0x.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 87 B0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 06 40 00 20 12 28
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2080"></nvram>
+
+    <remark>Vs. Duck Hunt (Set DH3 E) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

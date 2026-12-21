@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Vs. Tennis</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Tennis</series>
+    <year>1984</year>
+    <manufacturer>Nintendo Co., Ltd.</manufacturer>
+    <category>Sports</category>
+
+    <setname>vstennis</setname>
+    <parent>vstennis</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,88">
+        <dip name="Difficulty Vs. Computer" bits="0,1" ids="Easy,Normal,Medium,Hard" values="0,2,1,3"/>
+        <dip name="Difficulty Vs. Player" bits="2,3" ids="Easy,Normal,Medium,Hard" values="0,2,1,3"/>
+        <dip name="Raquet Size" bits="4" ids="Large,Small"/>
+        <dip name="Extra Score" bits="5" ids="1 Set,1 Game"/>
+        <dip name="Court Color" bits="6" ids="Green,Blue"/>
+        <dip name="Copyright" bits="7" ids="Japan,USA"/>
+        <dip name="Service Mode" bits="8" ids="Off,On"/>
+        <dip name="Coinage" bits="9,10" ids="2C/1C,1C/1C,1C/2C,Free Play" values="1,0,2,3"/>
+        <dip name="Game Mode - Credits: 1VsC/2VsC/1Vs1/2Vs2" bits="11,12" ids="A - 1/1/2/2,B - 1/2/2/2,C - 1/1/2/4,D - 1/2/2/4" values="0,2,1,3"/>
+        <dip name="Rackets Per Game" bits="13,14" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 04 00 10 00 00 00 00 00 00 00 88 80 80 80 80
+            80 80 00 01 06 05 35 37 01 02 03 04 0E 0D 36 38
+            09 0A 0B 0C 45 44 39 3B 40 41 42 43 4D 4C 3A 3C
+            48 49 4A 4B 00 00 16 00 00 11 12 00 00 00 16 00
+            00 17 54 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            00 80 00 00 80 00 00 40 02 00 40 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 80 02 C0 00 00 00 81 02 C0 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vstennis.zip">
+        <part crc="8d88fbe5" name="mds-te a-3.1d"/>
+        <part crc="5f00c129" name="mds-te a-2.1c"/>
+        <part crc="4b57910c" name="mds-te a-2.1b"/>
+        <part crc="41097060" name="mds-te a-2.1a"/>
+        <part crc="b18fd769" name="mds-te a-3.6d"/>
+        <part crc="315d8178" name="mds-te a-2.6c"/>
+        <part crc="18114f8d" name="mds-te a-2.6b"/>
+        <part crc="50a2de11" name="mds-te a-2.6a"/>
+        <part repeat="0x10000">00</part>
+        <part crc="9de19c9c" name="mds-te a.2b"/>
+        <part crc="67a5800e" name="mds-te a.2a"/>
+        <part crc="c81e9260" name="mds-te a.8b"/>
+        <part crc="d91eb295" name="mds-te a.8a"/>
+        <part crc="48de65dc" name="rp2c0x.pal" offset="0x0" length="0xC0"/>
+        <part repeat="0x40">00</part>
+        <part crc="48de65dc" name="rp2c0x.pal" offset="0x0" length="0xC0"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Tennis (Japan/USA, Set TE A-3) (Nintendo Co., Ltd.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

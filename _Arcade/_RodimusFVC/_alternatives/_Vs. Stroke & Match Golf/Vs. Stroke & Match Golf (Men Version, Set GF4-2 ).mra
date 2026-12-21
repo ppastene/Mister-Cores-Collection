@@ -1,0 +1,73 @@
+<misterromdescription>
+    <name>Vs. Stroke & Match Golf (Men Version, Set GF4-2 ?)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Stroke & Match Golf</series>
+    <year>1984</year>
+    <manufacturer>Nintendo</manufacturer>
+    <category>Sports</category>
+
+    <setname>smgolfb</setname>
+    <parent>smgolf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="A,B,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="21">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,Free Play" values="7,3,5,1,6,2,4,0"/>
+        <dip name="Hole Size" bits="3" ids="Large,Small"/>
+        <dip name="Points per Stroke" bits="4" ids="Easier,Harder"/>
+        <dip name="Starting Points" bits="5,6" ids="10,13,16,20" values="0,2,1,3"/>
+        <dip name="Difficulty Vs. Computer" bits="7" ids="Easy,Hard"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 10 00 00 00 21 FF FF FF FF 80 80 80 00
+            80 80 80 80 0E 0D 13 55 09 0A 0B 0C 06 05 14 56
+            01 02 03 04 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 80 00 00 00 02 00 40 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 40 02 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="smgolfb.zip|smgolf.zip">
+        <part crc="a3e286d3" name="mds-gf4-2.1d"/>
+        <part crc="e477e48b" name="mds-gf4-2.1c"/>
+        <part crc="7d80b511" name="mds-gf4-2.1b"/>
+        <part crc="7b767da6" name="mds-gf4-2.1a"/>
+        <part repeat="0x18000">00</part>
+        <part crc="2782a3e5" name="mds-gf4-2 f.2b or 8b"/>
+        <part crc="6e93fdef" name="mds-gf4-2 f.2a or 8a"/>
+        <part crc="fd19ae5e" name="rp2c04-0002.pal"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Vs. Stroke & Match Golf (Men Version, Set GF4-2 ?) (Nintendo)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

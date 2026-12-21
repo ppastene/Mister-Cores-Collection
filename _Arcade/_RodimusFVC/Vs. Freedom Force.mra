@@ -1,0 +1,76 @@
+<misterromdescription>
+    <name>Vs. Freedom Force</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Vs. Freedom Force</series>
+    <year>1988</year>
+    <manufacturer>Sunsoft</manufacturer>
+    <category>Shooter</category>
+
+    <setname>vsfdf</setname>
+    <parent>vsfdf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>NintendoVS</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="10,00">
+        <dip name="Gun Alarm Wire" bits="4" ids="Disconnected,Connected"/>
+        <dip name="Coinage" bits="8,10" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="3,5,1,6,0,4,2,7"/>
+        <dip name="Health Awarded At" bits="11,12" ids="20k/60k,20k/60k/Every 60k,10k/50k,10k/50k/Every 50k"/>
+        <dip name="Difficulty (Damage)" bits="13,14" ids="Easy,Normal,Hard,Hardest" values="2,0,1,3"/>
+        <dip name="Difficulty (Enemy)" bits="15" ids="Normal,Hard"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 09 10 10 00 00 00 FF FF FF FF 00 80 80 01
+            80 80 80 80 00 00 00 00 00 00 00 05 00 00 00 00
+            00 00 00 00 00 00 16 00 00 11 12 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 02 00 00 02 00 00 01
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF
+            FF 00 00 00 00 00 03 C0 00 00 FF FF FF 00 00 00
+            FF FF FF 00 00 00 FF FF FF 00 00 00 FF FF FF 00
+            00 00 FF FF FF 00 00 00 FF FF FF 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="vsfdf.zip">
+        <part crc="3bce8f0f" name="prg2"/>
+        <part crc="c74499ce" name="prg1"/>
+        <part crc="a2f88df0" name="cha2.1"/>
+        <part crc="a6293faa" name="rp2c04-0001.pal"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 2B 9F C0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 07 12 00 9C 10 28
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2204"></nvram>
+
+    <remark>Vs. Freedom Force (Sunsoft)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
