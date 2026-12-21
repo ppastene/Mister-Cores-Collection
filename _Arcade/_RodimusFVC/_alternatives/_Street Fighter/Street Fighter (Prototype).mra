@@ -1,0 +1,119 @@
+<misterromdescription>
+    <name>Street Fighter (Prototype)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Street Fighter</series>
+    <year>1987</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Fighter</category>
+
+    <setname>sfp</setname>
+    <parent>sf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Punch,Kick,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,DF,FF">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Number of Countries Selected" bits="6" ids="4,2" values="1,0"/>
+        <dip name="Attract Music" bits="9" ids="Off,On"/>
+        <dip name="Difficulty" bits="10,11" ids="Normal,Easy,Difficult,Very Difficult" values="3,2,1,0"/>
+        <dip name="Speed" bits="12" ids="Slow,Normal"/>
+        <dip name="Demo Sounds" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Freeze" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Game Continuation" bits="16,18" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,2"/>
+        <dip name="Round Time Count" bits="19,20" ids="100,150,200,250" values="3,2,1,0"/>
+        <dip name="Buy-In Feature" bits="21,23" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0C 00 00 00 FF FF FF FF FF DF FF FF 80 80 80 80
+            00 01 02 80 04 03 02 01 0C 0B 0A 09 05 06 0D 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 11 12 13 14
+            16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF 06 00 00
+            01 00 00 FF FF FF 07 00 00 07 40 00 17 40 00 1F
+            40 00 33 40 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sfp.zip|sf.zip">
+        <part crc="43cd32ae" name="sound.9j"/>
+        <part repeat="0x8000">00</part>
+        <part crc="864199ad" name="sfb05.bin"/>
+        <part crc="bd3f8c5d" name="sfb00.bin"/>
+        <part crc="4c734b64" name="mb7114h.12j"/>
+        <part crc="06bcda53" name="mmi-7603.13h"/>
+        <part repeat="0xFCE0">00</part>
+        <interleave input="8" output="16">
+            <part crc="d48d06a3" name="prg8.2a" offset="0x0" length="0x20000" map="01"/>
+            <part crc="e8606c1a" name="prg0.2c" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part crc="3f23c180" name="voice.1g"/>
+        <part crc="bfadfb32" name="vram.4d"/>
+        <part crc="ab06a60b" name="mchr.1d"/>
+        <part crc="d221387d" name="mchr.1e"/>
+        <part crc="1e4c1712" name="mchr.1g"/>
+        <part crc="a381f529" name="mchr.1h"/>
+        <part crc="e52303c4" name="mchr.2d"/>
+        <part crc="23b9a6a1" name="mchr.2e"/>
+        <part crc="1283ac09" name="mchr.2g"/>
+        <part crc="cc6bf05c" name="mchr.2h"/>
+        <part crc="e4d47aca" name="bkchr.2k"/>
+        <part crc="5a1cbc1b" name="bkchr.1k"/>
+        <part crc="c351bd48" name="bkchr.4k"/>
+        <part crc="6bb2b050" name="bkchr.3k"/>
+        <part crc="64758232" name="b1m.bin"/>
+        <part crc="d958f5ad" name="b2m.bin"/>
+        <part crc="e766f5fe" name="b1k.bin"/>
+        <part crc="e71572d3" name="b2k.bin"/>
+        <part crc="8494f38c" name="b1h.bin"/>
+        <part crc="1fc5f049" name="b2h.bin"/>
+        <part repeat="0x80000">00</part>
+        <part crc="d136802e" name="b3m.bin"/>
+        <part crc="b4fa85d3" name="b4m.bin"/>
+        <part crc="40e11cc8" name="b3k.bin"/>
+        <part crc="5ca9716e" name="b4k.bin"/>
+        <part crc="8c3d9173" name="b3h.bin"/>
+        <part crc="a2df66f8" name="b4h.bin"/>
+        <part crc="4934aacd" name="bks1j10.5h"/>
+        <part crc="551ffc88" name="bks1j18.3h"/>
+        <part crc="f92958b8" name="ms1j10.3g"/>
+        <part crc="89e35dc1" name="ms1j18.5g"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 60 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 14 98 00 9C 00 12
+            00 00 0D 18 00 08 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="164"></nvram>
+
+    <remark>Street Fighter (Prototype) (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

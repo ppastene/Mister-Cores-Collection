@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>Tora E No Michi (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tiger Road</series>
+    <year>1987</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Beat 'em up</category>
+
+    <setname>toramich</setname>
+    <parent>tigeroad</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FB">
+        <dip name="Coin B" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin A" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="10" ids="Upright,Cocktail"/>
+        <dip name="Bonus Life" bits="11" ids="20000 70000 70000,20000 80000 80000" values="1,0"/>
+        <dip name="Allow Level Select" bits="12" ids="No,Yes" values="1,0"/>
+        <dip name="Difficulty" bits="13,14" ids="Easy,Normal,Difficult,Very Difficult" values="2,3,1,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 00 00 FF FF FF FF FB FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 05 06 00 00 0C 0B 0A 09
+            0D 0E 00 00 13 14 00 00 00 16 11 12 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF 06 00 00
+            01 00 00 FF FF FF 07 00 00 07 80 00 FF FF FF 17
+            80 00 1F 80 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="toramich.zip|tigeroad.zip">
+        <part crc="3ebe6e62" name="tr_05.12k"/>
+        <part repeat="0x8000">00</part>
+        <part crc="ec80ae36" name="tr.9e"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="b54723b1" name="tr_02.6j" offset="0x0" length="0x20000" map="01"/>
+            <part crc="ab432479" name="tr_04.6k" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part crc="ea1807ef" name="tr_03.11j"/>
+        <part crc="74a9f08c" name="tr_01.10d"/>
+        <part crc="a8aa2e59" name="tr-01a.3f"/>
+        <part crc="8863a63c" name="tr-04a.3h"/>
+        <part crc="1a2c5f89" name="tr-02a.3j"/>
+        <part crc="5bf453b3" name="tr-05.3l"/>
+        <part crc="1e0537ea" name="tr-03a.2f"/>
+        <part crc="b636c23a" name="tr-06a.2h"/>
+        <part crc="5f907d4d" name="tr-07a.2j"/>
+        <part crc="adee35e2" name="tr_08.2l"/>
+        <part crc="7d8a99d0" name="tr-12a.2d"/>
+        <part crc="cd9152e5" name="tr-11a.3d"/>
+        <part crc="8f6f03d7" name="tr-10a.2b"/>
+        <part crc="3d98ad1e" name="tr-09a.3b"/>
+        <part crc="a79be1eb" name="tr_13.7l"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            03 BF C4 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 2C 70 00 64 59 BC
+            00 00 00 92 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="104"></nvram>
+
+    <remark>Tora E No Michi (Japan) (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

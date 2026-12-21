@@ -1,0 +1,113 @@
+<misterromdescription>
+    <name>Last Duel (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Last Duel</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>lastduelb</setname>
+    <parent>lastduel</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FF,FF">
+        <dip name="Coin B" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin A" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Difficult,Very Difficult" values="2,3,1,0"/>
+        <dip name="Service Mode" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="20000 60000 80000,30000 80000 80000,40000 80000 80000,40000 80000 100000" values="2,3,1,0"/>
+        <dip name="Lives" bits="16,17" ids="3,4,6,8" values="3,2,1,0"/>
+        <dip name="Stage select" bits="18" ids="Start from Auto Stage,Start from Plane Stage" values="1,0"/>
+        <dip name="Demo Sounds" bits="21" ids="Off,On"/>
+        <dip name="Allow Continue" bits="22" ids="No,Yes"/>
+        <dip name="Flip Screen" bits="23" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 10 00 00 FF FF FF FF FF FF FF FF 80 80 80 00
+            01 02 80 80 04 03 02 01 05 06 00 00 0C 0B 0A 09
+            0D 0E 00 00 13 14 00 00 00 16 12 11 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF FF FF FF
+            01 00 00 FF FF FF 08 00 00 08 80 00 0C 80 00 14
+            80 00 FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lastduelb.zip|lastduel.zip">
+        <part crc="91834d0c" name="ld_02.bin"/>
+        <part crc="729a1ddc" name="ld.3d"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="43811a96" name="ld_08.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="46a4e0f8" name="ld_04.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="429fb964" name="ldu-04.rom" offset="0x0" length="0x10000" map="01"/>
+            <part crc="63c30946" name="ld_07.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="8d5f204a" name="ld_03.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="5aa4df72" name="ldu-03.rom" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="ad3c6f87" name="ld_01.bin"/>
+        <interleave input="8" output="16">
+            <part crc="4b762e50" name="ld_19.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="b140188e" name="ld_20.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="7188bfdd" name="ld_17.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="a62af66a" name="ld_18.bin" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <interleave input="8" output="16">
+            <part crc="48c78675" name="ld_27.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="c541ae9a" name="ld_25.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="d817332c" name="ld_23.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="b74f0c0e" name="ld_21.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="06778248" name="ld_28.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="b0edac81" name="ld_26.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="66eac4df" name="ld_24.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="f80f8812" name="ld_22.bin" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="1a0d180e" name="ld_11.bin" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="b2745e26" name="ld_12.bin" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="a1a598ac" name="ld_13.bin" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="edf515cc" name="ld_14.bin" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="f8fd5243" name="ld_09.bin" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="b49ad746" name="ld_10.bin" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="96b13bbc" name="ld_15.bin" offset="0x0" length="0x10000" map="1000"/>
+            <part crc="9d80f7e6" name="ld_16.bin" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0A 4B 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 07 E2 00 04 00 00
+            00 00 46 F2 00 68 C7 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="108"></nvram>
+
+    <remark>Last Duel (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

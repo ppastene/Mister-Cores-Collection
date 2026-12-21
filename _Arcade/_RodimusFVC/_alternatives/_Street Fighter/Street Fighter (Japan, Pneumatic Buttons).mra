@@ -1,0 +1,125 @@
+<misterromdescription>
+    <name>Street Fighter (Japan, Pneumatic Buttons)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Street Fighter</series>
+    <year>1987</year>
+    <manufacturer>Capcom</manufacturer>
+    <category>Fighter</category>
+
+    <setname>sfjan</setname>
+    <parent>sf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Punch,Kick,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,DF,FF">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Number of Countries Selected" bits="6" ids="4,2" values="1,0"/>
+        <dip name="Attract Music" bits="9" ids="Off,On"/>
+        <dip name="Difficulty" bits="10,11" ids="Normal,Easy,Difficult,Very Difficult" values="3,2,1,0"/>
+        <dip name="Speed" bits="12" ids="Slow,Normal"/>
+        <dip name="Demo Sounds" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Freeze" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Game Continuation" bits="16,18" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,2"/>
+        <dip name="Round Time Count" bits="19,20" ids="100,150,200,250" values="3,2,1,0"/>
+        <dip name="Buy-In Feature" bits="21,23" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 00 00 00 FF FF FF FF FF DF FF FF 80 80 80 80
+            00 01 02 80 04 03 02 01 0C 0B 0A 09 05 06 0D 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 11 12 13 14
+            16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF 08 00 00
+            01 00 00 FF FF FF 0C 00 00 0C 40 00 1C 40 00 24
+            40 00 40 40 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sfjan.zip|sf.zip">
+        <part crc="4a9ac534" name="sf-02.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="864199ad" name="sfb05.12k"/>
+        <part crc="bd3f8c5d" name="sfb00.13h"/>
+        <part crc="4c734b64" name="sfb04.12j"/>
+        <part crc="06bcda53" name="mmi-7603.13h"/>
+        <part repeat="0xFCE0">00</part>
+        <interleave input="8" output="16">
+            <part crc="8346c3ca" name="sf_n_19a.2a.27c512" offset="0x0" length="0x10000" map="01"/>
+            <part crc="7e00b1dd" name="sf_n_20a.3a.27c512" offset="0x0" length="0x10000" map="01"/>
+            <part crc="2547192b" name="sf_n_21a.4a.27c512" offset="0x0" length="0x10000" map="01"/>
+            <part crc="3a4bfaa8" name="sf_n_22a.2c.27c512" offset="0x0" length="0x10000" map="10"/>
+            <part crc="1cf3c108" name="sf_n_23a.3c.27c512" offset="0x0" length="0x10000" map="10"/>
+            <part crc="79680f4e" name="sf_n_24a.4c.27c512" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="4b733845" name="sf-00.bin"/>
+        <part crc="86e0f0d5" name="sf-01.bin"/>
+        <part crc="59416e03" name="sf_27.4d.27256" offset="0x4000" length="0x4000"/>
+        <part crc="7f23042e" name="sf-25.1d"/>
+        <part crc="92f8b91c" name="sf-28.1e"/>
+        <part crc="b1399856" name="sf-30.1g"/>
+        <part crc="96b6ae2e" name="sf-34.1h"/>
+        <part crc="54ede9f5" name="sf-26.2d"/>
+        <part crc="f0649a67" name="sf-29.2e"/>
+        <part crc="8f4dd71a" name="sf-31.2g"/>
+        <part crc="70c00fb4" name="sf-35.2h"/>
+        <part crc="cee3d292" name="sf-39.2k"/>
+        <part crc="2ea99676" name="sf-38.1k"/>
+        <part crc="e0280495" name="sf-41.4k"/>
+        <part crc="c70b30de" name="sf-40.3k"/>
+        <part crc="fc0113db" name="sf-15.1m"/>
+        <part crc="82e4a6d3" name="sf-16.2m"/>
+        <part crc="e112df1b" name="sf-11.1k"/>
+        <part crc="42d52299" name="sf-12.2k"/>
+        <part crc="49f340d9" name="sf-07.1h"/>
+        <part crc="95ece9b1" name="sf-08.2h"/>
+        <part crc="5ca05781" name="sf-03.1f"/>
+        <part crc="69fac48e" name="sf-17.3m"/>
+        <part crc="71cfd18d" name="sf-18.4m"/>
+        <part crc="fa2eb24b" name="sf-13.3k"/>
+        <part crc="ad955c95" name="sf-14.4k"/>
+        <part crc="41b73a31" name="sf-09.3h"/>
+        <part crc="91c41c50" name="sf-10.4h"/>
+        <part crc="538c7cbe" name="sf-05.3f"/>
+        <part crc="23d09d3d" name="sf-37.4h"/>
+        <part crc="ea16df6c" name="sf-36.3h"/>
+        <part crc="72df2bd9" name="sf-32.3g"/>
+        <part crc="3e99d3d5" name="sf-33.4g"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 60 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 14 F2 00 9C 00 12
+            00 00 07 32 00 08 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="164"></nvram>
+
+    <remark>Street Fighter (Japan, Pneumatic Buttons) (Capcom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

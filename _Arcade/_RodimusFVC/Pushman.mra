@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Pushman</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Pushman</series>
+    <year>1990</year>
+    <manufacturer>Comad</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>pushman</setname>
+    <parent>pushman</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Debug Mode (Cheat)" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Pull Option" bits="1" ids="5,9" values="1,0"/>
+        <dip name="Level Select" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="3" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Demo Sounds" bits="4" ids="Off,On"/>
+        <dip name="Service Mode" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="8,10" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C" values="0,1,2,3,7,6,5,4"/>
+        <dip name="Difficulty" bits="11" ids="Easy,Hard" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            05 01 00 00 FF FF FF FF FF FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 05 06 07 00 0C 0B 0A 09
+            0D 0E 0F 00 13 14 00 00 00 16 11 12 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 00 80 00 FF FF FF
+            01 00 00 FF FF FF 04 00 00 04 80 00 FF FF FF 08
+            80 00 0C 80 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="pushman.zip">
+        <part crc="adfe66c1" name="13.ic216.4n"/>
+        <part crc="d7916657" name="pushman68705r3p.ic234"/>
+        <part repeat="0x7000">00</part>
+        <part crc="ec80ae36" name="n82s129an.ic82.9e"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="330762bc" name="12.ic212.16n" offset="0x0" length="0x10000" map="01"/>
+            <part crc="62636796" name="11.ic197.16l" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="626e5865" name="1.ic130.20g"/>
+        <part crc="b70020bd" name="7.ic132.3h"/>
+        <part crc="cc555667" name="9.ic149.3j"/>
+        <part crc="48ef3da6" name="6.ic131.1h"/>
+        <part crc="4b6a3e88" name="8.ic148.1j"/>
+        <part crc="87aafa70" name="4.ic58.1d"/>
+        <part crc="7fd1200c" name="5.ic59.3d"/>
+        <part crc="0a094ab0" name="2.ic56.1c"/>
+        <part crc="73d1f29d" name="3.ic57.3c"/>
+        <part crc="a500132d" name="10.ic189.7l"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 54 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 06 90 00 50 00 41
+            00 00 0C 2A 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="84"></nvram>
+
+    <remark>Pushman (Korea, Set 1) (Comad)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

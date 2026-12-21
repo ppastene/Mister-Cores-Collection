@@ -1,0 +1,104 @@
+<misterromdescription>
+    <name>Bionic Commandos (Bootleg, Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Bionic Commando</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Platform</category>
+
+    <setname>bioniccbl2</setname>
+    <parent>bionicc</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,DF">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="10" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Bonus Life" bits="11,12" ids="20k 40k 100k 60k+,30k 50k 120k 70k+,20k 60k,30k 70k" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="13,14" ids="Easy,Medium,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Freeze" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 FF FF FF DF FF FF FF FF 80 80 00 01
+            80 80 80 80 0E 0D 0C 0B 0A 09 06 05 04 03 02 01
+            14 13 12 11 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 00 80 00 FF FF FF
+            01 00 00 FF FF FF 06 00 00 06 80 00 0A 80 00 0B
+            80 00 FF FF FF
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bioniccbl2.zip|bionicc.zip">
+        <part crc="8ea07917" name="ts_01.4e"/>
+        <part crc="3ed7f0be" name="d8751h.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="b58d0023" name="63s141.18f"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="c03d3424" name="tsu_02.1a" offset="0x0" length="0x10000" map="01"/>
+            <part crc="a909ec2c" name="3" offset="0x0" length="0x10000" map="01"/>
+            <part crc="9f13eb9d" name="tsu_04.1b" offset="0x0" length="0x10000" map="10"/>
+            <part crc="4e6b75ce" name="tsu_05.1d" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="96ad379e" name="ts_08.8l"/>
+        <part crc="e4b4619e" name="ts_12.17f"/>
+        <part crc="ab30237a" name="ts_11.15f"/>
+        <part crc="deb657e4" name="ts_17.17g"/>
+        <part crc="d363b5f9" name="ts_16.15g"/>
+        <part crc="a8f5a004" name="ts_13.18f"/>
+        <part crc="3b36948c" name="ts_18.18g"/>
+        <part crc="bbfbe58a" name="ts_23.18j"/>
+        <part crc="f156e564" name="ts_24.18k"/>
+        <part crc="25cdf8b2" name="ts_07.5l"/>
+        <part crc="314fb12d" name="ts_06.4l"/>
+        <part crc="d4dedeb3" name="tse_22.17j"/>
+        <part crc="98777006" name="tsu_21.15j"/>
+        <part crc="b03db778" name="tse_20.13j"/>
+        <part crc="b5c82722" name="tsu_19.11j"/>
+        <part crc="9b5593c0" name="tse_15.13g"/>
+        <part crc="46b2ad83" name="tsu_14.11g"/>
+        <part crc="d28eeacc" name="tse_10.13f"/>
+        <part crc="6a049292" name="tsu_09.11f"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            04 18 20 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 39 E2 00 4F 00 4D
+            00 00 05 7A 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="83"></nvram>
+
+    <remark>Bionic Commandos (Bootleg, Set 2)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

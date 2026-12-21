@@ -1,0 +1,110 @@
+<misterromdescription>
+    <name>Tiger Road (US Bootleg, Set 1)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Tiger Road</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Beat 'em up</category>
+
+    <setname>tigeroadb</setname>
+    <parent>tigeroad</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,FB">
+        <dip name="Coin B" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin A" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="10" ids="Upright,Cocktail"/>
+        <dip name="Bonus Life" bits="11,12" ids="20000 70000 70000,20000 80000 80000,30000 80000 80000,30000 90000 90000" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="13,14" ids="Very Easy (Level 0),Easy (Level 10),Normal (Level 20),Difficult (Level 30)" values="1,2,3,0"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 01 00 FF FF FF FF FB FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 05 06 00 00 0C 0B 0A 09
+            0D 0E 00 00 13 14 00 00 00 16 11 12 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF FF FF FF
+            01 00 00 FF FF FF 06 00 00 06 80 00 FF FF FF 16
+            80 00 1E 80 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tigeroadb.zip|tigeroad.zip">
+        <part crc="f9a7c9bf" name="cpu.ic12"/>
+        <part repeat="0x8000">00</part>
+        <part crc="ec80ae36" name="82s129.ic74"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="14c87e07" name="cpu.ic18" offset="0x0" length="0x10000" map="01"/>
+            <part crc="cedb1f46" name="cpu.ic19" offset="0x0" length="0x10000" map="01"/>
+            <part crc="0904254c" name="cpu.ic5" offset="0x0" length="0x10000" map="10"/>
+            <part crc="e117f0b1" name="cpu.ic6" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="74a9f08c" name="cpu.ic60"/>
+        <part crc="3db68b96" name="gfx.ic84"/>
+        <part crc="a12fa19d" name="gfx.ic82"/>
+        <part crc="c9c396aa" name="gfx.ic115"/>
+        <part crc="6bfc90a4" name="gfx.ic113"/>
+        <part crc="dccf34bb" name="gfx.ic132"/>
+        <part crc="a1cee4cd" name="gfx.ic130"/>
+        <part crc="7266e3ad" name="gfx.ic171"/>
+        <part crc="5ec867a6" name="gfx.ic169"/>
+        <part crc="95c69541" name="gfx.ic83"/>
+        <part crc="ecb67157" name="gfx.ic81"/>
+        <part crc="53f24910" name="gfx.ic114"/>
+        <part crc="5a309d8b" name="gfx.ic112"/>
+        <part crc="710feda8" name="gfx.ic131"/>
+        <part crc="24b08a7e" name="gfx.ic129"/>
+        <part crc="3f7539cc" name="gfx.ic170"/>
+        <part crc="e2e053cb" name="gfx.ic168"/>
+        <part crc="298c40a7" name="gfx.ic51"/>
+        <part crc="7db7f0f1" name="gfx.ic49"/>
+        <part crc="39866869" name="gfx.ic52"/>
+        <part crc="f48f94e1" name="gfx.ic50"/>
+        <part crc="4a89c11d" name="gfx.ic4"/>
+        <part crc="a0b4615c" name="gfx.ic2"/>
+        <part crc="b0b94294" name="gfx.ic5"/>
+        <part crc="f956392e" name="gfx.ic3"/>
+        <part crc="a79be1eb" name="gfx.ic175"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            03 BF C4 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 2C 70 00 64 59 BC
+            00 00 00 92 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="104"></nvram>
+
+    <remark>Tiger Road (US Bootleg, Set 1)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

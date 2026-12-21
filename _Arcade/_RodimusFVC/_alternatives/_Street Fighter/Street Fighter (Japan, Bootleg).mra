@@ -1,0 +1,153 @@
+<misterromdescription>
+    <name>Street Fighter (Japan, Bootleg)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Street Fighter</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Fighter</category>
+
+    <setname>sfjbl</setname>
+    <parent>sf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,Button 5,Button 6,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,DF,FF">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Number of Countries Selected" bits="6" ids="2,4" values="1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Attract Music" bits="9" ids="Off,On"/>
+        <dip name="Difficulty" bits="10,11" ids="Normal,Easy,Difficult,Very Difficult" values="3,2,1,0"/>
+        <dip name="Speed" bits="12" ids="Slow,Normal"/>
+        <dip name="Demo Sounds" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Freeze" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+        <dip name="Game Continuation" bits="16,18" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,2"/>
+        <dip name="Round Time Count" bits="19,20" ids="100,150,200,250" values="3,2,1,0"/>
+        <dip name="Buy-In Feature" bits="21,23" ids="5th Stage Maximum,4th Stage Maximum,3rd Stage Maximum,2nd Stage Maximum,1st Stage Maximum,None" values="7,6,5,4,3,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0A 00 00 00 FF FF FF FF FF DF FF FF 80 80 80 80
+            00 01 02 80 04 03 02 01 0C 0B 0A 09 05 06 07 08
+            20 21 00 00 0D 0E 0F 10 22 23 00 00 11 12 13 14
+            16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 00 80 00 07 00 00
+            01 00 00 FF FF FF 0B 00 00 0B 40 00 1A 40 00 22
+            40 00 3D 40 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sfjbl.zip|sf.zip">
+        <part crc="4a9ac534" name="a-6.6.8f"/>
+        <part crc="6588891f" name="c8751h-88.5o"/>
+        <part repeat="0x7000">00</part>
+        <part crc="864199ad" name="n82s129n.8m"/>
+        <part crc="c0e56586" name="n82s129n.13g"/>
+        <part crc="4c734b64" name="n82s129n.7m"/>
+        <part crc="06bcda53" name="n82s123n.9p"/>
+        <part repeat="0xFCE0">00</part>
+        <interleave input="8" output="16">
+            <part crc="116027d7" name="a-34.34.4a" offset="0x0" length="0x10000" map="01"/>
+            <part crc="5c31ea04" name="a-35.35.5a" offset="0x0" length="0x10000" map="01"/>
+            <part crc="5ea75033" name="a-36.36.6a" offset="0x0" length="0x8000" map="01"/>
+            <part crc="d3cbd09e" name="a-37.37.4c" offset="0x0" length="0x10000" map="10"/>
+            <part crc="908d9e98" name="a-38.38.5c" offset="0x0" length="0x10000" map="10"/>
+            <part crc="4d0606cb" name="a-39.39.6c" offset="0x0" length="0x8000" map="10"/>
+        </interleave>
+        <part crc="a3212da3" name="a-2.2.6b"/>
+        <part crc="707d5f67" name="a-1.1.6a"/>
+        <part crc="e2574554" name="a-5.5.8a"/>
+        <part crc="af7ae326" name="a-4.4.7a"/>
+        <part crc="59416e03" name="a-3.3.6e" offset="0x4000" length="0x4000"/>
+        <part crc="365c87bf" name="k-8.58.4m"/>
+        <part crc="2559af76" name="a-46.46.1l"/>
+        <part crc="0a14421a" name="k-9.59.5m"/>
+        <part crc="e97f19fa" name="a-47.47.1m"/>
+        <part crc="96e34f7d" name="k-10.60.6m"/>
+        <part crc="bd5700b4" name="a-45.45.1k"/>
+        <part crc="22746035" name="k-11.61.7m"/>
+        <part repeat="0x10000">00</part>
+        <part crc="643660c0" name="k-12.62.4r"/>
+        <part crc="63f7f181" name="a-49.49.1q"/>
+        <part crc="e8e113b1" name="k-13.63.5r"/>
+        <part crc="8da0a11c" name="a-48.48.1p"/>
+        <part crc="5990fda8" name="k-14.64.6r"/>
+        <part crc="29ef5174" name="a-50.50.1r"/>
+        <part crc="301b4bcc" name="k-15.65.7r"/>
+        <part crc="7c90a53e" name="k-5.55.4g"/>
+        <part crc="0cfe888c" name="a-43.43.1h"/>
+        <part crc="b5263e4b" name="k-2.52.4e"/>
+        <part crc="d401b93e" name="a-42.42.1g"/>
+        <part crc="91f77551" name="k-6.56.5g"/>
+        <part crc="90c0115c" name="a-41.41.1f"/>
+        <part crc="c9dae6b9" name="k-3.53.5e"/>
+        <part crc="c4e6a3b1" name="a-40.40.1e"/>
+        <part crc="2063e23c" name="a-7.7.1b"/>
+        <part crc="00af40c4" name="a-8.8.1c"/>
+        <part crc="92b791d8" name="a-9.9.1d"/>
+        <part crc="f4a8e86b" name="a-10.10.1de"/>
+        <part crc="b2af5bfd" name="a-11.11.1ef"/>
+        <part crc="a50bf0b9" name="a-12.12.1f"/>
+        <part crc="e7d297e3" name="a-13.13.1g"/>
+        <part crc="02c037a9" name="a-14.14.1gh"/>
+        <part crc="222dbc94" name="a-15.15.1h"/>
+        <part crc="7c6481e0" name="a-16.16.1j"/>
+        <part crc="6c19b324" name="a-17.17.1jk"/>
+        <part crc="38f6e7d8" name="a-18.18.1kl"/>
+        <part crc="6e521aea" name="a-19.19.1l"/>
+        <part repeat="0x10000">00</part>
+        <part crc="ee694c18" name="a-21.21.3f"/>
+        <part crc="2dc438a8" name="a-22.22.4f"/>
+        <part crc="cc6cd84a" name="a-25.25.3h"/>
+        <part crc="be2eaac7" name="a-26.26.4h"/>
+        <part crc="7d90034d" name="a-29.29.3k"/>
+        <part crc="48ea345f" name="a-30.30.4k"/>
+        <part crc="b9563911" name="a-32.32.3l"/>
+        <part crc="61a9d0ea" name="a-33.33.4l"/>
+        <part crc="a21e27ff" name="a-24.24.6f"/>
+        <part crc="e77e3d75" name="a-23.23.5f"/>
+        <part crc="f08c974e" name="a-28.28.6h"/>
+        <part crc="263f93b0" name="a-27.27.5h"/>
+        <part crc="eb8db0bf" name="a-31.31.6k"/>
+        <part crc="23d09d3d" name="k-7.57.7g"/>
+        <part crc="ea16df6c" name="k-4.54.7e"/>
+        <part crc="72df2bd9" name="k-17.67.10r"/>
+        <part crc="3e99d3d5" name="k-16.66.10m"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 60 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 0E 72 00 9C 00 12
+            00 00 40 12 00 08 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="164"></nvram>
+
+    <remark>Street Fighter (Japan, Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Bouncing Balls</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Bouncing Balls</series>
+    <year>1991</year>
+    <manufacturer>Comad</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>bballs</setname>
+    <parent>bballs</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="P1 Open/Close Gate,P1 Zap,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="CF,FD">
+        <dip name="Coinage" bits="0,2" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C" values="0,1,2,3,7,6,5,4"/>
+        <dip name="Difficulty" bits="3" ids="Easy,Hard" values="1,0"/>
+        <dip name="Music (In-game)" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Music (Attract Mode)" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="6,7" ids="1,2,3,4" values="3,2,1,0"/>
+        <dip name="Zaps" bits="8" ids="1,2" values="1,0"/>
+        <dip name="Display Next Ball" bits="9" ids="No,Yes" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="14,15" ids="Off,Inputs/Outputs,Graphics" values="3,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 01 00 00 FF FF FF CF FD FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 05 06 00 00 0C 0B 0A 09
+            0D 0E 00 00 13 14 00 00 00 16 11 12 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 00 80 00 FF FF FF
+            01 00 00 FF FF FF 04 00 00 04 80 00 FF FF FF 08
+            80 00 0C 80 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bballs.zip">
+        <part crc="1ef78175" name="bb13.n4"/>
+        <part crc="4b37b853" name="mc68705r3.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="ec80ae36" name="bb_prom.e9"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="4501c245" name="bb12.m17" offset="0x0" length="0x10000" map="01"/>
+            <part crc="55e45b60" name="bb11.l17" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="b62dbcb8" name="bb1.g20"/>
+        <part crc="a352d53b" name="bb7.h2"/>
+        <part crc="78d185ac" name="bb9.j2"/>
+        <part crc="0cada9ce" name="bb6.h1"/>
+        <part crc="d55fe7c1" name="bb8.j1"/>
+        <part crc="b77de5f8" name="bb4.d1"/>
+        <part crc="ffffccbf" name="bb5.d2"/>
+        <part crc="a5b13236" name="bb2.b1"/>
+        <part crc="e35b383d" name="bb3.b2"/>
+        <part crc="d06498f9" name="bb10.l6"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 24 90 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 06 88 00 31 90 90
+            00 00 06 87 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="50"></nvram>
+
+    <remark>Bouncing Balls (Comad)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

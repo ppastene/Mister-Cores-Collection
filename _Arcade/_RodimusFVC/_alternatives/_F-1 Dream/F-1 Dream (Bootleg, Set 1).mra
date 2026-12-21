@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>F-1 Dream (Bootleg, Set 1)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>F-1 Dream</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Racing</category>
+
+    <setname>f1dreamb</setname>
+    <parent>f1dream</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Capcom68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,BB">
+        <dip name="Coin B" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin A" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/6C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Cabinet" bits="10" ids="Upright,Cocktail"/>
+        <dip name="F1 Up Point" bits="11,12" ids="12,16,18,20" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="13" ids="Normal,Difficult" values="1,0"/>
+        <dip name="Version" bits="14" ids="World,Japan"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF FF FF BB FF FF FF 80 80 80 00
+            01 80 80 80 04 03 02 01 05 06 00 00 0C 0B 0A 09
+            0D 0E 00 00 13 14 00 00 00 16 11 12 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 00 00 FF FF FF FF FF FF
+            01 00 00 FF FF FF 06 00 00 06 80 00 FF FF FF 0C
+            80 00 10 80 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="f1dreamb.zip|f1dream.zip">
+        <part crc="4b9a7524" name="12k_04.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="ec80ae36" name="09e_tr.bin"/>
+        <part repeat="0xFF00">00</part>
+        <interleave input="8" output="16">
+            <part crc="903febad" name="f1d_04.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="98973c4c" name="f1d_02.bin" offset="0x0" length="0x10000" map="01"/>
+            <part crc="666fa2a7" name="f1d_05.bin" offset="0x0" length="0x10000" map="10"/>
+            <part crc="3d21c78a" name="f1d_03.bin" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="361caf00" name="10d_01.bin"/>
+        <part crc="bc13e43c" name="03f_12.bin"/>
+        <part crc="f7617ad9" name="01f_10.bin"/>
+        <part crc="e33cd438" name="03h_14.bin"/>
+        <part crc="4aa49cd7" name="02f_11.bin"/>
+        <part crc="ca622155" name="17f_09.bin"/>
+        <part crc="2a63961e" name="02h_13.bin"/>
+        <part crc="aa9a1233" name="02d_07.bin"/>
+        <part crc="811f2e22" name="03d_08.bin"/>
+        <part crc="cdd119fd" name="02b_05.bin"/>
+        <part crc="5e54e391" name="03b_06.bin"/>
+        <part crc="978758b7" name="07l_15.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            03 BF C4 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 31 32 00 60 59 01
+            00 00 32 E9 00 5F 01 34
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="191"></nvram>
+
+    <remark>F-1 Dream (Bootleg, Set 1)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
