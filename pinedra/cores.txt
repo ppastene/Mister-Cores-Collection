@@ -7,6 +7,10 @@
 # names it), the daemon starts nothing; their core names are his shortcuts' setnames.
 # A fourth field: the game's own core file, below /media/fat without .rbf (a game on Pinedra GPU's core with the
 # OpenGL ES 2 profile, pinedra/config/Pinedra ES2): its shortcuts load that core, and no GPU clock trial runs on it.
+# The Pinedra SPEC VR2 core is such a core too, shared by its games in a folder of its own (pinedra/vr2core,
+# shared.txt).
+# Not a game: the SPEC VR2 core's own adjust program (its picture's width on a CRT), which Pinedra Collection's
+# Settings start on that core. It has no shortcut in MiSTer's menu.
 Pinedra Collection|config|run
 p_Doom|doom|run
 p_Doom II|doom|doom2
@@ -37,3 +41,5 @@ p_Tyrian|tyrian|run
 p_Voodoo Lights|voodoo-lights|run
 p_Homeworld|homeworld|run
 p_MDK|mdk|run
+p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
+p_SPEC VR2 picture|vr2core|adjust|pinedra/vr2core/Pinedra SPEC VR2

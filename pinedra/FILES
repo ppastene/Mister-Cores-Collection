@@ -127,6 +127,10 @@ pinedra/config/lha
 pinedra/config/pinedra-config
 pinedra/config/run.sh
 pinedra/cores.txt
+pinedra/crazytaxi/VERSION
+pinedra/crazytaxi/prepare.sh
+pinedra/crazytaxi/run.sh
+pinedra/crazytaxi/source.txt
 pinedra/cvs2/VERSION
 pinedra/cvs2/source.txt
 pinedra/doom/LICENSE-prboom-plus.txt
@@ -496,3 +500,6 @@ pinedra/underdefeat/source.txt
 pinedra/voodoo-lights/VERSION
 pinedra/voodoo-lights/run.sh
 pinedra/voodoo-lights/voodoo-lights
+pinedra/vr2core/Pinedra SPEC VR2.rbf
+pinedra/vr2core/adjust.py
+pinedra/vr2core/adjust.sh

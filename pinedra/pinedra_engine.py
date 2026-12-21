@@ -10,12 +10,27 @@ default, only once the game's demo data is installed or downloaded, or its full 
                                      database (the drop-in's db_url), each file checked (the
                                      manifest's SHA-256, the database's MD5 and size) and put in
                                      place, a file the player keeps (overwrite false, KEEP) left
+                                     A game whose program is its own repository's release (the folder's
+                                     source.txt, a line a package: "URL SHA256 SIZE unpack" and a folder of
+                                     DIR where it has several) gets it then: downloaded, checked and
+                                     unpacked into pinedra/DIR, plain files alone, and pinedra/DIR/pinned.txt
+                                     written last (the packages' SHA-256, then the files they gave), which
+                                     Pinedra Collection reads
+                                     Last, the folder's own prepare.sh where it has one: what the game's
+                                     program reads, made from the player's files (a game that draws through
+                                     a core that shows nothing before its first frame)
+    pinedra_engine.py prepare DIR [WHAT]
+                                     that last step alone, for a game whose program is there: Pinedra
+                                     Collection runs it after it has installed more of the game's files,
+                                     and before a Launch of a version whose files are not made yet, which
+                                     it names (WHAT is prepare.sh's own argument)
     pinedra_engine.py instruments    the MIDI instruments (EAWPats, below) when a game with MIDI music
                                      is installed (the package's pinedra/timidity is there) and they
                                      are not: Pinedra Collection runs it, in sight, the first time a
                                      game with MIDI music is played or a MIDI tune in its Music Player
-    pinedra_engine.py filter DIR ... update_all's filter for Pinedra's database in its drop-in
-                                     (downloader_pinedra_gpu.ini): "pinedra" (every file that is no
+    pinedra_engine.py filter DIR ... update_all's filter for Pinedra's database, in the file that names
+                                     the database (downloader_pinedra_gpu.ini, or where the player put
+                                     its section: db_home): "pinedra" (every file that is no
                                      game's: the release's database tags them so) and the game folders named,
                                      so that update_all keeps those games' files and no other's
 
@@ -30,6 +45,7 @@ import json
 import os
 import shutil
 import ssl
+import subprocess
 import sys
 import tarfile
 import urllib.request
@@ -37,7 +53,6 @@ import zipfile
 
 FAT = os.environ.get("PND_FAT", "/media/fat")
 PND = os.path.join(FAT, "pinedra")
-DROPIN = os.path.join(FAT, "downloader_pinedra_gpu.ini")
 # the certificate list: update_all's (its downloader keeps it current), else the one Pinedra ships
 # (pinedra/cacert.pem: the MiSTer's Linux has none of its own, so a card where update_all never ran
 # could not check any host)
@@ -94,23 +109,52 @@ def fetch(url, timeout=60):
         return r.read()
 
 
+def db_files():
+    """The ini files MiSTer's Downloader takes its databases from, in its own order (its
+    docs/drop-in-databases.md): downloader.ini, the files of the folder downloader/ beside it, then the files
+    downloader_*.ini, each lot by name. Hidden files are not read."""
+    out = [os.path.join(FAT, "downloader.ini")]
+    for folder, head in ((os.path.join(FAT, "downloader"), ""), (FAT, "downloader_")):
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            continue
+        out += sorted(os.path.join(folder, n) for n in names
+                      if n.startswith(head) and n.endswith(".ini") and not n.startswith("."))
+    return [f for f in out if os.path.isfile(f)]
+
+
+def db_home():
+    """(file, address) of Pinedra's database as the Downloader has it: the first of its ini files with a section
+    [pinedra_gpu], which is the one it uses when the section is there twice. The file Pinedra gives out is
+    downloader_pinedra_gpu.ini, but a player may have put the section into downloader.ini, or the file into the
+    folder downloader/ or under another name: update_all then updates the card all the same, and until 0.46.2
+    this program found no database there, so that a game's files came from an old offline package or not at
+    all. (None, None) without the section; the address is None for a section that names none."""
+    for f in db_files():
+        try:
+            lines = open(f, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError:
+            continue
+        sect, found, url = None, False, None
+        for line in lines:
+            t = line.strip()
+            if t.startswith("[") and t.endswith("]"):
+                if found:
+                    break                       # the section there twice in a file: its first
+                sect = t[1:-1].strip().lower()
+                found = sect == SECTION
+            elif found and "=" in t and not t.startswith((";", "#")):
+                k, v = t.split("=", 1)
+                if k.strip().lower() == "db_url" and url is None:
+                    url = v.strip()
+        if found:
+            return f, url or None
+    return None, None
+
+
 def db_url():
-    u = os.environ.get("PND_DB_URL")
-    if u:
-        return u
-    try:
-        sect = None
-        for line in open(DROPIN, encoding="utf-8", errors="replace"):
-            s = line.strip()
-            if s.startswith("[") and s.endswith("]"):
-                sect = s[1:-1].strip().lower()
-            elif sect == SECTION and "=" in s:
-                k, v = s.split("=", 1)
-                if k.strip().lower() == "db_url":
-                    return v.strip()
-    except OSError:
-        pass
-    return None
+    return os.environ.get("PND_DB_URL") or db_home()[1]
 
 
 def place(rel, data, keep):
@@ -176,6 +220,11 @@ def from_package(d, pkg):
             keep = set(t.extractfile(members["pinedra/KEEP"]).read().decode().split())
         # in the archive's order: a compressed archive is read forward once
         mine = sorted((p for p in members if p.startswith(prefix)), key=lambda p: members[p].offset)
+        if not mine and rel != installed_release():
+            # an offline install from before this game, on a card that update_all's files name no database on
+            fail("this card's offline package (%s) is from before this game, and no downloader ini names "
+                 "Pinedra's database. Put downloader_pinedra_gpu.ini into the card's top folder, then try again"
+                 % (rel or "no release named"))
         if not mine:
             fail("the kept package has no files of %s" % d)
         total = sum(members[p].size for p in mine)
@@ -315,63 +364,234 @@ def instruments():
     return True
 
 
+def pinned(d):
+    """A game whose program is its own repository's release: pinedra/DIR/source.txt says where, a line a package,
+    "URL SHA256 SIZE unpack" and, where the game has several, the folder of DIR that package goes into. Each
+    package (a .tar.gz, its files at its top) is downloaded, checked and unpacked: plain files alone, none over a
+    file of the folder that is the release's own (pinedra/FILES's, and the three every such folder has).
+    pinedra/DIR/pinned.txt is written last: the packages' SHA-256 with a '+' between them, then each file they
+    gave. With a pinned.txt that names these packages and its files there nothing is done; the files of a package
+    before that the new ones lack are removed. An unpacking that was cut short left no list, or the list before:
+    the next run writes every file again."""
+    base = os.path.join(PND, d)
+    try:
+        lines = open(os.path.join(base, "source.txt"), encoding="utf-8", errors="replace").read().splitlines()
+    except OSError:
+        return
+    pins = []
+    for line in lines:
+        v = line.split()
+        if len(v) not in (4, 5) or v[3] != "unpack":
+            continue
+        sub = v[4] if len(v) == 5 else ""
+        if sub and not sub.replace("-", "").replace("_", "").isalnum():
+            fail("%s/source.txt names a folder that is not one: %r" % (d, sub))
+        try:
+            pins.append((v[0], v[1].lower(), int(v[2]), sub))
+        except ValueError:
+            fail("%s/source.txt does not name the program's size" % d)
+    if not pins:
+        return
+    ident = "+".join(p[1] for p in pins)
+    # the release's own files of the folder, which no package's file of the same name replaces
+    own = {"run.sh", "VERSION", "source.txt"}
+    try:
+        for line in open(os.path.join(PND, "FILES"), encoding="utf-8", errors="replace"):
+            if line.startswith("pinedra/%s/" % d):
+                own.add(line.strip()[len("pinedra/%s/" % d):])
+    except OSError:
+        pass
+    note = os.path.join(base, "pinned.txt")
+    try:
+        old = [l for l in open(note, encoding="utf-8").read().split("\n") if l]
+    except OSError:
+        old = []
+    if old and old[0] == ident and all(os.path.isfile(os.path.join(base, f)) for f in old[1:]):
+        return
+    total, done, names = sum(p[2] for p in pins), 0, []
+    say("phase", 3)                             # for Pinedra Collection's window: the program from its repository
+    say("files", 0, len(pins), 0, total)
+    # onto the card as it comes, not into memory (a program is tens of megabytes), and unpacked from there
+    tmp = os.path.join(base, "pinned.download")
+    for k, (url, sha, size, sub) in enumerate(pins):
+        h, got, said = hashlib.sha256(), 0, 0
+        try:
+            r = open(url[7:], "rb") if url.startswith("file://") else urllib.request.urlopen(url, timeout=60,
+                                                                                           context=context())
+            with r, open(tmp, "wb") as f:
+                while True:
+                    b = r.read(1 << 16)
+                    if not b:
+                        break
+                    f.write(b)
+                    h.update(b)
+                    got += len(b)
+                    if got > size:
+                        break                   # more than the release names: not it, and not written to its end
+                    if got - said >= 1 << 20:
+                        said = got
+                        say("files", k, len(pins), done + min(got, size), total)
+        except Exception as e:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+            fail("the game's program could not be downloaded, is the MiSTer online? (%s)" % e)
+        if got != size or h.hexdigest() != sha:
+            os.remove(tmp)
+            fail("the game's program as downloaded is not the one this release names")
+        had = len(names)
+        try:
+            with tarfile.open(tmp, mode="r:gz") as t:
+                for m in t:
+                    rel = m.name[2:] if m.name.startswith("./") else m.name
+                    if not m.isfile() or not rel or rel.startswith("/") or ".." in rel.split("/"):
+                        continue
+                    rel = sub + "/" + rel if sub else rel
+                    if rel in own or rel in ("pinned.txt", "pinned.download"):
+                        continue                # the release's own file of that name stays
+                    dst = os.path.join(base, rel)
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with t.extractfile(m) as i, open(dst + ".new", "wb") as o:
+                        shutil.copyfileobj(i, o, 1 << 20)
+                    os.chmod(dst + ".new", 0o755)
+                    if os.path.exists(dst):     # (a rename over a file leaks space on exFAT: place())
+                        os.remove(dst)
+                    os.rename(dst + ".new", dst)
+                    names.append(rel)
+        except (tarfile.TarError, OSError, EOFError) as e:
+            os.remove(tmp)
+            fail("the game's program could not be unpacked (%s)" % e)
+        os.remove(tmp)
+        if len(names) == had:
+            fail("the game's program as downloaded holds no file")
+        done += size
+        say("files", k + 1, len(pins), done, total)
+    for f in old[1:]:
+        if f not in names and ".." not in f.split("/") and not f.startswith("/"):
+            try:
+                os.remove(os.path.join(base, f))
+            except OSError:
+                pass
+    with open(note + ".new", "w", encoding="utf-8") as f:
+        f.write("\n".join([ident] + names) + "\n")
+    if os.path.exists(note):
+        os.remove(note)
+    os.rename(note + ".new", note)
+
+
+def prepare(d, what=None):
+    """A game folder's own step once the game's files and its program are there: pinedra/DIR/prepare.sh, where the
+    folder has one. It makes what the program reads from the player's files, which would otherwise be the game's
+    first start's work, before any picture. Its first line is "expect N", the lines to come, and each line after
+    it counts as a step of the progress; when it ends with a status that is not 0, its last line is why. `what` is
+    the script's own argument: the one version of the game to make the files of, where it has more than one."""
+    hook = os.path.join(PND, d, "prepare.sh")
+    if not os.path.exists(hook):
+        return
+    p = subprocess.Popen(["sh", hook] + ([what] if what else []), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, universal_newlines=True)
+    expect, seen, last = 0, 0, ""
+    for line in p.stdout:
+        line = line.rstrip()
+        if line.startswith("expect "):
+            try:
+                expect = int(line.split()[1])
+            except (IndexError, ValueError):
+                expect = 0
+            if expect:
+                say("phase", 4)                 # the game's files are made
+                say("files", 0, expect, 0, expect)
+            continue
+        if not line:
+            continue
+        seen, last = seen + 1, line
+        if expect:
+            say("files", min(seen, expect), expect, min(seen, expect), expect)
+    if p.wait() != 0:
+        fail(last or "the game's files could not be made")
+
+
 def install(d):
     if not d or "/" in d or d.startswith("."):
         fail("not a game folder: %r" % d)
     pkg = os.path.join(PND, "package.tar.gz")
     if not (os.path.exists(pkg) and from_package(d, pkg)):
         from_database(d)
+    pinned(d)
+    prepare(d)
     say("ok")
 
 
 def write_filter(dirs):
-    """the drop-in's [pinedra_gpu] with the filter line, its other lines as they were; nothing without
-    the drop-in (an offline install, a card set up by hand)"""
-    try:
-        lines = open(DROPIN, encoding="utf-8", errors="replace").read().splitlines()
-    except OSError:
+    """Pinedra's database section with the filter line, its other lines as they were, in the file the Downloader
+    takes the section from (db_home). The other lines of that file, which may be the player's downloader.ini, stay
+    byte for byte: each line keeps its own ending. Nothing without the section (an offline install, a card set up
+    by hand)."""
+    home = db_home()[0]
+    if not home:
         say("ok")
         return
+    with open(home, "rb") as f:
+        raw = f.read()
+    lines = raw.decode("utf-8", "surrogateescape").splitlines(keepends=True)
+    eol = "\r\n" if raw.count(b"\r\n") * 2 > raw.count(b"\n") else "\n"
     terms = "pinedra " + " ".join(sorted(set(tag(x) for x in dirs)))
     want = "filter = " + terms.strip()
-    out, sect, done = [], None, False
+    out, sect, done, first = [], None, False, True
+
+    def put():
+        # after the section's last line that is not empty, so that the gap before the next section stays
+        k = len(out)
+        while k > 0 and not out[k - 1].strip():
+            k -= 1
+        if k > 0 and not out[k - 1].endswith(("\n", "\r")):
+            out[k - 1] += eol
+        out.insert(k, want + eol)
+
     for line in lines:
-        s = line.strip()
-        if s.startswith("[") and s.endswith("]"):
-            if sect == SECTION and not done:
-                out.append(want)
+        t = line.strip()
+        if t.startswith("[") and t.endswith("]"):
+            if sect == SECTION and first and not done:
+                put()
                 done = True
-            sect = s[1:-1].strip().lower()
-        elif sect == SECTION and "=" in s and s.split("=", 1)[0].strip().lower() == "filter":
+            if sect == SECTION:
+                first = False                   # the section there again: the Downloader does not read that one
+            sect = t[1:-1].strip().lower()
+        elif sect == SECTION and first and "=" in t and t.split("=", 1)[0].strip().lower() == "filter":
             if not done:
-                out.append(want)
+                out.append(want + (line[len(line.rstrip("\r\n")):] or eol))
                 done = True
             continue
         out.append(line)
-    if sect == SECTION and not done:
-        out.append(want)
+    if sect == SECTION and first and not done:
+        put()
         done = True
     if not done:
         say("ok")
         return
-    text = "\n".join(out) + "\n"
-    try:
-        if open(DROPIN, encoding="utf-8", errors="replace").read() == text:
-            say("ok")
-            return
-    except OSError:
-        pass
-    tmp = DROPIN + ".new"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write(text)
-    os.remove(DROPIN)
-    os.rename(tmp, DROPIN)
+    data = "".join(out).encode("utf-8", "surrogateescape")
+    if data == raw:
+        say("ok")
+        return
+    tmp = home + ".new"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.remove(home)
+    os.rename(tmp, home)
     say("ok")
 
 
 def main():
     if len(sys.argv) >= 3 and sys.argv[1] == "install":
         install(sys.argv[2])
+    elif len(sys.argv) in (3, 4) and sys.argv[1] == "prepare":
+        d = sys.argv[2]
+        if not d or "/" in d or d.startswith("."):
+            fail("not a game folder: %r" % d)
+        what = sys.argv[3] if len(sys.argv) == 4 else None
+        if what is not None and not (what.isalnum() and what.isascii()):
+            fail("not a version's name: %r" % what)
+        prepare(d, what)
+        say("ok")
     elif len(sys.argv) == 2 and sys.argv[1] == "instruments":
         instruments()
         say("ok")

@@ -3,6 +3,41 @@ after an update and on its About page (ports/config/README.md, "What's new"). A 
 an ISO date and nothing else starts a release's entry, the newest first; the line right below it
 is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
 
+2026-12-21
+Crazy Taxi: a disc image's tracks come along
+
+- If you put a Dreamcast disc image's files straight into the install folder, Pinedra Collection took the .gdi but left its track files behind when they are named track01.bin, track02.raw and track03.bin, as most images have them. Crazy Taxi then dropped back to Pinedra Collection, or said that track03.bin is not there. Now the tracks come along, whatever they are called.
+- If this happened to you, leave the track files in the install folder, or put them back there. Crazy Taxi's Settings then show Game files with Install now, and Launch offers them too when the Dreamcast version is the one chosen.
+- The same fix holds for Marvel vs. Capcom 2 and Capcom vs. SNK 2 from a disc image.
+- Thanks to Random Hajile, fabrisco and Steven C for the reports.
+
+2026-12-21
+Crazy Taxi: when it doesn't start or install
+
+- If Crazy Taxi can't start, Pinedra Collection now tells you why. Until now the game dropped back to Pinedra Collection without a message. That happened when the game's files could not be prepared, for example on a full SD card or with files of another revision.
+- Launch now prepares the game's files first when that is still to do, with its progress on the screen. If that fails, you see the reason there.
+- Installing Crazy Taxi failed with "the kept package has no files of crazytaxi" on some cards that were set up with the offline installer and are updated by update_all. Pinedra Collection now finds Pinedra's database wherever update_all reads it, for example in downloader.ini. On such cards, update_all now also keeps the programs of your installed games up to date.
+- A bug report now says where your card gets its updates from.
+- Thanks to Dazzer69, Steven C and fabrisco for the reports.
+
+2026-12-20
+Crazy Taxi
+
+- Crazy Taxi: Sega's arcade game of 1999 and its Dreamcast version of 2000 join Pinedra Collection, in one entry. They are not emulated. Each is the game's own program running natively on the MiSTer's processor, and a new core, Pinedra SPEC VR2, draws for it as the original graphics chip did.
+- You need your own files. The arcade game needs MAME's crzytaxi.zip and naomi.zip, both. The Dreamcast game needs the image of your own European disc, as a .gdi or a .cue with its track files, with Crazy Taxi in its name. Either one is enough. Put them into the install folder and use Install game files. With both installed, Version on the game's page chooses which one starts.
+- The programs are downloaded when you install the game, so the MiSTer has to be online then. Right after that, Pinedra Collection prepares the game's files, which takes up to a minute.
+- Both run at full speed with the Processor clock at 1000 MHz (Settings, General). To leave, open the OSD and choose Quit to Pinedra Collection.
+- The SPEC VR2 core has its own setting for the picture's width on a 15 kHz CRT. CRT visible area doesn't apply to its games, which fill the whole picture. You find it under Settings, Display, as CRT picture width (SPEC VR2), once Crazy Taxi is installed. It loads the core with a test picture, where left and right make the picture narrower or wider. A keeps the width and B leaves it as it was.
+- The SPEC VR2 core's clock is in Settings, General, as GPU clock (SPEC VR2), once Crazy Taxi is installed. 133 MHz is the clock the core is made to run at. Choose a lower one if a game freezes or shows wrong pixels.
+- Other versions on a game's page now says which files a missing version needs, for Crazy Taxi, Marvel vs. Capcom 2 and Capcom vs. SNK 2, and Launch then starts the version you just installed.
+- The 125 MHz test now also runs when the first game you start is Marvel vs. Capcom 2, Capcom vs. SNK 2, Ikaruga or Under Defeat. Until now these four skipped it.
+
+2026-12-20
+Themes
+
+- Pinedra Collection has themes now.
+- Homeworld from an original CD needs the game's Update.big as well as the three files named so far. The install window and the guide now say so. Thanks to S B for the report.
+
 2026-12-19
 MDK
 

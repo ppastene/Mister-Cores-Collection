@@ -1,10 +1,11 @@
-release 20261219
+release 20261221b
 core 1.6.3
-driver 0.5.82
-config 0.42.1
-collection v20261219 dae7a4c9d286
+driver 0.5.83
+config 0.46.3
+collection v20261221b 3b09c27709bd
 abuse 0.1.0
 cavestory 0.1.2
+crazytaxi 0.1.0
 cvs2 0.7
 doom 0.3.4
 duke3d 0.2.4
@@ -22,3 +23,4 @@ super-geometry-dust 20261128
 tyrian 0.1.0
 underdefeat 0.2.2
 voodoo-lights 0.1.0
+vr2core 0.2.0

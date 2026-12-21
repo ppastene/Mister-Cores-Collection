@@ -27,7 +27,9 @@ tail_of() { [ -f "$1" ] && { section "$1 (its last $2 lines)"; tail -n "$2" "$1"
     # core has nothing behind the bridge could stall the bus
     if [ "$core" = Pinedra ] || grep -q "^$core|" "$PND/cores.txt" 2> /dev/null; then
         dm=$(command -v devmem || echo /usr/sbin/devmem)
-        echo "Core identity: $("$dm" 0x31000010 32 2> /dev/null), interface version $("$dm" 0x31000014 32 2> /dev/null)"
+        # the tag and the level (the core's driver's), and the word a core writes its interface level into
+        # (pinedrad.sh, core_interface): upper half, lower half
+        echo "Core identity: $("$dm" 0x31000010 32 2> /dev/null), level $("$dm" 0x31000014 32 2> /dev/null), interface word $("$dm" 0x310000C4 32 2> /dev/null) $("$dm" 0x310000C0 32 2> /dev/null)"
     fi
     for x in "$PND/lib/libGL.so.1" "$PND/lib/libSDL2-2.0.so.0" "$PND/config/pinedra-config" "$FAT/MiSTer"; do
         [ -f "$x" ] && echo "$(md5sum < "$x" | cut -c1-32)  $(date -r "$x" '+%Y-%m-%d %H:%M')  ${x#"$FAT"/}"
@@ -45,6 +47,26 @@ tail_of() { [ -f "$1" ] && { section "$1 (its last $2 lines)"; tail -n "$2" "$1"
         echo "$d: Pinedra names $(head -n 1 "$PND/$d/VERSION" 2> /dev/null || echo '?'), set up $(head -n 1 "$g/VERSION" 2> /dev/null || echo 'none')," \
              "MANIFEST $([ -f "$g/MANIFEST" ] && echo yes || echo no), MiSTer_$up $([ -f "$FAT/MiSTer_$up" ] && echo yes || echo no)"
     done
+
+    # Where the card's updates come from: the ini files of MiSTer's Downloader that name Pinedra's database (the
+    # first one in its order is the one it uses, pinedra_engine.py's db_home) with that section's lines, and the
+    # package an offline install kept. A game's files come from one of the two (pinedra_engine.py install)
+    section "update_all: Pinedra's database, and the offline package"
+    n=0
+    for i in "$FAT/downloader.ini" "$FAT"/downloader/*.ini "$FAT"/downloader_*.ini; do
+        [ -f "$i" ] || continue
+        case "${i##*/}" in .*) continue ;; esac
+        grep -qi '^[[:space:]]*\[pinedra_gpu\]' "$i" || continue
+        n=$((n + 1))
+        echo "${i#"$FAT"/}:"
+        tr -d '\r' < "$i" | awk 'tolower($0) ~ /^[ \t]*\[pinedra_gpu\]/ { on = 1; next } /^[ \t]*\[/ { on = 0 } on && NF { print "  " $0 }'
+    done
+    [ "$n" -gt 0 ] || echo "no ini file names Pinedra's database: update_all does not update this card"
+    if [ -f "$PND/package.tar.gz" ]; then
+        echo "offline package: $(wc -c < "$PND/package.tar.gz") bytes, $(date -r "$PND/package.tar.gz" '+%Y-%m-%d %H:%M')"
+    else
+        echo "offline package: none"
+    fi
 
     # The main program that runs now, and what could make it another one for a core: a main= line
     # in a section of an ini file that applies to the core (its name, a prefix with *, a + line).
@@ -135,6 +157,8 @@ tail_of() { [ -f "$1" ] && { section "$1 (its last $2 lines)"; tail -n "$2" "$1"
     fi
 
     tail_of /tmp/pinedra_launch.log 300
+    # the log's end at the last start that failed on a core of its own (the daemon's failed_keep)
+    tail_of /tmp/pinedra_failed.log 40
     tail_of /tmp/pinedrad.log 80
     tail_of "$PND/install.log" 60
 
