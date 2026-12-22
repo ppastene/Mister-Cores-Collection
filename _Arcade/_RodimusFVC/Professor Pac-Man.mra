@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Professor Pac-Man</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Professor Pac-Man</series>
+    <year>1983</year>
+    <manufacturer>Dave Nutting Associates / Bally Midway</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>profpac</setname>
+    <parent>profpac</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallyAstrocade</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="3F,03">
+        <dip name="Service Mode" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Reset on powerup" bits="9" ids="No,Yes" values="1,0"/>
+        <dip name="Halt on error" bits="10" ids="No,Yes" values="1,0"/>
+        <dip name="Beep" bits="11" ids="No,Yes" values="1,0"/>
+        <dip name="ROM's Used" bits="12" ids="8K & 16K ROM's,32K ROM's" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 00 00 00 3F 77 00 03 FF FF 00 80 80 01 80 80
+            11 12 00 15 13 14 00 00 0D 0E 0F 00 05 06 07 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="profpac.zip">
+        <part crc="a244a62d" name="pps1"/>
+        <part crc="8a9a6653" name="pps2"/>
+        <part repeat="0x4000">00</part>
+        <part crc="17a0b418" name="pps9"/>
+        <part repeat="0x16000">00</part>
+        <part repeat="0x4000">FF</part>
+        <part crc="15717fd8" name="pps3"/>
+        <part crc="36540598" name="pps4"/>
+        <part crc="8dc89a59" name="pps5"/>
+        <part crc="5a2186c3" name="pps6"/>
+        <part crc="f9c26aba" name="pps7"/>
+        <part crc="4d201e41" name="pps8"/>
+        <part repeat="0x10000">FF</part>
+        <part crc="dddc2ccc" name="ppq1"/>
+        <part crc="33bbcabe" name="ppq2"/>
+        <part crc="3534d895" name="ppq3"/>
+        <part crc="17e3581d" name="ppq4"/>
+        <part crc="80882a93" name="ppq5"/>
+        <part crc="e5ddaee5" name="ppq6"/>
+        <part crc="c029cd34" name="ppq7"/>
+        <part crc="fb3a1ac9" name="ppq8"/>
+        <part crc="5e944488" name="ppq9"/>
+        <part crc="ed72a81f" name="ppq10"/>
+        <part crc="98295020" name="ppq11"/>
+        <part crc="e01a8dbe" name="ppq12"/>
+        <part crc="87165d4f" name="ppq13"/>
+        <part crc="ecb861de" name="ppq14"/>
+        <part repeat="0x68000">FF</part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Professor Pac-Man (Dave Nutting Associates / Bally Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

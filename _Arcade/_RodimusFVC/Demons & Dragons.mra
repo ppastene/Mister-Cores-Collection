@@ -1,0 +1,73 @@
+<misterromdescription>
+    <name>Demons & Dragons</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Demons & Dragons</series>
+    <year>1982</year>
+    <manufacturer>Dave Nutting Associates / Bally Midway</manufacturer>
+    <category>Shooter</category>
+
+    <setname>demndrgn</setname>
+    <parent>demndrgn</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallyAstrocade</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
+
+    <switches default="FF">
+        <dip name="Service Mode" bits="2" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 00 00 00 FF 00 00 00 FF FF 00 80 80 80 80 80
+            11 12 00 15 13 14 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 81 0A 8A 80 80 80 80 02 02 64 64 C0
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="demndrgn.zip">
+        <part crc="9aeaf79e" name="dd-x1.bin"/>
+        <part crc="0c63b624" name="dd-x2.bin"/>
+        <part repeat="0x4000">00</part>
+        <part crc="3792d632" name="dd-x9.bin"/>
+        <part repeat="0x16000">00</part>
+        <part repeat="0x8000">FF</part>
+        <part crc="e377e831" name="dd-x5.bin"/>
+        <part crc="0fcb46ad" name="dd-x6.bin"/>
+        <part crc="0675e4fa" name="dd-x7.bin"/>
+        <part repeat="0x2000">FF</part>
+        <part crc="4a22c4f9" name="dd-x10.bin"/>
+        <part crc="d3158845" name="dd-x11.bin"/>
+        <part crc="592c1d9a" name="dd-x12.bin"/>
+        <part crc="492d7b7e" name="dd-x13.bin"/>
+        <part crc="7843c818" name="dd-x14.bin"/>
+        <part crc="6e6bc1b6" name="dd-x15.bin"/>
+        <part crc="7a4a343b" name="dd-x16.bin"/>
+        <part repeat="0x2000">FF</part>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2048"></nvram>
+
+    <remark>Demons & Dragons (Prototype) (Dave Nutting Associates / Bally Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

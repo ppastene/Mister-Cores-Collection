@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Wizard Of Wor (With German Language ROM)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Wizard Of Wor</series>
+    <year>1980</year>
+    <manufacturer>Dave Nutting Associates / Midway</manufacturer>
+    <category>Maze / Shooter</category>
+
+    <setname>wowg</setname>
+    <parent>wow</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallyAstrocade</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,E7">
+        <dip name="Service Mode" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8" ids="2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="9,10" ids="2C/1C,1C/1C,1C/3C,1C/5C" values="2,3,1,0"/>
+        <dip name="Lives" bits="12" ids="2 for 1 Credit / 5 for 2 Credits,3 for 1 Credit / 7 for 2 Credits" values="1,0"/>
+        <dip name="Bonus Life" bits="13" ids="After 3rd Level,After 4th Level" values="1,0"/>
+        <dip name="Free Play" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="On only when controls are touched,Always On"/>
+        <dip name="Language" bits="11" ids="English,Foreign (German ROM)" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 00 FF EF 6F E7 FF FF 00 80 80 01 80 80
+            11 12 17 00 15 13 14 00 09 0A 0B 0C 0E 0D 00 00
+            01 02 03 04 06 05 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="wowg.zip|wow.zip|votrsc01.zip">
+        <part crc="c1295786" name="wow.x1"/>
+        <part crc="9be93215" name="wow.x2"/>
+        <part crc="75e5a22e" name="wow.x3"/>
+        <part crc="ef28eb84" name="wow.x4"/>
+        <part crc="16912c2b" name="wow.x5"/>
+        <part crc="35797f82" name="wow.x6"/>
+        <part crc="ce404305" name="wow.x7"/>
+        <part repeat="0x1000">00</part>
+        <part crc="16f84d73" name="german.x11"/>
+        <part crc="528d1c57" name="sc01.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 1D 1A A0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 D0 04 00 14 00 00
+            00 00 D3 04 00 14 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="40"></nvram>
+
+    <remark>Wizard Of Wor (With German Language ROM) (Dave Nutting Associates / Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

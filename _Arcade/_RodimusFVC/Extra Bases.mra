@@ -1,0 +1,57 @@
+<misterromdescription>
+    <name>Extra Bases</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Extra Bases</series>
+    <year>1980</year>
+    <manufacturer>Dave Nutting Associates / Midway</manufacturer>
+    <category>Sports</category>
+
+    <setname>ebases</setname>
+    <parent>ebases</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallyAstrocade</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="07,00">
+        <dip name="Monitor" bits="4" ids="Color,B/W"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail"/>
+        <dip name="2 Players Game" bits="8" ids="1 Credit,2 Credits"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 33 07 00 00 FF FF 80 00 01 80 80 80
+            0D 05 00 00 13 14 00 00 11 12 15 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            11 91 01 81 40 40 40 40 0A 0A 0A 0A 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ebases.zip">
+        <part crc="34422147" name="m761a"/>
+        <part crc="4f28dfd6" name="m761b"/>
+        <part crc="bff6c97e" name="m761c"/>
+        <part crc="5173781a" name="m761d"/>
+    </rom>
+
+    <remark>Extra Bases (Dave Nutting Associates / Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

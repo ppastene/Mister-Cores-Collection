@@ -1,0 +1,69 @@
+<misterromdescription>
+    <name>Gorf (Program 1, With French Language ROM)</name>
+    <region>France</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Gorf</series>
+    <year>1981</year>
+    <manufacturer>Dave Nutting Associates / Midway</manufacturer>
+    <category>Shooter</category>
+
+    <setname>gorfpgm1f</setname>
+    <parent>gorf</parent>
+    <mameversion>0289</mameversion>
+    <rbf>BallyAstrocade</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,E7">
+        <dip name="Service Mode" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Speech" bits="7" ids="Off,On"/>
+        <dip name="Coin A" bits="8" ids="2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="9,10" ids="2C/1C,1C/1C,1C/3C,1C/5C" values="2,3,1,0"/>
+        <dip name="Lives per Credit" bits="12" ids="2,3" values="1,0"/>
+        <dip name="Bonus Life" bits="13" ids="None,Mission 5"/>
+        <dip name="Free Play" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="15" ids="Off,On"/>
+        <dip name="Language" bits="11" ids="English,Foreign (French ROM)" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            05 10 00 00 FF FF 7F E7 FF FF 00 80 80 01 80 80
+            11 12 00 15 13 14 00 00 09 0A 0B 0C 0D 00 00 00
+            01 02 03 04 05 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="gorfpgm1f.zip|gorf.zip|votrsc01.zip">
+        <part crc="97cb4a6a" name="gorf_a.x1"/>
+        <part crc="257236f8" name="gorf_b.x2"/>
+        <part crc="16b0638b" name="gorf_c.x3"/>
+        <part crc="b5e821dc" name="gorf_d.x4"/>
+        <part crc="8e82804b" name="gorf_e.x5"/>
+        <part crc="715fb4d9" name="gorf_f.x6"/>
+        <part crc="8a066456" name="gorf_g.x7"/>
+        <part crc="56d40c7c" name="gorf_h.x8"/>
+        <part crc="759d7f66" name="french_gorf.x11"/>
+        <part crc="528d1c57" name="sc01.bin"/>
+    </rom>
+
+    <remark>Gorf (Program 1, With French Language ROM) (Dave Nutting Associates / Midway)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
