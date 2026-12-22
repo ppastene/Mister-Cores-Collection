@@ -9,7 +9,7 @@
 #   arcade/   the player's own ROM files, crzytaxi.zip and naomi.zip as MAME names them, and what the arcade
 #             program's prepare.py makes from them (prepare.sh): the ROM board's image, the BIOS ROM and the
 #             machine as the BIOS hands it to the game. The game's settings and scores too (eeprom.bin, sram.bin)
-#   dc/       the player's own disc image in disc/ (the European release, a .gdi or a .cue with its tracks) and the
+#   dc/       the player's own disc image in disc/ (the European release: a .chd, a .gdi or a .cue with its tracks) and the
 #             disc's files, which the Dreamcast program's prepare.py takes out of it (prepare.sh). The memory card
 #             is the folder vmu/ there
 # Which version starts: Pinedra Collection's Version row (version=arcade or version=dc in settings/crazytaxi.cfg;
@@ -32,7 +32,7 @@ else
     [ -x "$PKG/arcade/crzytaxi" ] || { echo "run.sh: the arcade game's program is not installed ($PKG/arcade/crzytaxi)"; exit 1; }
 fi
 # The version's files made from the player's, where they are not yet: Pinedra Collection does this right after its
-# install (prepare.sh, with its progress on the screen). Here for a folder filled by hand: up to a minute before the
+# install (prepare.sh, with its progress on the screen). Here for a folder filled by hand: a minute or two before the
 # game appears, and the core shows black meanwhile
 sh "$PKG/prepare.sh" "$V" || exit 1
 [ "$V" != dc ] || mkdir -p "$D/dc/vmu"

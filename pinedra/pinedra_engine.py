@@ -24,6 +24,11 @@ default, only once the game's demo data is installed or downloaded, or its full 
                                      Collection runs it after it has installed more of the game's files,
                                      and before a Launch of a version whose files are not made yet, which
                                      it names (WHAT is prepare.sh's own argument)
+    pinedra_engine.py pinned DIR     the programs of DIR's pins alone (source.txt's "unpack" lines), where
+                                     the ones unpacked are of another pin: Pinedra Collection runs it at
+                                     its start, in sight, after an update of Pinedra's brought a new pin for
+                                     a game that is installed. Nothing where the pins' programs are there
+                                     already
     pinedra_engine.py instruments    the MIDI instruments (EAWPats, below) when a game with MIDI music
                                      is installed (the package's pinedra/timidity is there) and they
                                      are not: Pinedra Collection runs it, in sight, the first time a
@@ -34,7 +39,8 @@ default, only once the game's demo data is installed or downloaded, or its full 
                                      game's: the release's database tags them so) and the game folders named,
                                      so that update_all keeps those games' files and no other's
 
-Progress on stdout, one line each: "files DONE TOTAL BYTES_DONE BYTES_TOTAL"; the end: "ok", or
+Progress on stdout, one line each: "files DONE TOTAL BYTES_DONE BYTES_TOTAL", and before the first of them
+"read BYTES_DONE BYTES_TOTAL" while the package an offline install kept is read through; the end: "ok", or
 "error MESSAGE" and exit status 1. PND_FAT names another top folder (tests), PND_DB_URL another
 database.
 """
@@ -190,35 +196,58 @@ def installed_release():
         return None
 
 
+def folders_of(d, shared):
+    """the paths of the package a game's folder needs: its own, and those of the folders that SHARED (its text) names
+    it for ("FOLDER GAME ...")"""
+    out = ("pinedra/%s/" % d,)
+    for line in shared.splitlines():
+        w = line.split()
+        if len(w) > 1 and not w[0].startswith("#") and d in w[1:]:
+            out += ("pinedra/%s/" % w[0],)
+    return out
+
+
 def from_package(d, pkg):
     """the game's files from the kept package; False, with nothing placed, when the package is of another
     release than the one installed and update_all's drop-in is there: an offline install that update_all
     has updated since keeps its first package, whose files are that release's and which lacks the games
     added after it, so update_all's database gives them"""
-    with tarfile.open(pkg, "r:gz") as t:
-        members = {m.name.lstrip("./"): m for m in t.getmembers() if m.isfile()}
-        ver = members.get("pinedra/VERSIONS")
-        rel = release_of(t.extractfile(ver).read().decode("utf-8", "replace")) if ver else None
+    meta = {"pinedra/VERSIONS", "pinedra/SHARED", "pinedra/MANIFEST", "pinedra/KEEP"}
+    # the archive read once, in its order (it is compressed, and a second look means all of it again: a minute on
+    # the MiSTer): what the game needs is kept as it comes by, by the folders the installed release's SHARED gives it
+    try:
+        with open(os.path.join(PND, "SHARED"), encoding="utf-8", errors="replace") as f:
+            guess = folders_of(d, f.read())
+    except OSError:
+        guess = folders_of(d, "")
+    members, kept, said, size = {}, {}, 0, os.path.getsize(pkg)
+    with open(pkg, "rb") as raw, tarfile.open(fileobj=raw, mode="r:gz") as t:
+        for m in t:
+            if raw.tell() - said >= 1 << 20:
+                said = raw.tell()
+                say("read", said, size)
+            if not m.isfile():
+                continue
+            p = m.name.lstrip("./")
+            members[p] = m
+            if p in meta or p.startswith(guess):
+                kept[p] = t.extractfile(m).read()
+                if (p == "pinedra/VERSIONS" and db_url()
+                        and release_of(kept[p].decode("utf-8", "replace")) != installed_release()):
+                    return False
+        ver = kept.get("pinedra/VERSIONS")
+        rel = release_of(ver.decode("utf-8", "replace")) if ver else None
         if rel != installed_release() and db_url():
             return False
         # the game's folder, and the folders it shares with others (pinedra/SHARED: "FOLDER GAME ...")
-        prefix = ("pinedra/%s/" % d,)
-        if "pinedra/SHARED" in members:
-            for line in t.extractfile(members["pinedra/SHARED"]).read().decode().splitlines():
-                w = line.split()
-                if len(w) > 1 and not w[0].startswith("#") and d in w[1:]:
-                    prefix += ("pinedra/%s/" % w[0],)
-        man = members.get("pinedra/MANIFEST")
-        if man is None:
+        prefix = folders_of(d, kept.get("pinedra/SHARED", b"").decode())
+        if "pinedra/MANIFEST" not in kept:
             fail("the kept package has no manifest")
         sums = {}
-        for line in t.extractfile(man).read().decode().splitlines():
+        for line in kept["pinedra/MANIFEST"].decode().splitlines():
             if len(line) > 66:
                 sums[line[66:]] = line[:64]
-        keep = set()
-        if "pinedra/KEEP" in members:
-            keep = set(t.extractfile(members["pinedra/KEEP"]).read().decode().split())
-        # in the archive's order: a compressed archive is read forward once
+        keep = set(kept.get("pinedra/KEEP", b"").decode().split())
         mine = sorted((p for p in members if p.startswith(prefix)), key=lambda p: members[p].offset)
         if not mine and rel != installed_release():
             # an offline install from before this game, on a card that update_all's files name no database on
@@ -230,7 +259,7 @@ def from_package(d, pkg):
         total = sum(members[p].size for p in mine)
         done = 0
         for i, p in enumerate(mine):
-            data = t.extractfile(members[p]).read()
+            data = kept.pop(p) if p in kept else t.extractfile(members[p]).read()
             if hashlib.sha256(data).hexdigest() != sums.get(p):
                 fail("%s differs from the package's manifest" % p)
             place(p, data, p in keep)
@@ -372,7 +401,10 @@ def pinned(d):
     pinedra/DIR/pinned.txt is written last: the packages' SHA-256 with a '+' between them, then each file they
     gave. With a pinned.txt that names these packages and its files there nothing is done; the files of a package
     before that the new ones lack are removed. An unpacking that was cut short left no list, or the list before:
-    the next run writes every file again."""
+    the next run writes every file again.
+    One at a time for a folder (/tmp/pinedra_pinned.DIR.lock, held to the end). The daemon waits on the same
+    lock before it starts the folder's game, so that no game starts on programs half unpacked: this program goes
+    on when Pinedra Collection, which started it, has its core taken away."""
     base = os.path.join(PND, d)
     try:
         lines = open(os.path.join(base, "source.txt"), encoding="utf-8", errors="replace").read().splitlines()
@@ -392,6 +424,8 @@ def pinned(d):
             fail("%s/source.txt does not name the program's size" % d)
     if not pins:
         return
+    lock = open("/tmp/pinedra_pinned.%s.lock" % d, "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)            # (let go when the function ends, or the program)
     ident = "+".join(p[1] for p in pins)
     # the release's own files of the folder, which no package's file of the same name replaces
     own = {"run.sh", "VERSION", "source.txt"}
@@ -591,6 +625,12 @@ def main():
         if what is not None and not (what.isalnum() and what.isascii()):
             fail("not a version's name: %r" % what)
         prepare(d, what)
+        say("ok")
+    elif len(sys.argv) == 3 and sys.argv[1] == "pinned":
+        d = sys.argv[2]
+        if not d or "/" in d or d.startswith("."):
+            fail("not a game folder: %r" % d)
+        pinned(d)
         say("ok")
     elif len(sys.argv) == 2 and sys.argv[1] == "instruments":
         instruments()

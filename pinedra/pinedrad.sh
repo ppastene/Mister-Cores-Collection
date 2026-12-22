@@ -170,20 +170,23 @@ corename() { cat /tmp/CORENAME 2>/dev/null; }
 #   - MisterZine's launcher watcher looks at two files every 100 ms
 #   - MiSTer Frontier's Master_Daemon.sh starts about six small programs a second (cat, pidof, tr, sed,
 #     sleep)
+#   - Remote (mrext's remote.sh) at times reads every arcade file on the card, for minutes. The lowest
+#     priority does not help there: the reading is the kernel's work
 # Each one is held (SIGSTOP) while one of Pinedra's games runs, and goes on (SIGCONT) at the next load
 # of Pinedra Collection or of another core, and at this daemon's end. (Zaparoo's cards and
-# MisterZine's exit chord do nothing until then: the OSD leaves the game. Frontier's cores start as
+# MisterZine's exit chord do nothing until then, and Remote's page does not answer: the OSD leaves the game. Frontier's cores start as
 # before: it is let go at the core's load, before it looks.) Pinedra Collection's
 # Settings, CPU Activity, has a switch for each (all.cfg's KEY=0: it keeps running; Zaparoo keeps running
 # without a line, so that its cards switch games, pause_zaparoo=1 pauses it). A daemon that
 # leads its own process group (setsid) is held together with the programs it is running at that
 # moment. Lines "PIDFILE|NAME|KEY": the process the file names, if its command line has NAME in it; PIDFILE
 # "-" for a daemon that keeps none: the script NAME that bash or sh runs (script_pid) (Pinedra
-# Collection's bgcheck.c names the same four)
+# Collection's bgcheck.c names the same five)
 HOLD_DAEMONS='/tmp/danik_hybrid_ports.pid|danik_hybrid_ports.sh|hold_hybrid
 /tmp/zaparoo/core.pid|zaparoo|pause_zaparoo
 /media/fat/misterzine/watch.pid|misterzine|hold_misterzine
--|Master_Daemon.sh|hold_frontier'
+-|Master_Daemon.sh|hold_frontier
+/tmp/remote.pid|remote.sh|hold_remote'
 # the process of bash or sh that runs the script NAME (an argument that is NAME, or ends in /NAME): its
 # number. Read with bash alone (comm first, the command line of the shells only): no program started
 script_pid() {
@@ -561,6 +564,7 @@ run_game() {
         rm -f "$note"
         # (not for a game on a core of its own: the shared core's clock, and its frame count, are not that core's)
         [ "$dir" != config ] && [ -z "$(own_core "$core")" ] && gpu_trial_due && gpu_trial "$core" &
+        pins_wait "$dir"
         log_at=$(stat -c %s /tmp/pinedra_launch.log 2> /dev/null || echo 0)      # (failed_keep: this start's lines)
         PND_GONE_NOTE=$note "$prog" >> /tmp/pinedra_launch.log 2>&1 < /dev/null
         status=$?
@@ -646,6 +650,34 @@ run_game() {
     ) &
     game_pid=$!
     disown "$game_pid"          # stopped at a later load (drop_caretakers): no job notice in the log
+}
+
+# The tag of the core before, taken off when MiSTer's menu comes (the control block's 0x10 set to 0). The memory
+# keeps what a core wrote: a core that does not come up at its load leaves the tag of the load before to read,
+# and a program takes it for the core's answer (a player's SPEC VR2 load that did not start, after one that
+# did and a visit to the menu: the game ended with "the core did not take epoch", not with "no core"). The
+# menu's core has nothing there, and none of Pinedra's cores runs while it is loaded.
+# Only within TAG_FRESH ms of Main's write of the name. Main writes "MENU" before it can take the next load,
+# and that load's core has its own tag there a second after the write at the earliest (measured: Main takes
+# the next command 0.35 s after the write, a load puts the tag there 0.6 to 0.8 s after its command, 0.07 to
+# 0.11 s before Main writes the new name). A daemon that comes to the event later than that, busy with the
+# load before, leaves the word alone: a tag left to read is what it was before, a tag taken off a core that
+# has just come is a start that fails.
+TAG_FRESH=300
+tag_off() {
+    local at now age
+    [ "$(corename)" = MENU ] || return 0
+    [ $(( $(devmem 0x31000010 32 2> /dev/null || echo 0) )) != 0 ] || return 0
+    at=$(stat -c %.3Y /tmp/CORENAME 2> /dev/null) || return 0
+    now=$EPOCHREALTIME
+    at=${at/[.,]/} now=${now/[.,]/}
+    [[ $at =~ ^[0-9]+$ ]] && [[ $now =~ ^[0-9]+$ ]] || return 0
+    age=$(( now / 1000 - at ))
+    if [ "$age" -lt 0 ] || [ "$age" -ge "$TAG_FRESH" ]; then
+        log "the menu: its name was written $age ms ago, the tag of the core before stays"
+        return 0
+    fi
+    devmem 0x31000010 32 0 2> /dev/null && log "the menu: the tag of the core before taken off"
 }
 
 # Hello to the core (its control block, 0x30 [63:33]): a new value at every load of one of Pinedra's
@@ -914,7 +946,7 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk crzytaxi crazytaxi-dc"
+    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 chaosfield-vr2"
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done
@@ -932,6 +964,20 @@ fi
 # The loaded core's program starts first (handle, below). The shortcuts follow in the background while
 # no program is on the core: at once, or at the first core load that leaves the core without one
 # (Pinedra Collection brings them up to date itself at its start). A core load waits for them to end
+# A game whose program is its own repository's release (its folder's source.txt, a line a package: "URL SHA256
+# SIZE unpack"): pinedra_engine.py downloads and unpacks the packages into the game's folder, at the install and,
+# for a new pin that an update of Pinedra's brought, when Pinedra Collection starts (its window, "Updating").
+# The engine holds /tmp/pinedra_pinned.DIR.lock while it does. A start of that folder's game waits for it: a
+# player who loads the game's core while the engine is still at work would start it on programs half unpacked
+# (the engine goes on when Pinedra Collection's core is taken away). Up to 180 s, then it starts with what is there.
+pins_wait() {                   # pins_wait DIR, before DIR's game starts
+    local l=/tmp/pinedra_pinned.$1.lock
+    [ -e "$l" ] && command -v flock > /dev/null 2>&1 || return 0
+    flock -n "$l" true 2> /dev/null && return 0
+    log "$1: its programs are being unpacked, the start waits"
+    flock -w 180 "$l" true 2> /dev/null || log "$1: still being unpacked after 180 s, started with what is there"
+}
+
 menu_sync() {
     local t
     t=$(up)
@@ -1008,6 +1054,7 @@ fi
 log "pinedrad $$ watching /tmp/CORENAME (cores in $PND/DIR, shortcuts in $(cores_dir))${shot_pid:+ and $SHOTS}, $(up) s after the boot, $(since "$t_start") s after its own start"
 # the core loaded when the daemon starts (Main started it with Pinedra Collection, say)
 mode=start
+tag_off
 handle
 mode=load
 # the events through a descriptor of this shell (not a pipeline's subshell: game_pid stays the
@@ -1027,6 +1074,7 @@ while :; do
     fi
     [ $r -eq 0 ] || break
     [ "$f" = CORENAME ] || continue
+    tag_off                     # (before the wait for the shortcuts: it counts the milliseconds since the write)
     sync_wait
     if newer; then
         log "pinedrad.sh was updated: the new one takes over"

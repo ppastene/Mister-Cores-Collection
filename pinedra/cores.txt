@@ -34,6 +34,9 @@ MVC2 Pinedra|mvc2|main
 CVS2 Pinedra|cvs2|main
 Ikaruga Pinedra|ikaruga|main
 Under Defeat Pinedra|underdefeat|main
+TH06|th06|main
+TH07|th07|main
+ACGC|animalcrossing|main
 p_GLExcess|glexcess|run
 p_Super Geometry Dust|super-geometry-dust|run
 p_Abuse|abuse|run
@@ -41,5 +44,10 @@ p_Tyrian|tyrian|run
 p_Voodoo Lights|voodoo-lights|run
 p_Homeworld|homeworld|run
 p_MDK|mdk|run
+p_Dark Forces|darkforces|run
+p_Pilotwings 64|pilotwings64|run
 p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
+p_Giga Wing 2|gigawing2|run|pinedra/vr2core/Pinedra SPEC VR2
+p_Zero Gunner 2|zerogunner2|run|pinedra/vr2core/Pinedra SPEC VR2
+p_Chaos Field|chaosfield|run|pinedra/vr2core/Pinedra SPEC VR2
 p_SPEC VR2 picture|vr2core|adjust|pinedra/vr2core/Pinedra SPEC VR2

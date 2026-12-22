@@ -34,8 +34,17 @@ This release has:
 - Duke Nukem 3D (EDuke32)
 - Homeworld (Gardens of Kadesh, ported by jschulbach)
 - MDK (MDK SDL, ported by Andrea Bogazzi)
+- Star Wars: Dark Forces (The Force Engine, ported by Andrea Bogazzi)
 - Crazy Taxi, the arcade game and the Dreamcast game in one entry (the
   games' own programs, drawn by the Pinedra SPEC VR2 core)
+- Giga Wing 2 (Tourniquet's port: the arcade game's own program, drawn by
+  the Pinedra SPEC VR2 core)
+- Zero Gunner 2 (Tourniquet's port: the arcade game's own program, drawn by
+  the Pinedra SPEC VR2 core)
+- Chaos Field (hust's port: the arcade game's own program, drawn by the
+  Pinedra SPEC VR2 core)
+- Pilotwings 64 (Turbochop's port, which Pinedra Collection installs from
+  their GitHub)
 - Abuse (Abuse 1.0.9, ported by Turbochop)
 - Cave Story (NXEngine-evo)
 - Tyrian (OpenTyrian)
@@ -45,6 +54,8 @@ This release has:
   from archive.org)
 - Super Geometry Dust (Turbochop's port, which Pinedra Collection installs
   from their GitHub)
+- Touhou 6, Touhou 7 and Animal Crossing (kimchiman52's ports, which
+  Pinedra Collection installs from their GitHub)
 - GLExcess, an OpenGL demo from 2001, and Voodoo Lights, a screensaver for
   3dfx's Voodoo from 1997
 
@@ -65,7 +76,9 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   Steam). The demos and the titles "Get the game" downloads need nothing
   else. For Marvel vs. Capcom 2 and Capcom vs. SNK 2: the arcade's ROM set or
   GD-ROM, or an image of your own Dreamcast disc. For Ikaruga and Under
-  Defeat: the arcade's GD-ROM.
+  Defeat: the arcade's GD-ROM. For Touhou 6 and 7: the files of your own copy
+  of the Windows game. For Animal Crossing: an image of your own USA
+  GameCube disc.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -127,7 +140,7 @@ A game's engine data comes onto the card with the game: when you install its
 files or its demo, Pinedra Collection installs the engine data too (a dialog
 shows the progress), and from then on update_all keeps it up to date. Remove
 a game's files and the next update_all removes its engine data. Copy the
-files back by hand and Launch reads "Install and launch". So the card only
+files back by hand and Launch reads "Install". So the card only
 holds and updates the games you actually have.
 
 The Quake II demo comes with Pinedra: "Get the demo" on Quake II's page
@@ -168,6 +181,17 @@ the arcade's GD-ROM as MAME's undefeat set has it: gdl-0035.chd and
 undefeat.zip. Its first start unpacks the GD-ROM, which takes a minute or two.
 Its options are in its OSD. hust's port:
 https://archive.org/details/underdefeat-mister
+
+Touhou 6, Touhou 7 and Animal Crossing are kimchiman52's ports, which
+Pinedra Collection installs the same way, from their GitHub, and starts through
+their own MiSTer main programs. Touhou 6 needs the files of your own copy of
+the game at version 1.02h: its six .DAT files and its bgm folder (the Steam
+edition's files do not work). Touhou 7 needs version 1.00b's th07.dat and
+thbgm.dat. Animal Crossing needs the image of your own USA disc (GAFE01,
+revision 0) as a .iso or .gcm. Their options are in their OSD. kimchiman52's
+ports: https://github.com/kimchiman52/th06-mister,
+https://github.com/kimchiman52/th07-mister and
+https://github.com/kimchiman52/animal-crossing-mister
 
 While Pinedra Collection runs, it asks for new releases of these ports. A
 newer one puts UPDATE on the game's picture and an Update button beside
@@ -224,6 +248,16 @@ Steam). An original CD version works too, in English and patched to 1.05:
 from its folder copy `Update.big` as well, which holds the patch's data.
 Add the `Movies` folder if you want the cutscenes.
 
+Dark Forces uses the original PC game's DARK.GOB, SOUNDS.GOB, SPRITES.GOB,
+TEXTURES.GOB and the complete LFD folder. Press Select for graphics and controls.
+
+Pilotwings 64 is Turbochop's port of Nintendo's flight game. It needs an
+unmodified dump of your own US cartridge, unpacked, as a `.z64`, `.v64` or
+`.n64`. The European and Japanese versions don't work. Its program is
+downloaded when you install the game, so the MiSTer has to be online then. The
+left stick steers, the right stick looks around. Turbochop's port:
+https://github.com/Turbochop/pilotwings64-pinedra
+
 MDK installs from GOG's setup file, `setup_mdk_1.0_hotfix_(56405).exe`, or
 from the `TRAVERSE`, `FALL3D`, `STREAM` and `MISC` folders of the game
 installed on a PC (GOG or Steam). GOG's setup file holds the game's texts in
@@ -232,14 +266,34 @@ English.
 
 Crazy Taxi is the arcade game and the Dreamcast game in one entry. The arcade
 game needs MAME's `crzytaxi.zip` and `naomi.zip`, both. The Dreamcast game
-needs the image of your own European disc, as a `.gdi` or a `.cue` with its
-track files, with Crazy Taxi in its name. Either one is enough. With both
+needs the image of your own European disc, as a `.chd`, or as a `.gdi` or a
+`.cue` with its track files, with Crazy Taxi in its name. Either one is enough. With both
 installed, Version on the game's page chooses which one starts. The programs
 are downloaded when you install the game, so the MiSTer has to be online
-then. Right after that the install prepares the game's files, which takes up
-to a minute. They run at full speed with the Processor clock at 1000 MHz
+then. Right after that the install prepares the game's files, which takes a
+minute or two. They run at full speed with the Processor clock at 1000 MHz
 (Settings, General). To leave, open the OSD and choose Quit to Pinedra
 Collection.
+
+Giga Wing 2 is Tourniquet's port of Takumi's arcade game, on the same core.
+It needs MAME's `gwing2.zip` and no BIOS set. Its program is downloaded when
+you install the game, so the MiSTer has to be online then, and the install
+checks the ROM set in a few seconds. To leave, open the OSD and choose Quit to
+Pinedra Collection. Tourniquet's port:
+https://gitlab.com/DecompRecomp/gigawing2-recomp
+
+Zero Gunner 2 is Tourniquet's port of Psikyo's arcade game, on the same core.
+It needs MAME's `zerogu2.zip` and no BIOS set, and installs as Giga Wing 2
+does. Tourniquet's port: https://gitlab.com/DecompRecomp/zerogunner2-recomp
+
+Chaos Field is hust's port of MileStone's arcade game, on the same core. It
+needs the arcade's GD-ROM as MAME's cfield set has it: `gdl-0025.chd` and
+`cfield.zip`, both. Its program is downloaded when you install the game, so
+the MiSTer has to be online then. Right after that the install prepares the
+game's files, which takes about two minutes. A is the shot, B the sword and X
+the field change; Select puts in a coin. To leave, open the OSD and choose
+Quit to Pinedra Collection. hust's port:
+https://archive.org/details/chaosfield-mister
 
 Doom's games take add-ons, map packs and mods. Put a `.wad` file (with a
 `.deh` file of the same name if it comes with one), or a folder with one
@@ -326,14 +380,15 @@ While one of Pinedra's games runs, the other programs in the background get the
 processor only when the game doesn't need it, so they can't make it stutter.
 They keep working, just more slowly (Settings, CPU Activity, Other programs).
 
-Four programs of other projects keep working on a timer during games and can
-make them stutter: the hybrid ports' launcher, MiSTer Frontier, Zaparoo and
-MisterZine. Each one has a switch in Settings, CPU Activity. Paused, it waits
+Five programs of other projects keep working during games and can make them
+stutter: the hybrid ports' launcher, MiSTer Frontier, Zaparoo, MisterZine and
+Remote (mrext). Each one has a switch in Settings, CPU Activity. Paused, it waits
 while one of Pinedra's games runs and carries on when you leave the game. All
 but Zaparoo are paused during games by default. Zaparoo keeps running so that
 you can switch games with a card, at the lowest priority like the other
 programs. Set it to Paused during games if you don't need that. Its cards then
-do nothing in Pinedra's games.
+do nothing in Pinedra's games. While Remote is paused, your phone can't control
+the MiSTer until you leave the game.
 
 The Processes button there shows the other programs that used the processor in
 the last 30 seconds, like top does: how much of a processor core each one took, how
@@ -450,6 +505,16 @@ resolution, so 960 × 540 can go out as 540p, which many TVs can't display
 warns at launch when a game's resolution would go out that way: Back, or
 Proceed to start anyway. "Don't show this again" turns the warning off, and
 Settings, General, "Size warning" turns it back on.
+
+Is your screen turned on its side, as in an arcade cabinet for vertical
+games? Pinedra Collection draws itself upright on it: Settings, Display,
+"Screen orientation". CW is for a screen turned clockwise, CCW for one
+turned counter-clockwise. Auto, which is the default, follows `osd_rotate`
+in `MiSTer.ini`, the setting that turns MiSTer's own menu: 1 is CW and 2 is
+CCW. The resolutions stay the same, 640 × 480 on a 15 kHz CRT included, and
+the CRT picture's position on the same page then moves the picture the way
+you see it. Games are not turned, so this is for a cabinet with games made
+for such a screen. The OSD in Pinedra's games is not turned either.
 
 ## When something goes wrong
 

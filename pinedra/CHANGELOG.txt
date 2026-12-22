@@ -3,6 +3,47 @@ after an update and on its About page (ports/config/README.md, "What's new"). A 
 an ISO date and nothing else starts a release's entry, the newest first; the line right below it
 is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
 
+2026-12-22
+Eight new games
+
+- Chaos Field: MileStone's arcade shooter of 2004, ported by hust. It is the game's own program running natively, and the SPEC VR2 core draws for it. You need MAME's gdl-0025.chd and cfield.zip, both.
+- Giga Wing 2: Takumi's arcade shooter of 2000, ported by Tourniquet, on the same core. You need MAME's gwing2.zip.
+- Zero Gunner 2: Psikyo's helicopter shooter of 2001, also ported by Tourniquet, on the same core. You need MAME's zerogu2.zip.
+- Star Wars: Dark Forces, with The Force Engine, ported by Andrea Bogazzi. You need the files of the original PC game: DARK.GOB, SOUNDS.GOB, SPRITES.GOB, TEXTURES.GOB and the whole LFD folder. Select opens the graphics settings and the controls.
+- Pilotwings 64: Nintendo's flight game of 1996, ported by Turbochop. You need an unmodified dump of your own US cartridge, unpacked, as a .z64, .v64 or .n64. The European and Japanese versions don't work. The left stick steers and the right stick looks around.
+- Touhou 6 and Touhou 7, ported by kimchiman52. Touhou 6 needs your copy at version 1.02h (the six .DAT files and the bgm folder), Touhou 7 your copy at version 1.00b (th07.dat and thbgm.dat). The Steam edition's files of Touhou 6 do not work.
+- Animal Crossing, ported by kimchiman52. You need the image of your own USA GameCube disc as a .iso or .gcm.
+- The MiSTer has to be online when you install these games. Only Dark Forces also installs offline, if you use the offline package.
+- Pinedra Collection shows when a new version of Touhou 6, Touhou 7 or Animal Crossing is out, with an Update button on the game's page.
+- Installing a game now happens in one window with one progress ring, from the first file to "is ready" with Play. After an offline install it also no longer sits at 0 for a long time.
+- Remote from mrext now waits while one of Pinedra's games runs. At times it reads through all the arcade games on the SD card, which could make a game stutter for minutes. While it waits, your phone can't control the MiSTer. The switch is in Settings, CPU Activity.
+- The Games page shows Abuse's title screen, and Duke Nukem 3D's title in its right colours. Thanks to Turbochop.
+- Thanks to NeoCverA, who also suggested using Pinedra Collection on a screen turned on its side. We left that out of the last release's notes.
+
+2026-12-22
+Crazy Taxi: the Dreamcast version's engine sounds, and screens on their side
+
+- The Dreamcast version of Crazy Taxi has its engine sounds back, and the echo on voices and crashes. Thanks to Steven Cain for the report.
+- It also has fewer sound dropouts in busy scenes, and it now shows the performance overlay (ALT+PRINT).
+- If you already have Crazy Taxi, Pinedra Collection downloads the new program by itself the next time you start it.
+- Pinedra Collection can now be used on a screen turned on its side, as in an arcade cabinet. Choose the direction in Settings, Display, Screen orientation. Auto follows osd_rotate in MiSTer.ini. The games themselves are not turned. Thanks to NeoCverA and Tourniquet for the idea.
+
+2026-12-21
+Crazy Taxi: a core that didn't start, and a steady picture on a CRT
+
+- On some MiSTers the SPEC VR2 core did not start, and Crazy Taxi dropped back to Pinedra Collection or said that the core was not there. The new core, 0.2.2, starts on those boards too. Thanks to Davide Lorigliola for the report and for testing.
+- On a CRT with no HDMI screen connected, the arcade version's picture jumped and flashed, and the game could stop. That is fixed. If you set "15 kHz lines" to Interlaced because of it, you can go back to Auto. Thanks to Emashzed for the video and the bug report.
+- If the core does not start, the game now ends and says so.
+- If you already have Crazy Taxi, Pinedra Collection downloads the new programs by itself the next time you start it. The new core comes with update_all.
+
+2026-12-21
+MDK's memory, and Crazy Taxi from a .chd
+
+- MDK no longer runs out of memory. Until now every reload of a level kept the old one in memory, so after a few quick loads, or when mission 2 loaded, the game closed. Andrea also made the sound mixing and the sniper scope lighter on the processor. If you already have MDK, update_all brings the new version. Thanks to Andrea for the fix.
+- Crazy Taxi: the Dreamcast version now takes its disc image as a .chd too: one file with Crazy Taxi in its name in the install folder. Preparing the game from a .chd takes about a minute and a half. A few kinds of .chd can't be read, and Pinedra Collection then says how to convert yours.
+- Crazy Taxi: if the SPEC VR2 core stops answering in the middle of a game, the game now ends and says so, with the hint to try a lower GPU clock (SPEC VR2) in Settings, General. Until now the picture just froze.
+- Crazy Taxi's programs are new. If you already have the game, Pinedra Collection downloads them by itself the next time you start it, with the MiSTer online. It takes about half a minute.
+
 2026-12-21
 Crazy Taxi: a disc image's tracks come along
 

@@ -1,0 +1,1 @@
+https://gitlab.com/DecompRecomp/gigawing2-recomp/-/releases/1.0.0/downloads/gigawing2-collection-1.0.0.tar.gz cc16db590465506567292a3d3bedc41a24ef67242711bc5273e883de602c9fc3 1444239 unpack port

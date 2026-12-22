@@ -1,0 +1,1 @@
+https://github.com/Turbochop/pilotwings64-pinedra/releases/download/v0.1.0/pilotwings64-mister-0.1.0.tar.gz 6f1b0d6188ee712ac2cb97778f10143bb8496a859c16ed9c681391cd9d4c3b00 1387442 unpack
