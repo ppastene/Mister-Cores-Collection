@@ -1,11 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!-- BAZSET CORE
 RBF FILE: Arcade-Toki.rbf
-T1138 OWNER PRIVATE TEST ONLY
 -->
 <misterromdescription>
  <rbf>Arcade-Toki</rbf>
- <name>Toki (World) - T1138 PRIVATE TEST</name>
+ <name>Toki (World)</name>
  <setname>toki</setname>
  <year>1989</year>
  <manufacturer>TAD Corporation</manufacturer>
