@@ -6,8 +6,10 @@
 #
 # The data folder (settings.sh's pnd_data, /media/fat/games/pinedra/chaosfield unless Pinedra Collection moved it):
 #   gdl-0025.chd, cfield.zip   the player's own dump of the arcade's GD-ROM, as MAME's cfield set has it
-#   data/                      what the program reads, made from the two by prepare.sh: the game's program image
-#                              (main.bin) and the disc's files (romfs/)
+#   naomi.zip                  not needed: the NAOMI's BIOS, where cfield.zip does not have it
+#   data/                      what the programs read, made from them by prepare.sh: the game's program image
+#                              (main.bin), the disc's files (romfs/), its test program (test.bin) and the BIOS
+#                              (naomi_bios.bin, naomi_ram.bin)
 #   saves/                     the game's backup memory (backup.bin: the scores and the settings)
 #   env.txt                    not needed. The port's own settings for those who want them, NAME=value a line
 #                              (the port's README names them: IKA_VR2_FIELD=0 draws whole frames on every screen)
@@ -56,13 +58,36 @@ fi
 # for that) and writes the backup memory when the game changes its scene and at its end
 export IKA_MAIN_BIN="$D/data/main.bin" IKA_DISC="$D/data/romfs" IKA_SAVE_DIR="$D/saves" IKA_SAVE_MODE=scene
 export IKA_FRAMES=0 IKA_TIMEOUT=0
+# The arcade's test menu: the disc has it as a program of its own, which the port builds as one too. On the Test
+# button (F2 on a keyboard) the game ends with 20 where both of these are there
+export IKA_TEST_PROG="$PKG/chaosfield-test-vr2" IKA_TEST_BIN="$D/data/test.bin"
+# The boot through the NAOMI's BIOS
+export IKA_NAOMI_BIOS="$D/data/naomi_bios.bin" IKA_NAOMI_RAM="$D/data/naomi_ram.bin" IKA_CART="$D/data/cart.bin"
+export IKA_EEPROM_DEFAULT="$D/data/cfield-default-eeprom.bin"
 if [ -f "$D/env.txt" ]; then
     set -a
     . "$D/env.txt"
     set +a
 fi
 cd "$D" || exit 1
-"$PKG/chaosfield-vr2"
-s=$?
+# NAOMI BIOS On (the game's page): the same game started by the BIOS. Without the BIOS's files the game starts
+# directly
+prog=$PKG/chaosfield-vr2
+if [ "$(sed -n 's/^naomi_bios=\([01]\).*/\1/p' /media/fat/pinedra/settings/chaosfield.cfg 2> /dev/null | tail -n 1)" = 1 ]; then
+    if [ -x "$PKG/chaosfield-naomi-vr2" ] && [ -f "$IKA_NAOMI_BIOS" ] && [ -f "$IKA_NAOMI_RAM" ]; then
+        prog=$PKG/chaosfield-naomi-vr2
+    else
+        echo "run.sh: NAOMI BIOS is on, but there is no BIOS in $D (cfield.zip or naomi.zip): the game starts directly"
+    fi
+fi
+while :; do
+    "$prog"
+    s=$?
+    [ "$s" = 20 ] || break
+    # the test menu, then the game again
+    IKA_MAIN_BIN=$IKA_TEST_BIN "$IKA_TEST_PROG"
+    s=$?
+    [ "$s" = 75 ] && break
+done
 back
 exit "$s"

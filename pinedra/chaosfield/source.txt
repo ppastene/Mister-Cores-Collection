@@ -1,1 +1,1 @@
-https://archive.org/download/chaosfield-mister/chaosfield-collection-0.1.1.tar.gz 83d4b2014b032bc247fb39366be425058c2ec22cdaf23486d92b36c99deff5d7 677151 unpack
+https://archive.org/download/chaosfield-mister/chaosfield-collection-0.2.tar.gz 4fd41937b54335c3d6df8ea2b23880f6bb6aba5e56696d3e9f99cd21d45b04b0 2312456 unpack

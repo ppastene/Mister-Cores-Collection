@@ -12,6 +12,7 @@ if ! echo "eecbf9c00aba23d68eedb4a788eb588a18b8b16d9e8f8e684f64d29b302745b5  $D/
     sh "$PKG/prepare.sh" || exit 1
 fi
 cd "$D" || exit 1
-unset PND_240P
-export PND_VSYNC=1
+. "$PKG/display.sh" || exit 1
+pw64_settings /media/fat/pinedra/settings/pilotwings64.cfg
+pw64_hdmi
 exec "$PKG/pilotwings64" pilotwings64.dat play

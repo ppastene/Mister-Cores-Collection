@@ -3,6 +3,24 @@ after an update and on its About page (ports/config/README.md, "What's new"). A 
 an ISO date and nothing else starts a release's entry, the newest first; the line right below it
 is the entry's title, then paragraphs and "- " items, in plain ASCII. Nothing above the first date is shown.
 
+2026-12-23
+Game updates in the background
+
+- Some games get their program from their own project, Crazy Taxi and Pilotwings 64 for example. When such a game has a new program after an update, Pinedra Collection now downloads it in the background. A line at the bottom shows the progress, and you can keep using everything else.
+- A game that is being updated says UPDATING on its picture. You can start it as soon as its new program is there.
+- If you start another game or leave Pinedra Collection during an update, it continues the update the next time you start it.
+- With Settings, General, Check for updates switched off, nothing is downloaded and these games start with the programs they have.
+
+2026-12-23
+Ikaruga and Under Defeat on the SPEC VR2 core, and graphics settings for Pilotwings 64
+
+- Ikaruga and Under Defeat now run on the Pinedra SPEC VR2 core, the one that already draws for Crazy Taxi and Chaos Field. If you already have one of them, open its page in Pinedra Collection, which offers the update. Thanks to hust.
+- Ikaruga, Under Defeat and Chaos Field have a new option on their Settings, NAOMI BIOS. With it the game starts as on the arcade board, through the board's own start screens and with its system menu. It needs the board's BIOS, which is in the game's MAME zip or in naomi.zip.
+- Ikaruga's Settings now hold Rotate, Flip, HDMI integer scale and NAOMI BIOS. Resolution, 3D textures, the chain box and Mipmaps are gone with the move to the new core.
+- Chaos Field: F2 on a keyboard opens the arcade's test menu.
+- Pilotwings 64 has graphics settings, on its Settings page. Normal keeps 640 x 480 with MSAA. Enhanced draws at 1024 x 768 in 4:3 or at 1280 x 720 in 16:9. Both run at 30 or 60 fps. Show advanced has the resolution, the detail distances, mipmaps, MSAA and the analogue camera. Thanks to Turbochop.
+- If you already have Chaos Field or Pilotwings 64, Pinedra Collection downloads the new program by itself the next time you start it.
+
 2026-12-22
 Eight new games
 

@@ -1,1 +1,1 @@
-https://archive.org/download/underdefeat-mister/underdefeat-mister-0.2.2.tar.gz 4ddcb23581d4c40cd1af34a48f82f34751f4c06009b164e7e7f7fa10558932cc 2435454
+https://archive.org/download/underdefeat-mister/underdefeat-mister-0.4.tar.gz 49c87eff1f14b667be1a71fa63240b7119b5f76f8ff0579b409dfbf688ee83a6 6740226

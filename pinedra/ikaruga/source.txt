@@ -1,1 +1,1 @@
-https://archive.org/download/ikaruga-mister/ikaruga-mister-0.3.tar.gz 4a0c3e56096057b24b741d55262cb5031893151690d34b0acc429199b16f506f 2973617
+https://archive.org/download/ikaruga-mister/ikaruga-mister-0.5.tar.gz 0bbd5ea4c7f56b76fee7021d590fd26f83db778bcc5d6480f9d22917f20d813c 7155599

@@ -42,7 +42,7 @@ tail_of() { [ -f "$1" ] && { section "$1 (its last $2 lines)"; tail -n "$2" "$1"
     if [ -f "$FAT/Scripts/.config/downloader/cacert.pem" ]; then echo "Certificates: update_all's"
     elif [ -f "$PND/cacert.pem" ]; then echo "Certificates: Pinedra's (update_all's not there)"
     else echo "Certificates: none"; fi
-    for d in $(grep -v '^#' "$PND/cores.txt" 2> /dev/null | grep '|main$' | cut -d'|' -f2 | sort -u); do
+    for d in $(grep -v '^#' "$PND/cores.txt" 2> /dev/null | grep -E '\|main(\||$)' | cut -d'|' -f2 | sort -u); do
         g="$FAT/games/$d" up=$(echo "$d" | tr '[:lower:]' '[:upper:]')
         echo "$d: Pinedra names $(head -n 1 "$PND/$d/VERSION" 2> /dev/null || echo '?'), set up $(head -n 1 "$g/VERSION" 2> /dev/null || echo 'none')," \
              "MANIFEST $([ -f "$g/MANIFEST" ] && echo yes || echo no), MiSTer_$up $([ -f "$FAT/MiSTer_$up" ] && echo yes || echo no)"

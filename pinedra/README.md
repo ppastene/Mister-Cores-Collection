@@ -50,8 +50,8 @@ This release has:
 - Tyrian (OpenTyrian)
 - Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
   Collection installs from his GitHub)
-- Ikaruga and Under Defeat (hust's ports, which Pinedra Collection installs
-  from archive.org)
+- Ikaruga and Under Defeat (hust's ports, drawn by the Pinedra SPEC VR2 core,
+  which Pinedra Collection installs from archive.org)
 - Super Geometry Dust (Turbochop's port, which Pinedra Collection installs
   from their GitHub)
 - Touhou 6, Touhou 7 and Animal Crossing (kimchiman52's ports, which
@@ -169,17 +169,21 @@ hust's archive.org item, and starts through its own MiSTer main program. It need
 arcade's GD-ROM as MAME's ikaruga set has it: gdl-0010.chd and ikaruga.zip.
 Its first start unpacks the GD-ROM, which takes under a minute. Until then its
 picture in Pinedra Collection is the title screen from libretro-thumbnails,
-after that one made from the game's own files. Its options (resolution, 3D
-textures, chain box, mipmaps, Rotate and Flip for a screen that lies flat or a
-monitor on its side, HDMI integer scale) are on its Settings in Pinedra
+after that one made from the game's own files. The Pinedra SPEC VR2 core draws
+for it. Its options (Rotate and Flip for a screen that lies flat or a monitor
+on its side, HDMI integer scale, NAOMI BIOS) are on its Settings in Pinedra
 Collection, where a change counts from the next launch, and in its OSD, where
-a change takes effect after Reset game. hust's port:
+a change takes effect after Reset game. NAOMI BIOS starts the game as the
+arcade board does, through the board's own start screens and with its system
+menu; the BIOS is in MAME's ikaruga.zip or naomi.zip. If you installed Ikaruga
+before it ran on this core, Pinedra Collection offers the update. hust's port:
 https://archive.org/details/ikaruga-mister
 
 Under Defeat is hust's port too, installed and started the same way. It needs
 the arcade's GD-ROM as MAME's undefeat set has it: gdl-0035.chd and
 undefeat.zip. Its first start unpacks the GD-ROM, which takes a minute or two.
-Its options are in its OSD. hust's port:
+The Pinedra SPEC VR2 core draws for it too, and it has the NAOMI BIOS option as
+Ikaruga has. Its other options are in its OSD. hust's port:
 https://archive.org/details/underdefeat-mister
 
 Touhou 6, Touhou 7 and Animal Crossing are kimchiman52's ports, which
@@ -255,7 +259,10 @@ Pilotwings 64 is Turbochop's port of Nintendo's flight game. It needs an
 unmodified dump of your own US cartridge, unpacked, as a `.z64`, `.v64` or
 `.n64`. The European and Japanese versions don't work. Its program is
 downloaded when you install the game, so the MiSTer has to be online then. The
-left stick steers, the right stick looks around. Turbochop's port:
+left stick steers, the right stick looks around. Normal uses 640 x 480 with
+MSAA. Enhanced offers 1024 x 768 at 4:3 or 1280 x 720 at 16:9. Both offer
+30 or 60 fps. In Enhanced, select Show advanced to change the resolution,
+detail distances, mipmaps, MSAA or analogue camera. Turbochop's port:
 https://github.com/Turbochop/pilotwings64-pinedra
 
 MDK installs from GOG's setup file, `setup_mdk_1.0_hotfix_(56405).exe`, or
@@ -291,7 +298,10 @@ needs the arcade's GD-ROM as MAME's cfield set has it: `gdl-0025.chd` and
 `cfield.zip`, both. Its program is downloaded when you install the game, so
 the MiSTer has to be online then. Right after that the install prepares the
 game's files, which takes about two minutes. A is the shot, B the sword and X
-the field change; Select puts in a coin. To leave, open the OSD and choose
+the field change; Select puts in a coin. F2 on a keyboard opens the arcade's
+test menu. NAOMI BIOS on the game's Settings starts it through the arcade
+board's own start screens; it needs the BIOS, which is in MAME's cfield.zip or
+in naomi.zip. To leave, open the OSD and choose
 Quit to Pinedra Collection. hust's port:
 https://archive.org/details/chaosfield-mister
 
@@ -544,6 +554,14 @@ update_all fetches every new version, nothing else to do. With the offline
 package: install the new package the same way. Settings, saves and game
 files stay. Files from the previous version that the new one no longer has
 get removed.
+
+Some games get their program from their own project (Crazy Taxi and Giga
+Wing 2, for example). After an update, Pinedra Collection downloads their
+new programs in the background while it runs. A line at the bottom shows the
+progress, and you can keep using everything else. A game that is being
+updated says UPDATING and starts as soon as its program is there. With
+Settings, General, Check for updates off, nothing is downloaded and these
+games start with the programs they have.
 
 ## Removing
 

@@ -25,10 +25,11 @@ default, only once the game's demo data is installed or downloaded, or its full 
                                      and before a Launch of a version whose files are not made yet, which
                                      it names (WHAT is prepare.sh's own argument)
     pinedra_engine.py pinned DIR     the programs of DIR's pins alone (source.txt's "unpack" lines), where
-                                     the ones unpacked are of another pin: Pinedra Collection runs it at
-                                     its start, in sight, after an update of Pinedra's brought a new pin for
+                                     the ones unpacked are of another pin: Pinedra Collection runs it in
+                                     the background, after an update of Pinedra's brought a new pin for
                                      a game that is installed. Nothing where the pins' programs are there
-                                     already
+                                     already. SIGTERM (Pinedra Collection leaves) ends it where nothing is
+                                     half done: "stopped" in place of "ok", exit status 0
     pinedra_engine.py instruments    the MIDI instruments (EAWPats, below) when a game with MIDI music
                                      is installed (the package's pinedra/timidity is there) and they
                                      are not: Pinedra Collection runs it, in sight, the first time a
@@ -50,6 +51,7 @@ import io
 import json
 import os
 import shutil
+import signal
 import ssl
 import subprocess
 import sys
@@ -393,7 +395,11 @@ def instruments():
     return True
 
 
-def pinned(d):
+class Stopped(BaseException):
+    """SIGTERM while a package is downloaded (pinned, stoppable)"""
+
+
+def pinned(d, stoppable=False):
     """A game whose program is its own repository's release: pinedra/DIR/source.txt says where, a line a package,
     "URL SHA256 SIZE unpack" and, where the game has several, the folder of DIR that package goes into. Each
     package (a .tar.gz, its files at its top) is downloaded, checked and unpacked: plain files alone, none over a
@@ -404,7 +410,12 @@ def pinned(d):
     the next run writes every file again.
     One at a time for a folder (/tmp/pinedra_pinned.DIR.lock, held to the end). The daemon waits on the same
     lock before it starts the folder's game, so that no game starts on programs half unpacked: this program goes
-    on when Pinedra Collection, which started it, has its core taken away."""
+    on when Pinedra Collection, which started it, has its core taken away.
+    STOPPABLE (the command "pinned", which Pinedra Collection runs in the background): SIGTERM ends it where
+    nothing is half done. Pinedra Collection sends it when it leaves, for a game's start among others, so that
+    nothing is downloaded or written to the card under a game. A download is dropped at once. A package that is
+    being unpacked is finished first, and after the last one the list is written as ever, "ok". Else "stopped",
+    exit status 0, no list: the next run fetches again."""
     base = os.path.join(PND, d)
     try:
         lines = open(os.path.join(base, "source.txt"), encoding="utf-8", errors="replace").read().splitlines()
@@ -443,13 +454,31 @@ def pinned(d):
     if old and old[0] == ident and all(os.path.isfile(os.path.join(base, f)) for f in old[1:]):
         return
     total, done, names = sum(p[2] for p in pins), 0, []
-    say("phase", 3)                             # for Pinedra Collection's window: the program from its repository
+    stop = {"asked": False, "now": False}       # SIGTERM came; a download runs, which it may end at once
+
+    def on_term(sig, frame):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        stop["asked"] = True
+        if stop["now"]:
+            raise Stopped()
+
+    def stopped():
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        say("stopped")
+        sys.exit(0)
+    if stoppable:
+        signal.signal(signal.SIGTERM, on_term)
+    say("phase", 3)                             # for Pinedra Collection: the program from its repository
     say("files", 0, len(pins), 0, total)
     # onto the card as it comes, not into memory (a program is tens of megabytes), and unpacked from there
     tmp = os.path.join(base, "pinned.download")
     for k, (url, sha, size, sub) in enumerate(pins):
         h, got, said = hashlib.sha256(), 0, 0
         try:
+            stop["now"] = True
+            if stop["asked"]:
+                raise Stopped()                 # (between two packages: the ones before are whole)
             r = open(url[7:], "rb") if url.startswith("file://") else urllib.request.urlopen(url, timeout=60,
                                                                                            context=context())
             with r, open(tmp, "wb") as f:
@@ -465,10 +494,16 @@ def pinned(d):
                     if got - said >= 1 << 20:
                         said = got
                         say("files", k, len(pins), done + min(got, size), total)
+            stop["now"] = False
+        except Stopped:
+            stopped()
         except Exception as e:
+            stop["now"] = False
             if os.path.exists(tmp):
                 os.remove(tmp)
             fail("the game's program could not be downloaded, is the MiSTer online? (%s)" % e)
+        if stop["asked"]:
+            stopped()                           # (it came as the download ended: nothing is unpacked yet)
         if got != size or h.hexdigest() != sha:
             os.remove(tmp)
             fail("the game's program as downloaded is not the one this release names")
@@ -630,7 +665,7 @@ def main():
         d = sys.argv[2]
         if not d or "/" in d or d.startswith("."):
             fail("not a game folder: %r" % d)
-        pinned(d)
+        pinned(d, stoppable=True)
         say("ok")
     elif len(sys.argv) == 2 and sys.argv[1] == "instruments":
         instruments()

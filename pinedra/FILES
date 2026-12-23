@@ -326,6 +326,7 @@ pinedra/openlara/OpenLara
 pinedra/openlara/VERSION
 pinedra/openlara/run.sh
 pinedra/pilotwings64/VERSION
+pinedra/pilotwings64/display.sh
 pinedra/pilotwings64/prepare.sh
 pinedra/pilotwings64/run.sh
 pinedra/pilotwings64/source.txt

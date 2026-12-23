@@ -946,7 +946,7 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 chaosfield-vr2"
+    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 chaosfield-vr2 chaosfield-naomi-vr2 chaosfield-test-vr2"
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done
@@ -966,7 +966,7 @@ fi
 # (Pinedra Collection brings them up to date itself at its start). A core load waits for them to end
 # A game whose program is its own repository's release (its folder's source.txt, a line a package: "URL SHA256
 # SIZE unpack"): pinedra_engine.py downloads and unpacks the packages into the game's folder, at the install and,
-# for a new pin that an update of Pinedra's brought, when Pinedra Collection starts (its window, "Updating").
+# for a new pin that an update of Pinedra's brought, while Pinedra Collection runs (in the background).
 # The engine holds /tmp/pinedra_pinned.DIR.lock while it does. A start of that folder's game waits for it: a
 # player who loads the game's core while the engine is still at work would start it on programs half unpacked
 # (the engine goes on when Pinedra Collection's core is taken away). Up to 180 s, then it starts with what is there.
