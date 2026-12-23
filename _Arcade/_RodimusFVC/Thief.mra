@@ -1,0 +1,84 @@
+<misterromdescription>
+    <name>Thief</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Thief</series>
+    <year>1981</year>
+    <manufacturer>Pacific Novelty</manufacturer>
+    <category>Maze</category>
+
+    <setname>thief</setname>
+    <parent>thief</parent>
+    <mameversion>0289</mameversion>
+    <rbf>PacificNovelty</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
+
+    <switches default="00,00">
+        <dip name="Coinage" bits="0,1" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="1,0,3,2"/>
+        <dip name="Lives" bits="2,3" ids="3,4,5,7"/>
+        <dip name="Unused" bits="4" ids="No,Yes"/>
+        <dip name="Unused" bits="5" ids="No,Yes"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail"/>
+        <dip name="Unused" bits="7" ids="No,Yes"/>
+        <dip name="Bonus Life" bits="8,11" ids="10K,20K,30K,40K,10K 10K,20K 20K,30K 30K,40K 40K,None" values="12,13,14,15,8,9,10,11,0"/>
+        <dip name="Mode" bits="12,15" ids="Normal,Display Options,Burn-in Test,Color Bar Test,Cross Hatch,Color Map,VIDSEL Test,VIDBIT Test,I/O Board Test,Reserved" values="0,7,8,9,10,11,12,13,14,15"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 01 00 00 FF FF FF FF 00 01 80 80 80 80
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            02 01 03 04 13 14 00 00 0A 09 0B 0C 15 11 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="thief.zip">
+        <part crc="edbbf71c" name="t8a0ah0a"/>
+        <part crc="85b4f6ff" name="t2662h2"/>
+        <part crc="70478a82" name="tc162h4"/>
+        <part crc="29de0425" name="t0cb4h6"/>
+        <part crc="ea8dd847" name="tc707h8"/>
+        <part crc="403c33b7" name="t857bh10"/>
+        <part crc="4ca2748b" name="t606bh12"/>
+        <part crc="22e7dcc3" name="tae4bh14"/>
+        <part repeat="0x4000">00</part>
+        <part crc="fe865b2a" name="b8"/>
+        <part crc="7ed5c923" name="c8"/>
+        <part repeat="0x3C00">00</part>
+        <part crc="b48f0862" name="tdda7hh4"/>
+        <part repeat="0x3000">00</part>
+        <part crc="928bd8ef" name="t079ahd4"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            03 BC 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 8A BC 00 49 30 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="73"></nvram>
+
+    <file type="s" index="0" path="thief.wav" delay="1"/>
+    <remark>Thief (Pacific Novelty)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

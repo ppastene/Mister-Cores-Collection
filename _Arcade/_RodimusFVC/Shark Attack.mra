@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Shark Attack</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Shark Attack</series>
+    <year>1980</year>
+    <manufacturer>Pacific Novelty</manufacturer>
+    <category>Shooter</category>
+
+    <setname>sharkatt</setname>
+    <parent>sharkatt</parent>
+    <mameversion>0289</mameversion>
+    <rbf>PacificNovelty</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Munch,Thrust,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="7F,00">
+        <dip name="Coinage" bits="0,6" ids="2C/1C,1C/1C" values="0,127"/>
+        <dip name="Service Mode" bits="7" ids="Off,On"/>
+        <dip name="Lives" bits="8,9" ids="3,4,5,5"/>
+        <dip name="Unknown" bits="10" ids="No,Yes"/>
+        <dip name="Unknown" bits="11" ids="No,Yes"/>
+        <dip name="Unknown" bits="12" ids="No,Yes"/>
+        <dip name="Unknown" bits="13" ids="No,Yes"/>
+        <dip name="Unknown" bits="14" ids="No,Yes"/>
+        <dip name="Unknown" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 7F 00 FF FF FF FF 00 01 80 80 80 80
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            02 01 03 04 13 14 05 06 0A 09 0B 0C 15 11 0D 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sharkatt.zip">
+        <part crc="c71505e9" name="sharkatt.0"/>
+        <part crc="3e3abf70" name="sharkatt.1"/>
+        <part crc="96ded944" name="sharkatt.2"/>
+        <part crc="007283ae" name="sharkatt.3"/>
+        <part crc="5cb114a7" name="sharkatt.4a"/>
+        <part crc="1d88aaad" name="sharkatt.5"/>
+        <part crc="c164bad4" name="sharkatt.6"/>
+        <part crc="d78c4b8b" name="sharkatt.7"/>
+        <part crc="5958476a" name="sharkatt.8"/>
+        <part crc="4915eb37" name="sharkatt.9"/>
+        <part crc="9d07cb68" name="sharkatt.10"/>
+        <part crc="21edc962" name="sharkatt.11"/>
+        <part crc="5dd8785a" name="sharkatt.12a"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 CE 30 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 6E 00 50 30 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="80"></nvram>
+
+    <file type="s" index="0" path="sharkatt.wav" delay="1"/>
+    <remark>Shark Attack (Pacific Novelty)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

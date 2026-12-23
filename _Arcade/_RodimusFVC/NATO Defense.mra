@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>NATO Defense</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>NATO Defense</series>
+    <year>1982</year>
+    <manufacturer>Pacific Novelty</manufacturer>
+    <category>Maze</category>
+
+    <setname>natodef</setname>
+    <parent>natodef</parent>
+    <mameversion>0289</mameversion>
+    <rbf>PacificNovelty</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="00,00">
+        <dip name="Coinage" bits="0,1" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="1,0,3,2"/>
+        <dip name="Lives" bits="2,3" ids="3,4,5,7"/>
+        <dip name="Difficulty" bits="4,5" ids="Easy,Medium,Hard,Hardest"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail"/>
+        <dip name="Add a Coin?" bits="7" ids="No,Yes"/>
+        <dip name="Demo Sounds" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Bonus Tank Points" bits="8,9" ids="10K,20K,30K,40K"/>
+        <dip name="Bonus Tank" bits="11" ids="Off,On"/>
+        <dip name="Mode" bits="12,15" ids="Normal,Display Options,Burn-in Test,Color Bar Test,Cross Hatch,Color Map,VIDSEL Test,VIDBIT Test,I/O Board Test,Reserved" values="0,7,8,9,10,11,12,13,14,15"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 03 00 00 FF FF FF FF 00 01 80 80 80 80
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            02 01 03 04 13 14 05 00 0A 09 0B 0C 15 11 0D 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="natodef.zip">
+        <part crc="8397c787" name="p.n.m._inc._nato_062182_c317h_cpu_0.n1"/>
+        <part crc="8cfbf26f" name="p.n.m._inc._nato_062182_21efh_cpu_2.l1"/>
+        <part crc="b4c90fb2" name="p.n.m._inc._nato_062182_0a9eh_cpu_4.i1"/>
+        <part crc="c6d0d35e" name="p.n.m._inc._nato_062182_dcc8h_cpu_6.g1"/>
+        <part crc="e4b6c21e" name="p.n.m._inc._nato_062182_1a23h_cpu_8.n2"/>
+        <part crc="888ecd42" name="p.n.m._inc._nato_062182_cbf8h_cpu_10.l2"/>
+        <part crc="cf713bc9" name="p.n.m._inc._nato_062182_8c95h_cpu_12.i2"/>
+        <part crc="4eef6bf4" name="p.n.m._inc._nato_062182_bb32h_cpu_14.g2"/>
+        <part repeat="0x2000">00</part>
+        <part crc="65c3601b" name="p.n.m._inc._nato_062182_b312h_cpu_5.h1"/>
+        <part repeat="0x1000">00</part>
+        <part crc="fe865b2a" name="nato_cop_b8.b8"/>
+        <part crc="7ed5c923" name="nato_cop_c8.c8"/>
+        <part repeat="0x3C00">00</part>
+        <part crc="b6d1623d" name="p.n.m._inc._nato_062182_f67ah_cop_h4.h4"/>
+        <part crc="5302410d" name="p.n.m._inc._nato_060982_e987h_cop_j4.j4"/>
+        <part crc="886c3f05" name="p.n.m._inc._nato_060982_629ch_cop_k4.k4"/>
+        <part repeat="0x1000">00</part>
+        <part crc="39a868f8" name="p.n.m._inc._nato_062182_7058h_cop_d4.d4"/>
+        <part crc="77cc9cfd" name="p.n.m._inc._nato_060982_59aah_cop_c4.c4"/>
+        <part crc="b217909a" name="p.n.m._inc._nato_060982_71fch_cop_b4.b4"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            04 3B C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 8D F6 00 49 30 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="73"></nvram>
+
+    <file type="s" index="0" path="natodef.wav" delay="1"/>
+    <remark>NATO Defense (Pacific Novelty)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

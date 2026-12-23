@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>The Amazing Adventures Of Mr. F. Lea</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>The Amazing Adventures Of Mr. F. Lea</series>
+    <year>1982</year>
+    <manufacturer>Pacific Novelty</manufacturer>
+    <category>Platform</category>
+
+    <setname>mrflea</setname>
+    <parent>mrflea</parent>
+    <mameversion>0289</mameversion>
+    <rbf>PacificNovelty</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Jump,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="F7,FF">
+        <dip name="Bonus Life" bits="0,3" ids="Every 10k,Every 20k,Every 30k,Every 40k,10k only,20k only,30k only,40K only,None" values="7,6,5,4,3,2,1,0,15"/>
+        <dip name="Coinage" bits="8,9" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,3,0,1"/>
+        <dip name="Lives" bits="10,11" ids="3,4,5,7" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="12,13" ids="Easy,Medium,Hard,Hardest" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 11 00 00 F7 FF FF FF FF FF 00 01 80 80 80 80
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 05 14 13 04 03 01 02 00 00 11 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="mrflea.zip">
+        <part crc="d286217c" name="cpu_d1"/>
+        <part crc="95cf94bc" name="cpu_d3"/>
+        <part crc="466ca77e" name="cpu_d5"/>
+        <part crc="721477d6" name="cpu_b1"/>
+        <part crc="f55b01e4" name="cpu_b3"/>
+        <part crc="79f560aa" name="cpu_b5"/>
+        <part crc="7a20c3ee" name="io_a11"/>
+        <part repeat="0x1000">00</part>
+        <part crc="8d26e0c8" name="io_c11"/>
+        <part crc="abd9afc0" name="io_d11"/>
+        <part crc="48b2adf9" name="vd_l10"/>
+        <part crc="2ff168c0" name="vd_l11"/>
+        <part crc="100158ca" name="vd_l6"/>
+        <part crc="34501577" name="vd_l7"/>
+        <part crc="3f29b8c3" name="vd_j10"/>
+        <part crc="39380bea" name="vd_j11"/>
+        <part crc="2b4b110e" name="vd_j6"/>
+        <part crc="3a3c8b1e" name="vd_j7"/>
+        <part crc="7540e3a7" name="vd_k1"/>
+        <part crc="6c688219" name="vd_k2"/>
+        <part crc="15e96f3c" name="vd_k3"/>
+        <part crc="fe5100df" name="vd_k4"/>
+        <part crc="d1e3d056" name="vd_l1"/>
+        <part crc="4d7fb925" name="vd_l2"/>
+        <part crc="6d81588a" name="vd_l3"/>
+        <part crc="423735a5" name="vd_l4"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            10 4F A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 CA FD 00 99 30 20
+            00 00 C6 F8 00 06 30 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="159"></nvram>
+
+    <remark>The Amazing Adventures Of Mr. F. Lea (Pacific Novelty)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
