@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Performan (US)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Performan</series>
+    <year>1985</year>
+    <manufacturer>Toaplan / Data East USA</manufacturer>
+    <category>Action</category>
+
+    <setname>perfrmanu</setname>
+    <parent>perfrman</parent>
+    <mameversion>0289</mameversion>
+    <rbf>ToaplanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="EF,77">
+        <dip name="Coinage" bits="0,2" ids="3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,Free Play" values="2,4,7,3,6,5,0"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Cabinet" bits="4" ids="Upright,Cocktail"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Intermissions" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="1,2,3,5" values="1,0,3,2"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Medium,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="12,15" ids="20k; 120k; then every 100k,40k; 120k; then every 100k,60k; 160k; then every 100k,Every 100k,20k; 220k; then every 200k,40k; 240k; then every 200k,60k; 260k; then every 200k,Every 200k,20k; 320k; then every 300k,40k; 340k; then every 300k,60k; 360k; then every 300k,Every 300k,20k only,40k only,60k only,None" values="11,10,9,8,7,6,5,4,3,2,1,0,15,14,13,12"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 00 FF FF EF 77 FF FF 80 80 00 01 80 80
+            01 02 04 03 09 0A 0C 0B 06 05 0E 0D 13 14 11 12
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="perfrmanu.zip|perfrman.zip">
+        <part crc="7ad32eea" name="ci07.0"/>
+        <part crc="9d373efa" name="ci108r5.1"/>
+        <part repeat="0x8000">00</part>
+        <part crc="df891ad0" name="ci06.4"/>
+        <part repeat="0x6000">00</part>
+        <part crc="8efa960a" name="ci02.7"/>
+        <part crc="2e8e69df" name="ci01.6"/>
+        <part crc="79e191f8" name="ci00.5"/>
+        <part crc="515f8a3b" name="ci14.16"/>
+        <part crc="a9a397eb" name="ci13.15"/>
+        <part crc="67f86e3d" name="ci12.14"/>
+        <part repeat="0x41D00">00</part>
+        <part crc="809a4ccc" name="ci05.10"/>
+        <part crc="026f27b3" name="ci04.9"/>
+        <part crc="6410d9eb" name="ci03.8"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            03 4C 03 80 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 06 00 30 89 12
+            00 00 86 09 00 07 24 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="55"></nvram>
+
+    <remark>Performan (US) (Toaplan / Data East USA)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

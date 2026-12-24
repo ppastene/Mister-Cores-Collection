@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>Guardian</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Guardian</series>
+    <year>1986</year>
+    <manufacturer>Toaplan / Taito America (Kitkorp license)</manufacturer>
+    <category>Action</category>
+
+    <setname>grdian</setname>
+    <parent>grdian</parent>
+    <mameversion>0289</mameversion>
+    <rbf>ToaplanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="EF,F7">
+        <dip name="Coinage" bits="0,2" ids="3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,Free Play" values="2,4,7,3,6,5,0"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Cabinet" bits="4" ids="Upright,Cocktail"/>
+        <dip name="Flip Screen" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="1,2,3,5" values="1,0,3,2"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Medium,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="12,13" ids="50k only,100k only,150k only,200k only" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF EF F7 FF FF 80 80 00 01 80 80
+            01 02 04 03 09 0A 0C 0B 06 05 0E 0D 13 14 11 12
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            03
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="grdian.zip">
+        <part crc="6a8bdc6c" name="a68_00-1.8p"/>
+        <part crc="ebe8db3c" name="a68_01-1.8n"/>
+        <part crc="343e8415" name="a68_02-1.8k"/>
+        <part crc="18daa44c" name="a68-03.12d"/>
+        <part repeat="0x6000">00</part>
+        <part crc="06f60107" name="a68_05-1.6f"/>
+        <part crc="1fc8f277" name="a68_04-1.6g"/>
+        <part repeat="0x2000">00</part>
+        <part crc="d6360b4d" name="rom21.12q"/>
+        <part crc="4ca01887" name="rom20.12m"/>
+        <part crc="513224f0" name="rom19.12p"/>
+        <part repeat="0x1D00">00</part>
+        <part crc="87c4ca48" name="a68_14.6a"/>
+        <part repeat="0x3F800">00</part>
+        <interleave input="8" output="32">
+            <part crc="643fb282" name="a68-13.8j" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="11f74e32" name="a68-12.6j" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="f24158cf" name="a68-11.8h" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="83161ed0" name="a68-10.6h" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="32">
+            <part crc="a293cc2e" name="a68_09.4m" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="37662375" name="a68_08.6m" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="cf1a964c" name="a68_07.6n" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="05f9eb9a" name="a68_06.6p" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 7F 67 80 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 D2 00 48 00 00
+            00 00 C1 10 00 01 0A 0A
+            00 00 C0 CA 00 01 17 17
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="74"></nvram>
+
+    <remark>Guardian (US) (Toaplan / Taito America (Kitkorp License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

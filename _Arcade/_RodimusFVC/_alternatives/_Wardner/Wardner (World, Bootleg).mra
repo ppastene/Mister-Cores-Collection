@@ -1,0 +1,108 @@
+<misterromdescription>
+    <name>Wardner (World, Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Wardner</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Platform</category>
+
+    <setname>wardnerb</setname>
+    <parent>wardner</parent>
+    <mameversion>0289</mameversion>
+    <rbf>ToaplanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,00">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="3,2,1,0"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="30k 80k 50k+,50k 100k 50k+,30k Only,50k Only"/>
+        <dip name="Lives" bits="12,13" ids="1,3,4,5" values="3,0,1,2"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 00 00 00 00 00 01 00 FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 25 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="wardnerb.zip|wardner.zip">
+        <part crc="c5dd56fd" name="b25-31.6m"/>
+        <part crc="1392b60d" name="b25-28.10f"/>
+        <part crc="0ed848da" name="b25-27.8f"/>
+        <part crc="e5202ff8" name="b25-16.4k"/>
+        <part crc="79792c86" name="b25-26.7f"/>
+        <part repeat="0x8000">00</part>
+        <part crc="cc5b3f53" name="82s137.1d"/>
+        <part crc="47351d55" name="82s137.1e"/>
+        <part crc="70b537b9" name="82s137.3d"/>
+        <part crc="6edb2de8" name="82s137.3e"/>
+        <part crc="9dfffaff" name="82s131.3b"/>
+        <part crc="712bad47" name="82s131.3a"/>
+        <part crc="ac843ca6" name="82s131.2a"/>
+        <part crc="50452ff8" name="82s131.1a"/>
+        <part repeat="0xA800">00</part>
+        <part crc="9aab8ee2" name="b25-18.7m"/>
+        <part crc="95b68813" name="b25-19.8m"/>
+        <part repeat="0x8000">00</part>
+        <part crc="347f411b" name="b25-32.10m"/>
+        <interleave input="8" output="32">
+            <part crc="42ec01fb" name="b25-01.14c" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="6c0130b7" name="b25-02.16c" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="b923db99" name="b25-03.17c" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="8059573c" name="b25-04.19c" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="15d08848" name="b25-12.18f" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="cdd2d408" name="b25-15.23f" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="5a2aef4f" name="b25-14.21f" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="be21db2b" name="b25-13.19f" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="883ccaa3" name="b25-08.12f" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="d6ebd510" name="b25-11.16f" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="b9a61e81" name="b25-10.15f" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="585411b7" name="b25-09.14f" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            4E 46 EE 40 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 71 16 00 5D 00 01
+            00 00 71 1A 00 01 20 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="94"></nvram>
+
+    <remark>Wardner (World, Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

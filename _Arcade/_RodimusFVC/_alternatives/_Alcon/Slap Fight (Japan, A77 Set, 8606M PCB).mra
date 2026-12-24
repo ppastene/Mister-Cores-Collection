@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Slap Fight (Japan, A77 Set, 8606M PCB)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Alcon</series>
+    <year>1986</year>
+    <manufacturer>Toaplan / Taito</manufacturer>
+    <category>Shooter</category>
+
+    <setname>slapfigh</setname>
+    <parent>alcon</parent>
+    <mameversion>0289</mameversion>
+    <rbf>ToaplanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="7F,FF">
+        <dip name="Coin B" bits="0,1" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,3,0,1"/>
+        <dip name="Coin A" bits="2,3" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,3,0,1"/>
+        <dip name="Demo Sounds" bits="4" ids="Off,On"/>
+        <dip name="Screen Test" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Service Mode" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="1,2,3,5" values="2,0,3,1"/>
+        <dip name="Bonus Life" bits="12,13" ids="30000 100000,50000 200000,50000,100000" values="3,1,2,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Medium,Hard,Hardest" values="1,3,2,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 00 FF FF 7F FF FF FF 80 80 00 01 80 80
+            01 02 04 03 09 0A 0C 0B 06 05 0E 0D 13 14 11 12
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            03
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="slapfigh.zip|alcon.zip">
+        <part crc="674c0e0f" name="a77_00.8p"/>
+        <part crc="3c42e4a7" name="a77_01.8n"/>
+        <part crc="87f4705a" name="a77_02.12d"/>
+        <part repeat="0x6000">00</part>
+        <part crc="2ac7b943" name="a77_04.6f"/>
+        <part crc="33cadc93" name="a77_03.6g"/>
+        <part repeat="0x2000">00</part>
+        <part crc="a0efaf99" name="21_82s129.12q"/>
+        <part crc="a56d57e5" name="20_82s129.12m"/>
+        <part crc="5cbf9fbf" name="19_82s129.12n"/>
+        <part crc="4dc04453" name="14_82s129.2c"/>
+        <part crc="48ac3db4" name="15_82s129.8b"/>
+        <part crc="59490887" name="16_82s129.1e"/>
+        <part crc="d492e6c2" name="17_82s129.1c"/>
+        <part crc="aa0ca5a5" name="18_82s123.2b"/>
+        <part repeat="0x18E0">00</part>
+        <part crc="a70c81d9" name="a77_13.6a"/>
+        <part repeat="0x3F800">00</part>
+        <interleave input="8" output="32">
+            <part crc="8545d397" name="a77_12.8j" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="b1b7b925" name="a77_11.7j" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="422d946b" name="a77_10.8h" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="587113ae" name="a77_09.7h" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="32">
+            <part crc="b6358305" name="a77_08.6k" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="e92d9d60" name="a77_07.6m" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="5faeeea3" name="a77_06.6n" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="974e2ea9" name="a77_05.6p" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            33 E6 D2 40 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 5D 00 49 50 04
+            00 00 C1 18 00 07 2D 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="80"></nvram>
+
+    <remark>Slap Fight (Japan, A77 Set, 8606M PCB) (Toaplan / Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

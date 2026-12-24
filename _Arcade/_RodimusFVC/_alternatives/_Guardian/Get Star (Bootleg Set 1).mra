@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Get Star (Bootleg Set 1)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Guardian</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Action</category>
+
+    <setname>getstarb1</setname>
+    <parent>grdian</parent>
+    <mameversion>0289</mameversion>
+    <rbf>ToaplanZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="EF,FF">
+        <dip name="Coinage" bits="0,2" ids="3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C,Free Play" values="2,4,7,3,6,5,0"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Cabinet" bits="4" ids="Upright,Cocktail"/>
+        <dip name="Flip Screen" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="1,2,3,5" values="1,0,3,2"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Medium,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="12" ids="30k; 130k; then every 100k,50k; 200k; then every 150k" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 FF FF EF FF FF FF 80 80 00 01 80 80
+            01 02 04 03 09 0A 0C 0B 06 05 0E 0D 13 14 11 12
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            07
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="getstarb1.zip|grdian.zip">
+        <part crc="9afad7e0" name="getstar_14_b.8p"/>
+        <part crc="5feb0a60" name="getstar_13_b.8n"/>
+        <part crc="e3cfb1ba" name="getstar_12_b.8k"/>
+        <part crc="18daa44c" name="getstar_5_a.12e"/>
+        <part repeat="0x6000">00</part>
+        <part crc="e3d409e7" name="getstar_7_b.6f"/>
+        <part crc="6e5ac9d4" name="getstar_8_b.6g"/>
+        <part repeat="0x2000">00</part>
+        <part crc="d6360b4d" name="getstar_p7_a.12q"/>
+        <part crc="4ca01887" name="getstar_p5_a.12m"/>
+        <part crc="35eefbbb" name="getstar_p6_a.12n"/>
+        <part repeat="0x41D00">00</part>
+        <interleave input="8" output="32">
+            <part crc="643fb282" name="getstar_4_a.8j" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="11f74e32" name="getstar_2_a.7j" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="f24158cf" name="getstar_3_a.8h" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="83161ed0" name="getstar_1_a.7h" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="32">
+            <part crc="a293cc2e" name="getstar_6_b.4m" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="37662375" name="getstar_9_b.6m" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="cf1a964c" name="getstar_10_b.6n" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="05f9eb9a" name="getstar_11_b.6p" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 7F 67 80 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 D2 00 48 00 00
+            00 00 C1 10 00 01 0A 0A
+            00 00 C0 CA 00 01 17 17
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="74"></nvram>
+
+    <remark>Get Star (Bootleg Set 1)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
