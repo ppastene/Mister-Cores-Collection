@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Dangerous Dungeons</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Dangerous Dungeons</series>
+    <year>1992</year>
+    <manufacturer>The Game Room</manufacturer>
+    <category>Maze</category>
+
+    <setname>ddungeon</setname>
+    <parent>ddungeon</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Technos6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="00,9D">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,4C/3C,4C/4C,3C/3C,2C/2C,1C/1C,3C/4C,2C/3C,2C/4C,1C/2C,1C/3C,1C/4C" values="3,2,7,1,6,11,15,10,5,0,14,9,13,4,8,12"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,4C/3C,4C/4C,3C/3C,2C/2C,1C/1C,3C/4C,2C/3C,2C/4C,1C/2C,1C/3C,1C/4C" values="3,2,7,1,6,11,15,10,5,0,14,9,13,4,8,12"/>
+        <dip name="Lives" bits="8,9" ids="1,2,3,4"/>
+        <dip name="Difficulty" bits="12,15" ids="Easy,Medium,Hard,Hardest" values="15,9,7,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 44 FF FF 17 00 9D FF 80 80 80 00 01 80
+            04 03 01 02 05 06 13 14 0C 0B 09 0A 0D 0E 11 12
+            16 07 0F 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ddungeon.zip">
+        <part crc="a6e7f608" name="dd26.26"/>
+        <part crc="922e719c" name="dd25.25"/>
+        <part repeat="0x10000">00</part>
+        <part crc="ef1af99a" name="dd30.30"/>
+        <part crc="f5232d03" name="63701.bin"/>
+        <part crc="34cbb2d3" name="dd_mcu.bin"/>
+        <part repeat="0x33800">00</part>
+        <part crc="d976b78d" name="dd20.20"/>
+        <part repeat="0x18000">00</part>
+        <interleave input="8" output="16">
+            <part crc="3deacae9" name="dd78.78" offset="0x0" length="0x8000" map="01"/>
+            <part crc="5a2f31eb" name="dd109.109" offset="0x0" length="0x8000" map="10"/>
+        </interleave>
+        <part repeat="0x30000">00</part>
+        <part crc="34755de3" name="21j-6"/>
+        <part crc="904de6f8" name="21j-7"/>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="16">
+            <part crc="e912ca81" name="dd117.117" offset="0x0" length="0x8000" map="01"/>
+            <part crc="43264ad8" name="dd113.113" offset="0x0" length="0x8000" map="10"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 99 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 09 15 00 9C 4B 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="156"></nvram>
+
+    <remark>Dangerous Dungeons (Set 1) (The Game Room)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

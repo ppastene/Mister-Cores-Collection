@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Toffy (Unencrypted)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Toffy</series>
+    <year>1993</year>
+    <manufacturer>Midas</manufacturer>
+    <category>Maze</category>
+
+    <setname>toffya</setname>
+    <parent>toffy</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Technos6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="00,89">
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,2C/2C,1C/1C,4C/5C,4 Coins/6 Credits,3C/5C,1C/2C,3 Coins/6 Credits,2C/5C,2C/6C,1C/5C,1C/6C" values="3,2,7,1,6,5,0,11,15,10,4,14,9,13,8,12"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,2C/2C,1C/1C,4C/5C,4 Coins/6 Credits,3C/5C,1C/2C,3 Coins/6 Credits,2C/5C,2C/6C,1C/5C,1C/6C" values="3,2,7,1,6,5,0,11,15,10,4,14,9,13,8,12"/>
+        <dip name="Lives" bits="8,9" ids="2,3,4,5"/>
+        <dip name="Bonus Life" bits="11,12" ids="30k; 50k and 100k,50k and 100k,100k and 200k,None" values="2,1,3,0"/>
+        <dip name="Difficulty" bits="14,15" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 2B FF FF 17 00 89 FF 80 80 80 00 01 80
+            04 03 01 02 05 06 13 14 0C 0B 09 0A 0D 0E 11 12
+            16 07 0F 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="toffya.zip|toffy.zip">
+        <part crc="a27f1b49" name="mde2.u70" offset="0x8000" length="0x8000"/>
+        <part crc="a27f1b49" name="mde2.u70" offset="0x0" length="0x8000"/>
+        <part repeat="0x10000">00</part>
+        <part crc="541bd7f0" name="mde1.u142" offset="0x8000" length="0x8000"/>
+        <part repeat="0x38000">00</part>
+        <part crc="6ddc2867" name="mde7.u35"/>
+        <part repeat="0x10000">00</part>
+        <interleave input="8" output="16">
+            <part crc="9506b10d" name="mde4.u78" offset="0x0" length="0x10000" map="01"/>
+            <part crc="77c097cc" name="mde3.u77" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part repeat="0x60000">00</part>
+        <interleave input="8" output="16">
+            <part crc="aeef092a" name="mde6.u80" offset="0x0" length="0x10000" map="01"/>
+            <part crc="14b52f76" name="mde5.u79" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 99 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 09 13 00 A0 20 FF
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="160"></nvram>
+
+    <remark>Toffy (Unencrypted) (Midas)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

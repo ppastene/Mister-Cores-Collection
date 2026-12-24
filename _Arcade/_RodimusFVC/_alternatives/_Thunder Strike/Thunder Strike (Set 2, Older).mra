@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>Thunder Strike (Set 2, Older)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Thunder Strike</series>
+    <year>1991</year>
+    <manufacturer>The Game Room</manufacturer>
+    <category>Shooter</category>
+
+    <setname>tstrikea</setname>
+    <parent>tstrike</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Technos6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="10,11" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Lives" bits="12,13" ids="1,2,3,4" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="14,15" ids="100k and 200k,200k and 300k,300k and 400k,400k and 500k" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 04 00 04 FF FF 17 FF FF FF 80 80 80 00 01 80
+            04 03 01 02 05 06 13 14 0C 0B 09 0A 0D 0E 11 12
+            16 07 0F 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tstrikea.zip|tstrike.zip">
+        <part crc="871b10bc" name="tstrike.26"/>
+        <part crc="b6a0c2f3" name="tstrike.25"/>
+        <part crc="363816fa" name="tstrike.24"/>
+        <part repeat="0x8000">00</part>
+        <part crc="3f3f04a1" name="tstrike.30"/>
+        <part crc="f5232d03" name="63701.bin"/>
+        <part crc="34cbb2d3" name="68705prt.mcu"/>
+        <part repeat="0x33800">00</part>
+        <part crc="b6b8bfa0" name="tstrike.20"/>
+        <part repeat="0x18000">00</part>
+        <interleave input="8" output="16">
+            <part crc="88284aec" name="tstrike.78" offset="0x0" length="0x10000" map="01"/>
+            <part crc="c6640aed" name="21j-9" offset="0x0" length="0x10000" map="01"/>
+            <part crc="8c2cd0bb" name="tstrike.109" offset="0x0" length="0x10000" map="10"/>
+            <part crc="5fb42e7c" name="21j-j" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="8a2c09fc" name="tstrike.94"/>
+        <part crc="1812eecb" name="tstrike.95"/>
+        <part repeat="0x28000">00</part>
+        <interleave input="8" output="16">
+            <part crc="f7122c0d" name="tstrike.117" offset="0x0" length="0x10000" map="01"/>
+            <part crc="40507a76" name="21j-b" offset="0x0" length="0x10000" map="01"/>
+            <part crc="a13c7b62" name="tstrike.115" offset="0x0" length="0x10000" map="01"/>
+            <part crc="cb4f231b" name="21j-d" offset="0x0" length="0x10000" map="01"/>
+            <part crc="5ad60938" name="tstrike.113" offset="0x0" length="0x10000" map="10"/>
+            <part crc="6ba152f6" name="21j-f" offset="0x0" length="0x10000" map="10"/>
+            <part crc="7b9c87ad" name="tstrike.111" offset="0x0" length="0x10000" map="10"/>
+            <part crc="65c7517d" name="21j-h" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 99 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 0C F5 00 55 42 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="85"></nvram>
+
+    <remark>Thunder Strike (Set 2, Older) (The Game Room)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

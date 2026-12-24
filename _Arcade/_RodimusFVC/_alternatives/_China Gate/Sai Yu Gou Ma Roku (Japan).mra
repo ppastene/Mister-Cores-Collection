@@ -1,0 +1,88 @@
+<misterromdescription>
+    <name>Sai Yu Gou Ma Roku (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>China Gate</series>
+    <year>1988</year>
+    <manufacturer>Technos Japan</manufacturer>
+    <category>Beat 'em up</category>
+
+    <setname>saiyugou</setname>
+    <parent>chinagat</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Technos6809</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Left Attack,Jump,Right Attack,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="BF,E7">
+        <dip name="Coin A" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Coin B" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C" values="0,1,2,7,6,5,4,3"/>
+        <dip name="Flip Screen" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Hardest" values="1,3,2,0"/>
+        <dip name="Demo Sounds" bits="10" ids="Off,On"/>
+        <dip name="Timer" bits="12,13" ids="50,55,60,70" values="0,2,3,1"/>
+        <dip name="Lives" bits="14,15" ids="1,2,3,4" values="0,3,2,1"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 00 00 0E BF E7 FF FF FF 80 00 01 80 80 80
+            00 11 12 17 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 04 03 01 02 05 06 07 13
+            0C 0B 09 0A 0D 0E 0F 14 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="saiyugou.zip|chinagat.zip">
+        <part crc="aa8132a2" name="23j3-0.51" offset="0x18000" length="0x8000"/>
+        <part crc="aa8132a2" name="23j3-0.51" offset="0x0" length="0x18000"/>
+        <part crc="9ffcadb6" name="23j0-0.40"/>
+        <part repeat="0x18000">00</part>
+        <part crc="2914af38" name="23j4-0.48" offset="0x18000" length="0x8000"/>
+        <part crc="2914af38" name="23j4-0.48" offset="0x0" length="0x18000"/>
+        <part crc="86d33df0" name="23j6-0.18"/>
+        <interleave input="8" output="16">
+            <part crc="b745cac4" name="saiyugou_a-13" offset="0x0" length="0x10000" map="01"/>
+            <part crc="3c864299" name="saiyugou_a-12" offset="0x0" length="0x10000" map="01"/>
+            <part crc="2f268f37" name="saiyugou_a-15" offset="0x0" length="0x10000" map="10"/>
+            <part crc="aef814c8" name="saiyugou_a-14" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part crc="f91f1001" name="23j1-0.53"/>
+        <part crc="8b6f26e9" name="23j2-0.52"/>
+        <interleave input="8" output="16">
+            <part crc="2f445030" name="23j7-0.103" offset="0x0" length="0x20000" map="01"/>
+            <part crc="237f725a" name="23j8-0.102" offset="0x0" length="0x20000" map="01"/>
+            <part crc="8caf6097" name="23j9-0.101" offset="0x0" length="0x20000" map="10"/>
+            <part crc="f678594f" name="23ja-0.100" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0F 30 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 0C 83 00 23 00 21
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="35"></nvram>
+
+    <remark>Sai Yu Gou Ma Roku (Japan) (Technos Japan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
