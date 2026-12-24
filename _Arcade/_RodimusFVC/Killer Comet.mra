@@ -1,0 +1,78 @@
+<misterromdescription>
+    <name>Killer Comet</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Killer Comet</series>
+    <year>1980</year>
+    <manufacturer>Centuri (Game Plan license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>killcom</setname>
+    <parent>killcom</parent>
+    <mameversion>0289</mameversion>
+    <rbf>GamePlan</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire Right,Fire Up,Hyperspace,Fire Left,Coin,Start 1P,Start 2P,Pause,-,-,-,Do Tests,Select Test,Tilt" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Coinage P1/P2" bits="0,1" ids="1 Credit/2 Credits,2 Credits/3 Credits,2 Credits/4 Credits,Free Play" values="3,2,1,0"/>
+        <dip name="Unused" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3" ids="4,5"/>
+        <dip name="Reaction" bits="6,7" ids="Slowest,Slow,Fast,Fastest" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 00 00 02 FF FF FF FF 1F FF FF FF 00 01 80 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 15 16 18 17 12 11 00 00 00 00
+            00 14 00 13 08 06 07 05 03 02 04 01 10 0E 0F 0D
+            0B 0A 0C 09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="killcom.zip">
+        <part repeat="0x4000">00</part>
+        <part crc="a01cbb9a" name="killcom.e2"/>
+        <part crc="bb3b4a93" name="killcom.f2"/>
+        <part crc="86ec68b2" name="killcom.g2"/>
+        <part crc="28d8c6a1" name="killcom.j2"/>
+        <part crc="33ef5ac5" name="killcom.j1"/>
+        <part crc="49cb13e2" name="killcom.g1"/>
+        <part crc="ef652762" name="killcom.f1"/>
+        <part crc="bc19dcb7" name="killcom.e1"/>
+        <part crc="77d4890d" name="killsnd.e1"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            05 40 7E 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 88 00 02 47 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="2"></nvram>
+
+    <remark>Killer Comet (Centuri (Game Plan License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

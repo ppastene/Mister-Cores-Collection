@@ -1,0 +1,85 @@
+<misterromdescription>
+    <name>Trivia Quest</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Trivia Quest</series>
+    <year>1984</year>
+    <manufacturer>Techstar / Sunn</manufacturer>
+    <category>Quiz</category>
+
+    <setname>trvquest</setname>
+    <parent>trvquest</parent>
+    <mameversion>0289</mameversion>
+    <rbf>GamePlan</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Answer A,Answer B,Answer C,Answer D,Coin,Start 1P,Start 2P,Pause,-,-,-,Do Tests,Select Test,Tilt" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="F9,FF">
+        <dip name="Coinage" bits="0,2" ids="4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,Free Play" values="6,5,4,1,2,3,0"/>
+        <dip name="Unknown" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 94 00 00 F9 FF FF FF FF FF FF FF 00 01 80 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 15 11 00 00 00 00 00 00 00 00
+            08 07 06 05 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="trvquest.zip">
+        <part crc="2ff7f370" name="rom3"/>
+        <part crc="b1adebcb" name="rom4"/>
+        <part crc="2fc10a15" name="rom5"/>
+        <part crc="fabf4846" name="rom6"/>
+        <part crc="a9f56551" name="rom7"/>
+        <part crc="c8368f69" name="romi"/>
+        <part crc="f3aa8a08" name="romh" offset="0x0" length="0x1000"/>
+        <part repeat="0x1000">00</part>
+        <part crc="f3aa8a08" name="romh" offset="0x1000" length="0x1000"/>
+        <part crc="f85f8e48" name="romg"/>
+        <part crc="2bffdcab" name="romf"/>
+        <part crc="3ff66402" name="rome"/>
+        <part crc="4e21653f" name="romd"/>
+        <part crc="081a5322" name="romc"/>
+        <part crc="819ab451" name="romb"/>
+        <part crc="b4bcaf33" name="roma"/>
+    </rom>
+
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="8192"></nvram>
+
+    <remark>Trivia Quest (Techstar / Sunn)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

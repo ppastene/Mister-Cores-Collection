@@ -1,0 +1,95 @@
+<misterromdescription>
+    <name>Megatack (Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Megatack</series>
+    <year>1980</year>
+    <manufacturer>Centuri (Game Plan license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>megatacka</setname>
+    <parent>megatack</parent>
+    <mameversion>0289</mameversion>
+    <rbf>GamePlan</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-,Do Tests,Select Test,Tilt" default="A,Select,Start,R,L"/>
+
+    <switches default="FF,FF,80,00">
+        <dip name="Coinage P1/P2" bits="0,1" ids="1 Credit/2 Credits,2 Credits/3 Credits,2 Credits/4 Credits,Free Play" values="3,2,1,0"/>
+        <dip name="Lives" bits="3" ids="3,4" values="1,0"/>
+        <dip name="Bonus Life" bits="8,10" ids="20000,30000,40000,50000,60000,70000,80000,90000" values="7,6,5,4,3,2,1,0"/>
+        <dip name="Monitor View" bits="12" ids="Direct,Mirror" values="1,0"/>
+        <dip name="Monitor Orientation" bits="13" ids="Horizontal,Vertical" values="1,0"/>
+        <dip name="Flip Screen" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Sound Test A 0" bits="16" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 1" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 2" bits="18" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 3" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 4" bits="20" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 5" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 6" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test Enable" bits="23" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 0" bits="24" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 1" bits="25" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 2" bits="26" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 3" bits="27" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 4" bits="28" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 5" bits="29" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 6" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 7" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 00 00 00 FF FF 80 00 1F FF FF FF 00 01 02 03
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 15 16 18 17 12 11 00 00 00 00
+            00 14 00 13 00 05 00 00 03 00 04 00 00 0D 00 00
+            0B 00 0C 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="megatacka.zip|megatack.zip">
+        <part repeat="0x4000">00</part>
+        <part crc="9664c7b1" name="meg-e2.e2"/>
+        <part crc="67c42523" name="meg-f2.f2"/>
+        <part crc="71f36604" name="meg-g2.g2"/>
+        <part crc="4ddcc145" name="meg-j2.j2"/>
+        <part crc="911d5d9a" name="meg-j1.j1"/>
+        <part crc="22a51c9b" name="meg-g1.g1"/>
+        <part crc="2ffa51ac" name="meg-f1.f1"/>
+        <part crc="01dbe4ad" name="meg-e1.e1"/>
+        <part crc="0c186bdb" name="megatsnd.e1"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 24 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 C4 00 0F 00 1A
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="15"></nvram>
+
+    <remark>Megatack (Set 2) (Centuri (Game Plan License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

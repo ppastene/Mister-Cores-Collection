@@ -1,0 +1,79 @@
+<misterromdescription>
+    <name>Leprechaun</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Leprechaun</series>
+    <year>1982</year>
+    <manufacturer>Pacific Polytechnical Corp.</manufacturer>
+    <category>Maze</category>
+
+    <setname>leprechn</setname>
+    <parent>leprechn</parent>
+    <mameversion>0289</mameversion>
+    <rbf>GamePlan</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>0</num_buttons>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-,Do Tests,Select Test,Tilt" default="Select,Start,R,L"/>
+
+    <switches default="D4,7E,0F">
+        <dip name="Cabinet" bits="2" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Free Play" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="6,7" ids="1C/1C,1C/2C,1C/3C,1C/4C" values="3,1,2,0"/>
+        <dip name="Demo Sounds" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="11" ids="3,4" values="1,0"/>
+        <dip name="Bonus Life" bits="14,15" ids="30000,60000,90000,None" values="1,2,0,3"/>
+        <dip name="Coin B" bits="16,17" ids="1C/1C,1C/5C,1C/6C,1C/7C" values="3,1,2,0"/>
+        <dip name="Max Credits" bits="18,19" ids="10,20,30,40" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 D4 7E 0F FF 3F FF FF FF 00 01 02 80
+            80 80 80 80 1A 1C 00 1B 00 1D 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 15 16 18 00 12 11 00 00 00 00
+            00 14 00 13 00 00 00 00 03 02 04 01 00 00 00 00
+            0B 0A 0C 09
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="leprechn.zip">
+        <part crc="2c4a46ca" name="1.u13"/>
+        <part crc="6ed26b3e" name="2.u14"/>
+        <part crc="b5f79fd8" name="3.u15"/>
+        <part crc="6c12a065" name="4.u16"/>
+        <part crc="21ddb539" name="5.u17"/>
+        <part crc="03c34dce" name="6.u18"/>
+        <part crc="7e06d56d" name="7.u19"/>
+        <part crc="097ede60" name="8.u20"/>
+        <part crc="6651e294" name="lepsound"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 5A 3C 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 02 CA 00 50 55 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="80"></nvram>
+
+    <remark>Leprechaun (Set 1) (Pacific Polytechnical Corp.)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,93 @@
+<misterromdescription>
+    <name>Challenger</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Challenger</series>
+    <year>1981</year>
+    <manufacturer>Centuri</manufacturer>
+    <category>Shooter</category>
+
+    <setname>challeng</setname>
+    <parent>challeng</parent>
+    <mameversion>0289</mameversion>
+    <rbf>GamePlan</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Bomb,Warp,-,Coin,Start 1P,Start 2P,Pause,-,-,-,Do Tests,Select Test,Tilt" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,DF,80,00">
+        <dip name="Coinage P1/P2" bits="0,1" ids="1 Credit/2 Credits,2 Credits/3 Credits,2 Credits/4 Credits,Free Play" values="3,2,1,0"/>
+        <dip name="Lives" bits="6,7" ids="3,4,5,6" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="8,10" ids="20000,30000,40000,50000,60000,70000,80000,90000" values="1,0,7,6,5,4,3,2"/>
+        <dip name="Monitor View" bits="12" ids="Direct,Mirror" values="1,0"/>
+        <dip name="Monitor Orientation" bits="13" ids="Horizontal,Vertical" values="1,0"/>
+        <dip name="Flip Screen" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Sound Test A 0" bits="16" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 1" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 2" bits="18" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 3" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 4" bits="20" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 5" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test A 6" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test Enable" bits="23" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 0" bits="24" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 1" bits="25" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 2" bits="26" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 3" bits="27" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 4" bits="28" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 5" bits="29" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 6" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Sound Test B 7" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 FF DF 80 00 FF FF FF FF 00 01 02 03
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 15 16 18 17 12 11 00 00 00 00
+            00 14 00 13 07 05 00 06 03 00 04 00 0F 0D 00 0E
+            0B 00 0C 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="challeng.zip">
+        <part repeat="0x2000">00</part>
+        <part crc="b30fe7f5" name="chall.6"/>
+        <part crc="34c6a88e" name="chall.5"/>
+        <part crc="0ddc18ef" name="chall.4"/>
+        <part crc="6ce03312" name="chall.3"/>
+        <part crc="948912ad" name="chall.2"/>
+        <part crc="7c71a9dc" name="chall.1"/>
+        <part crc="1b2bffd2" name="chall.snd"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 36 24 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 CC 00 0F 00 1F
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="15"></nvram>
+
+    <remark>Challenger (Centuri)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
