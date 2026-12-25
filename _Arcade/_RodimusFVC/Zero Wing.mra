@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Zero Wing</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Zero Wing</series>
+    <year>1989</year>
+    <manufacturer>Toaplan</manufacturer>
+    <category>Shooter</category>
+
+    <setname>zerowing</setname>
+    <parent>zerowing</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00,00">
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,2C/1C,1C/1C,2C/3C,1C/2C" values="3,2,2,1,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/2C,1C/3C,1C/4C,1C/6C" values="2,0,3,1,0,1,2,3"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="200k 700k 500k+,500k 1500k 1000k+,500k Only,None"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On"/>
+        <dip name="Region" bits="17" ids="USA,Europe"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 00 00 00 00 00 00 80 80 80 00 01 02
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="zerowing.zip">
+        <part crc="e7b72383" name="o15-13.rom"/>
+        <part repeat="0x2000">00</part>
+        <part crc="bc88cced" name="tp015_14.prom14.3d"/>
+        <part crc="a1e17492" name="tp015_15.prom15.2c"/>
+        <part repeat="0x5FC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="e697ecb9" name="o15-11ii.bin" offset="0x0" length="0x8000" map="01"/>
+            <part crc="13764e95" name="o15-09.rom" offset="0x0" length="0x20000" map="01"/>
+            <part crc="b29ee3ad" name="o15-12ii.bin" offset="0x0" length="0x8000" map="10"/>
+            <part crc="351ba71a" name="o15-10.rom" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xA0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="4e5dd246" name="o15-05.rom" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="efc40e99" name="o15-07.rom" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="c8c6d428" name="o15-06.rom" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="1b019eab" name="o15-08.rom" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="7f245fd3" name="o15-03.rom" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="70570e43" name="o15-01.rom" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="0b1a1289" name="o15-04.rom" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="724b487f" name="o15-02.rom" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0F 5A 5B E0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 1A 1E 00 68 00 10
+            00 00 1A 20 00 01 50 50
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="105"></nvram>
+
+    <remark>Zero Wing (2P Set) (Toaplan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

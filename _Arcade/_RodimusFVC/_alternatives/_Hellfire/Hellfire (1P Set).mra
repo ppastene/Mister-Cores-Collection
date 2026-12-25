@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>Hellfire (1P Set)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Hellfire</series>
+    <year>1989</year>
+    <manufacturer>Toaplan (Taito license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>hellfire1</setname>
+    <parent>hellfire</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,00,02">
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,2C/1C,1C/1C,2C/3C,1C/2C" values="3,2,2,1,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/2C,1C/3C,1C/4C,1C/6C" values="2,0,3,1,0,1,2,3"/>
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="70k 270k 200k+,100k 350k 250k+,100k Only,200k Only"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes" values="1,0"/>
+        <dip name="Region" bits="16,17" ids="Europe,Europe,USA,Japan" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 00 00 00 01 00 02 80 80 80 00 01 02
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="hellfire1.zip|hellfire.zip">
+        <part crc="4058fa67" name="b90_03.11e"/>
+        <part repeat="0x2000">00</part>
+        <part crc="bc88cced" name="13.rom13.3w"/>
+        <part crc="a1e17492" name="12.rom12.6b"/>
+        <part repeat="0x5FC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="034966d3" name="b90_01.10m" offset="0x0" length="0x20000" map="01"/>
+            <part crc="06dd24c7" name="b90_02.9m" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xB0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="ea6150fc" name="b90_04.7x" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="cf5b0252" name="b90_06.7t" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="bb52c507" name="b90_05.7v" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="b98af263" name="b90_07.7r" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="c33e543c" name="b90_11.3a" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="cf01009e" name="b90_09.3d" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="35fd1092" name="b90_10.3c" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="3404a5e3" name="b90_08.3f" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0D C2 7D D0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 21 30 00 C2 00 08
+            00 00 21 E9 00 01 14 14
+            00 00 23 57 00 21 2E 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="228"></nvram>
+
+    <remark>Hellfire (1P Set) (Toaplan (Taito License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

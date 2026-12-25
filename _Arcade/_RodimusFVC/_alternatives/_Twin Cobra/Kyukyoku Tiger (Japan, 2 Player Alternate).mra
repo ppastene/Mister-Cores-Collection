@@ -1,0 +1,120 @@
+<misterromdescription>
+    <name>Kyukyoku Tiger (Japan, 2 Player Alternate)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Twin Cobra</series>
+    <year>1987</year>
+    <manufacturer>Toaplan / Taito</manufacturer>
+    <category>Shooter</category>
+
+    <setname>ktigera</setname>
+    <parent>twincobr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,80">
+        <dip name="Coin A" bits="4,5" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+        <dip name="Bonus Life" bits="10,11" ids="50k 200k 150k+,70k 270k 200k+,100k Only,None" values="1,0,2,3"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 10 00 00 00 00 00 01 80 00 80 80 80 00 01 80
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="ktigera.zip|twincobr.zip">
+        <part crc="1a8f1e10" name="b30_05.4f"/>
+        <part crc="265b6f32" name="d70015u_gxc-03_mcu_74002"/>
+        <part repeat="0x1400">00</part>
+        <part crc="24e7d62f" name="82s129.d3"/>
+        <part crc="a50cef09" name="82s129.d4"/>
+        <part crc="f72482db" name="82s123.d2"/>
+        <part crc="bc88cced" name="82s123.e18"/>
+        <part crc="4fb5df2a" name="82s123.b24"/>
+        <part repeat="0x5DA0">00</part>
+        <interleave input="8" output="16">
+            <part crc="07f64d13" name="b30_01.7j" offset="0x0" length="0x10000" map="01"/>
+            <part crc="1d63e9c4" name="b30_02.8j" offset="0x0" length="0x8000" map="01"/>
+            <part crc="41be6978" name="b30_03.7h" offset="0x0" length="0x10000" map="10"/>
+            <part crc="03957a30" name="b30_04.8h" offset="0x0" length="0x8000" map="10"/>
+        </interleave>
+        <part repeat="0xC0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="15b3991d" name="b30_16.20b" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="d9e2e55d" name="b30_15.18b" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="13daeac8" name="b30_13.18c" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="8cc79357" name="b30_14.20c" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="b5d48389" name="b30_12.16c" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="97f20fdc" name="b30_11.14c" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="170c01db" name="b30_10.12c" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="44f5accd" name="b30_09.10c" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="0a254133" name="b30_08.8c" offset="0x0" length="0x4000" map="0001"/>
+            <part crc="e9e2d4b1" name="b30_07.10b" offset="0x0" length="0x4000" map="0010"/>
+            <part crc="a599d845" name="b30_06.8b" offset="0x0" length="0x4000" map="0100"/>
+            <part crc="0a254133" name="b30_08.8c" offset="0x0" length="0x4000" map="1000"/>
+        </interleave>
+        <part repeat="0x90000">00</part>
+        <interleave input="8" output="32">
+            <part crc="cb4092b8" name="b30_20.12d" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="9cb8675e" name="b30_19.14d" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="806fb374" name="b30_18.15d" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="4264bff8" name="b30_17.16d" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            6C B8 CE 70 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 12 80 01 6C 00 01
+            00 00 14 8F 00 01 2D 2D
+            00 00 14 91 00 01 2D 2D
+            00 00 14 93 00 01 2D 2D
+            00 00 14 95 00 01 03 03
+            00 00 14 97 00 01 00 00
+            00 00 14 99 00 01 00 00
+            00 00 14 9B 00 01 00 00
+            00 00 14 9D 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="372"></nvram>
+
+    <remark>Kyukyoku Tiger (Japan, 2 Player Alternate) (Toaplan / Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

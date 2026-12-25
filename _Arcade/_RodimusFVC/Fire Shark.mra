@@ -1,0 +1,101 @@
+<misterromdescription>
+    <name>Fire Shark</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Fire Shark</series>
+    <year>1990</year>
+    <manufacturer>Toaplan</manufacturer>
+    <category>Shooter</category>
+
+    <setname>fireshrk</setname>
+    <parent>fireshrk</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00,02">
+        <dip name="Unknown" bits="0" ids="Off,On"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="3,2,1,0"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Medium,Hard,Hardest" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="50K; every 150K,70K; every 200K,100K,None" values="1,0,2,3"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes" values="1,0"/>
+        <dip name="Show Territory Notice" bits="16" ids="No,Yes" values="1,0"/>
+        <dip name="Region" bits="17,18" ids="Europe,USA,USA (Romstar)" values="1,2,0"/>
+        <dip name="Unknown" bits="19" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 10 00 00 00 00 00 00 00 02 80 80 80 00 01 02
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 00 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fireshrk.zip">
+        <part crc="43523032" name="hd647180_tp-017.8m"/>
+        <part repeat="0x2000">00</part>
+        <part crc="bc88cced" name="prom14.25b"/>
+        <part crc="a1e17492" name="prom15.20c"/>
+        <part repeat="0x5FC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="f0c70e6f" name="09.8j" offset="0x0" length="0x8000" map="01"/>
+            <part crc="6beac378" name="o17_11ii.7j" offset="0x0" length="0x20000" map="01"/>
+            <part crc="9d253d77" name="10.8l" offset="0x0" length="0x8000" map="10"/>
+            <part crc="6adb6eb5" name="o17_12ii.7l" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xA0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="565315f8" name="o17_05.12j" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="4c4b735c" name="o17_07.12l" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="95262d4c" name="o17_06.13j" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="95c6586c" name="o17_08.13l" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="ea12e491" name="o17_01.1d" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="68723dc9" name="o17_03.5d" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="32a13a9f" name="o17_02.3d" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="fe0ecb13" name="o17_04.7d" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0C AC 66 68 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 1A E8 01 94 00 01
+            00 00 1C 29 00 01 2D 2D
+            00 00 1D C5 00 1D 2D 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="434"></nvram>
+
+    <remark>Fire Shark (Toaplan)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

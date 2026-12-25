@@ -1,0 +1,63 @@
+<misterromdescription>
+    <name>Puzzle King</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Puzzle King</series>
+    <year>2002</year>
+    <manufacturer>K1 Soft</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>4in1boot</setname>
+    <parent>4in1boot</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FE,83">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="1,2" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Coinage" bits="3,6" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,4C/3C,4C/4C,3C/3C,2C/2C,1C/1C,3C/4C,2C/3C,2C/4C,1C/2C,1C/3C,1C/4C" values="3,7,2,11,6,1,0,5,10,15,4,9,8,14,13,12"/>
+        <dip name="Free Play" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="1,2,3,4" values="2,0,3,1"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            18 00 00 80 7F 7F FF FE 83 FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 15 17 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="4in1boot.zip">
+        <part crc="c894ac80" name="u35"/>
+        <interleave input="8" output="16">
+            <part crc="e22d3fa2" name="u74" offset="0x0" length="0x80000" map="01"/>
+            <part crc="71815878" name="u52" offset="0x0" length="0x80000" map="10"/>
+        </interleave>
+        <part crc="94b09b0e" name="u14"/>
+        <part repeat="0xB0000">00</part>
+        <part crc="6c1fbc9c" name="u78"/>
+    </rom>
+
+    <remark>Puzzle King (PacMan 2, Tetris, HyperMan 2, Snow Bros.) (K1 Soft)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

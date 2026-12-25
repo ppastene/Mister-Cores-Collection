@@ -1,0 +1,68 @@
+<misterromdescription>
+    <name>New HyperMan (3-In-1 With Cookie & Bibi & HyperMan) (Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>New HyperMan</series>
+    <year>1998</year>
+    <manufacturer>SemiCom / XESS</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>3in1semia</setname>
+    <parent>3in1semi</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FE,80">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="1,3" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C" values="0,1,2,3,7,5,6,4"/>
+        <dip name="Difficulty" bits="4,6" ids="Level 1,Level 2,Level 3,Level 4,Level 5,Level 6,Level 7,Level 8" values="2,1,0,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Free Play" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            15 00 00 84 00 00 F0 FE 80 FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="3in1semia.zip|3in1semi.zip">
+        <part crc="e40481da" name="u35.bin"/>
+        <interleave input="8" output="16">
+            <part crc="555ae716" name="u74.bin" offset="0x0" length="0x40000" map="01"/>
+            <part crc="388334a8" name="u52.bin" offset="0x0" length="0x40000" map="10"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <part crc="c83c11be" name="u14.bin"/>
+        <part repeat="0x2000">00</part>
+        <part crc="85deba7c" name="protdata.bin"/>
+        <part repeat="0xADE00">00</part>
+        <part crc="9d705249" name="u75.bin"/>
+        <part crc="b65f5d79" name="u76.bin"/>
+        <part crc="b9728be9" name="u77.bin"/>
+        <part crc="aefad49e" name="u78.bin"/>
+    </rom>
+
+    <remark>New HyperMan (3-In-1 With Cookie & Bibi & HyperMan) (Set 2) (SemiCom / XESS)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,123 @@
+<misterromdescription>
+    <name>Flying Shark (Bootleg With 8741)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Flying Shark</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>fsharkbt</setname>
+    <parent>fshark</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,80">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="2C/1C,1C/1C,1C/2C" values="1,0,2"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,1C/2C" values="1,0,2"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="50k 200k 150k+,70k 270k 200k+,50k Only,100k Only"/>
+        <dip name="Lives" bits="12,13" ids="1,2,3,5" values="2,3,0,1"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0C 10 00 01 00 00 00 01 80 00 80 80 80 00 01 80
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 16 15 24 11 12 13 14 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fsharkbt.zip|fshark.zip">
+        <part crc="cdd1a153" name="b02_16.l5"/>
+        <part crc="45d4d1b1" name="mcu-1.bpr"/>
+        <part crc="651336d1" name="mcu-2.bpr"/>
+        <part crc="df88e79b" name="mcu-3.bpr"/>
+        <part crc="a2094a7f" name="mcu-4.bpr"/>
+        <part crc="f97a58da" name="mcu-5.bpr"/>
+        <part crc="ffcc422d" name="mcu-6.bpr"/>
+        <part crc="0cd30d49" name="mcu-7.bpr"/>
+        <part crc="3379bbff" name="mcu-8.bpr"/>
+        <part crc="24e7d62f" name="clr2.bpr"/>
+        <part crc="a50cef09" name="clr1.bpr"/>
+        <part crc="016fe2f7" name="clr3.bpr"/>
+        <part repeat="0x5D00">00</part>
+        <interleave input="8" output="16">
+            <part crc="ef30f563" name="r18" offset="0x0" length="0x10000" map="01"/>
+            <part crc="0e18d25f" name="r17" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part repeat="0xD0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="733b9997" name="b02_12.h20" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="8b70ef32" name="b02_15.h24" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="f711ba7d" name="b02_14.h23" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="62532cd3" name="b02_13.h21" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="32">
+            <part crc="ef0cf49c" name="b02_08.h13" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="f5799422" name="b02_11.h18" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="4bd099ff" name="b02_10.h16" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="230f1582" name="b02_09.h15" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="e669f80e" name="b02_07-1.h11" offset="0x0" length="0x4000" map="0001"/>
+            <part crc="5e53ae47" name="b02_06-1.h10" offset="0x0" length="0x4000" map="0010"/>
+            <part crc="a8b05bd0" name="b02_05-1.h8" offset="0x0" length="0x4000" map="0100"/>
+            <part crc="e669f80e" name="b02_07-1.h11" offset="0x0" length="0x4000" map="1000"/>
+        </interleave>
+        <part repeat="0x90000">00</part>
+        <interleave input="8" output="32">
+            <part crc="2234b424" name="b02_01.d15" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="30d4c9a8" name="b02_02.d16" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="64f3d88f" name="b02_03.d17" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="3b23a9fc" name="b02_04.d20" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            2B B7 83 58 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 01 6A 01 6C 00 01
+            00 00 03 8D 00 01 2D 2D
+            00 00 03 8F 00 01 2D 2D
+            00 00 03 91 00 01 2D 2D
+            00 00 03 93 00 01 03 03
+            00 00 03 95 00 01 00 00
+            00 00 03 97 00 01 00 00
+            00 00 03 99 00 01 00 00
+            00 00 03 9B 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="372"></nvram>
+
+    <remark>Flying Shark (Bootleg With 8741)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

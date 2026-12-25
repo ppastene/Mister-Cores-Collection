@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Toppy & Rappy</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Toppy & Rappy</series>
+    <year>1996</year>
+    <manufacturer>SemiCom</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>toppyrap</setname>
+    <parent>toppyrap</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FC,EF">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="2,4" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C" values="0,1,2,3,7,5,6,4"/>
+        <dip name="Difficulty" bits="5,6" ids="Easy,Normal,Hard,Hardest" values="0,3,2,1"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="8,9" ids="2,3,4,5" values="0,3,2,1"/>
+        <dip name="Time" bits="10,11" ids="40 Seconds,50 Seconds,60 Seconds,70 Seconds" values="1,2,3,0"/>
+        <dip name="God Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Internal Test" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Free Play" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            13 00 00 84 00 00 F0 FC EF FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="toppyrap.zip">
+        <part crc="07f50947" name="u1.bin"/>
+        <interleave input="8" output="16">
+            <part crc="caf5a7e1" name="ui12.bin" offset="0x0" length="0x40000" map="01"/>
+            <part crc="6f5ad699" name="uh12.bin" offset="0x0" length="0x40000" map="10"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <part crc="a3bacfd7" name="uj15.bin"/>
+        <part repeat="0x22000">00</part>
+        <part crc="0704e6c7" name="protdata.bin"/>
+        <part repeat="0xADE00">00</part>
+        <part crc="a9577bcf" name="ua4.bin"/>
+        <part crc="7179d32d" name="ua5.bin"/>
+        <part crc="4834e5b1" name="ua6.bin"/>
+        <part crc="663dd099" name="ua7.bin"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 B1 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 37 2F 00 42 00 45
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="66"></nvram>
+
+    <remark>Toppy & Rappy (SemiCom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

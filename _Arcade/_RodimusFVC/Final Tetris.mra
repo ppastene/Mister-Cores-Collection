@@ -1,0 +1,76 @@
+<misterromdescription>
+    <name>Final Tetris</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Final Tetris</series>
+    <year>1993</year>
+    <manufacturer>Jeil Computer System</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>finalttr</setname>
+    <parent>finalttr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FF,FF">
+        <dip name="Demo Sounds" bits="0" ids="Off,On"/>
+        <dip name="Unknown" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="3,5" ids="4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/4C" values="0,2,6,7,4,5,1"/>
+        <dip name="Unknown" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Time" bits="10,11" ids="60 Seconds,90 Seconds,120 Seconds,150 Seconds" values="0,3,2,1"/>
+        <dip name="Unknown" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            17 00 00 40 7F 7F FF FF FF FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 15 17 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="finalttr.zip">
+        <part crc="4bc21361" name="12.5r"/>
+        <interleave input="8" output="16">
+            <part crc="eecc83e5" name="10.7o" offset="0x0" length="0x20000" map="01"/>
+            <part crc="58d3640e" name="9.5o" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xC0000">00</part>
+        <part crc="2e331022" name="11.7p"/>
+        <part repeat="0x22000">00</part>
+        <part crc="d5bbb006" name="protdata.bin"/>
+        <part repeat="0xADE00">00</part>
+        <part crc="64a450f3" name="5.1d"/>
+        <part crc="7281a3cc" name="6.1f"/>
+        <part crc="ec80f442" name="7.1g"/>
+        <part crc="2ebd316d" name="9.1h"/>
+    </rom>
+
+    <remark>Final Tetris (Jeil Computer System)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

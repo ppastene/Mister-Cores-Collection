@@ -1,0 +1,100 @@
+<misterromdescription>
+    <name>Renegade</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Renegade</series>
+    <year>1986</year>
+    <manufacturer>Technos Japan (Taito America license)</manufacturer>
+    <category>Beat 'em Up</category>
+
+    <setname>renegade</setname>
+    <parent>renegade</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Technos6502</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Right Attack,Left Attack,Jump,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="8F,BF">
+        <dip name="Difficulty" bits="0,1" ids="Easy,Normal,Hard,Very Hard" values="2,3,1,0"/>
+        <dip name="Coin A" bits="8,9" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="0,3,2,1"/>
+        <dip name="Coin B" bits="10,11" ids="2C/1C,1C/1C,1C/2C,1C/3C" values="0,3,2,1"/>
+        <dip name="Lives" bits="12" ids="1,2" values="1,0"/>
+        <dip name="Bonus Life" bits="13" ids="30k,None" values="1,0"/>
+        <dip name="Cabinet" bits="14" ids="Upright,Cocktail"/>
+        <dip name="Flip Screen" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 00 00 00 FF FF 8F BF FF FF FF FF 80 80 00 01
+            80 80 80 80 04 03 01 02 05 06 13 14 0C 0B 09 0A
+            0D 0E 11 12 00 00 07 0F 00 00 00 16 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="renegade.zip">
+        <part crc="de7e7df4" name="na-5.ic52"/>
+        <part crc="ba683ddf" name="nb-5.ic51"/>
+        <part crc="3587de3b" name="n0-5.ic13"/>
+        <part crc="9adfaa5d" name="nc-5.bin"/>
+        <part repeat="0x16800">00</part>
+        <part crc="32e47560" name="nz-5.ic97"/>
+        <part repeat="0x49000">00</part>
+        <part crc="4a9f47f3" name="n1-5.ic1"/>
+        <part crc="d62a0aa8" name="n6-5.ic28"/>
+        <part crc="7ca5a532" name="n7-5.ic27"/>
+        <part crc="8d2e7982" name="n2-5.ic14"/>
+        <part crc="0dba31d3" name="n8-5.ic26"/>
+        <part crc="5b621b6a" name="n9-5.ic25"/>
+        <part repeat="0x50000">00</part>
+        <part crc="dcd7857c" name="nh-5.bin"/>
+        <part crc="2de1717c" name="nd-5.bin"/>
+        <part crc="0f96a18e" name="nj-5.bin"/>
+        <part crc="1bf15787" name="nn-5.bin"/>
+        <part crc="924c7388" name="ne-5.bin"/>
+        <part crc="69499a94" name="nk-5.bin"/>
+        <part crc="6f597ed2" name="ni-5.bin"/>
+        <part crc="0efc8d45" name="nf-5.bin"/>
+        <part crc="14778336" name="nl-5.bin"/>
+        <part crc="147dd23b" name="no-5.bin"/>
+        <part crc="a8ee3720" name="ng-5.bin"/>
+        <part crc="c100258e" name="nm-5.bin"/>
+        <part repeat="0x20000">00</part>
+        <part crc="78fd6190" name="n3-5.ic33"/>
+        <part crc="6557564c" name="n4-5.ic32"/>
+        <part crc="7ee43a3c" name="n5-5.ic31"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 D8 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 10 1B 00 28 00 4C
+            00 00 00 2E 00 03 00 05
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="43"></nvram>
+
+    <remark>Renegade (US) (Technos Japan (Taito America License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

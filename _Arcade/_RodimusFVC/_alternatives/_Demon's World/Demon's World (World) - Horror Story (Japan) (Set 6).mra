@@ -1,0 +1,102 @@
+<misterromdescription>
+    <name>Demon's World (World) / Horror Story (Japan) (Set 6)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Demon's World</series>
+    <year>1989</year>
+    <manufacturer>Toaplan (APM Electronics license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>demonwld5</setname>
+    <parent>demonwld</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="00,00,02">
+        <dip name="Unused" bits="0" ids="Off,On"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,1C/1C" values="3,2,1,0"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/4C,1C/6C"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Medium,Hard,Hardest" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="30K; every 100K,50K and 100K,100K only,None"/>
+        <dip name="Lives" bits="12,13" ids="1,2,3,5" values="3,2,0,1"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On"/>
+        <dip name="Unused" bits="15" ids="Off,On"/>
+        <dip name="Unknown" bits="18" ids="Off,On"/>
+        <dip name="Unknown" bits="19" ids="Off,On"/>
+        <dip name="Territory/Copyright" bits="16,17" ids="World/Taito Japan,US/Toaplan,US/Taito America,Japan/Taito Corp" values="2,3,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 00 00 00 00 00 00 00 02 80 80 80 00 01 02
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            16 15 00 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="demonwld5.zip|demonwld.zip">
+        <part crc="397eca1b" name="rom11"/>
+        <interleave input="8" output="16">
+            <part crc="2d135376" name="dsp_21.bin" offset="0x0" length="0x800" map="01"/>
+            <part crc="79389a71" name="dsp_22.bin" offset="0x0" length="0x800" map="10"/>
+        </interleave>
+        <part repeat="0x1000">00</part>
+        <part crc="bc88cced" name="prom12.bpr"/>
+        <part crc="a1e17492" name="prom13.bpr"/>
+        <part repeat="0x5FC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="4bcd85f6" name="o16-10.bin" offset="0x0" length="0x20000" map="01"/>
+            <part crc="8e5445ba" name="o16-09.bin" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xB0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="6506c982" name="rom05" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="4fc5e5f3" name="rom06" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="a3a0d993" name="rom07" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="eb53ab09" name="rom08" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="1b3724e9" name="rom01" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="2cacdcd0" name="rom03" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="7b20a44d" name="rom02" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="76fd3201" name="rom04" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0E 38 51 E0 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 01 C2 00 C8 00 2D
+            00 00 01 BE 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="204"></nvram>
+
+    <remark>Demon's World (World) / Horror Story (Japan) (Set 6) (Toaplan (APM Electronics License))</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,112 @@
+<misterromdescription>
+    <name>Gulf War II</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Gulf War II</series>
+    <year>1991</year>
+    <manufacturer>Comad</manufacturer>
+    <category>Shooter</category>
+
+    <setname>gulfwar2</setname>
+    <parent>gulfwar2</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00">
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="50k 200k 150k+,70k 270k 200k+,50k Only,100k Only"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0B 10 00 02 00 00 00 00 00 FF 80 80 80 00 01 80
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="gulfwar2.zip">
+        <part crc="75504f95" name="06-u51.bin"/>
+        <interleave input="8" output="16">
+            <part crc="01399b65" name="01-u2.rom" offset="0x1800" length="0x800" map="01"/>
+            <part crc="abefe4ca" name="02-u1.rom" offset="0x1800" length="0x800" map="10"/>
+        </interleave>
+        <part repeat="0x1000">00</part>
+        <part crc="24e7d62f" name="82s129.d3"/>
+        <part crc="a50cef09" name="82s129.d4"/>
+        <part crc="f72482db" name="82s123.d2"/>
+        <part crc="bc88cced" name="82s123.e18"/>
+        <part crc="4fb5df2a" name="82s123.b24"/>
+        <part repeat="0x5DA0">00</part>
+        <interleave input="8" output="16">
+            <part crc="41ebf9c0" name="08-u119.bin" offset="0x0" length="0x20000" map="01"/>
+            <part crc="b73e6b25" name="07-u92.bin" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xB0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="d815d175" name="16-u202.bin" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="d949b0d9" name="13-u199.bin" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="c109a6ac" name="14-u200.bin" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="ad21f2ab" name="15-u201.bin" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="b7be3a6d" name="09-u195.bin" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="fd7032a6" name="12-u198.bin" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="7b721ed3" name="11-u197.bin" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="160f38ab" name="10-u196.rom" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="1b7934b3" name="03-u9.bin" offset="0x0" length="0x4000" map="0001"/>
+            <part crc="6f7bfb58" name="04-u10.bin" offset="0x0" length="0x4000" map="0010"/>
+            <part crc="31814724" name="05-u11.bin" offset="0x0" length="0x4000" map="0100"/>
+            <part crc="1b7934b3" name="03-u9.bin" offset="0x0" length="0x4000" map="1000"/>
+        </interleave>
+        <part repeat="0x90000">00</part>
+        <interleave input="8" output="32">
+            <part crc="10665ca0" name="20-u262.bin" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="cfa6d417" name="19-u261.bin" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="2e6a0c49" name="18-u260.bin" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="66c1b0e6" name="17-u259.bin" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            28 11 43 D8 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 15 A6 01 6A 00 01
+            00 00 15 A2 00 04 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="366"></nvram>
+
+    <remark>Gulf War II (Set 1) (Comad)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

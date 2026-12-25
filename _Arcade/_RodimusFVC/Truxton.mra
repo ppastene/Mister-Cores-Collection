@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Truxton</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Truxton</series>
+    <year>1988</year>
+    <manufacturer>Toaplan / Taito</manufacturer>
+    <category>Shooter</category>
+
+    <setname>truxton</setname>
+    <parent>truxton</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,00,02">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,2C/1C,1C/1C,2C/3C,1C/2C" values="3,2,2,1,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/2C,1C/3C,1C/4C,1C/6C" values="2,0,3,1,0,1,2,3"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="50k 200k 150k+,70k 270k 200k+,100k Only,None" values="1,0,2,3"/>
+        <dip name="Lives" bits="12,13" ids="2,3,4,5" values="3,0,2,1"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes" values="1,0"/>
+        <dip name="Region" bits="16,18" ids="Europe,Europe,Europe,Europe,USA,USA,USA (Romstar license),Japan" values="2,3,6,7,5,4,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 00 00 00 01 00 02 80 80 80 00 01 02
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="truxton.zip">
+        <part crc="1bdd4ddc" name="b65_09.2f"/>
+        <part repeat="0x6000">00</part>
+        <part crc="bc88cced" name="b65_12.7c"/>
+        <part crc="a1e17492" name="b65_13.6d"/>
+        <part repeat="0x5FC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="1a62379a" name="b65_11.7k" offset="0x0" length="0x20000" map="01"/>
+            <part crc="aff5195d" name="b65_10.7l" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xB0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="d2315b37" name="b65_08.13e" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="36cedcbe" name="b65_06.10e" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="fb83252a" name="b65_07.11e" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="81cd95f1" name="b65_05.8e" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="8c6ff461" name="b65_04.20c" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="1dd55161" name="b65_02.20ab" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="58b1350b" name="b65_03.20b" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="e974937f" name="b65_01.20a" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            16 AA D7 58 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 19 DE 01 6C 00 0B
+            00 00 1C 53 00 01 2D 2D
+            00 00 1C 57 00 01 2D 2D
+            00 00 1C 5B 00 01 2D 2D
+            00 00 1C 5F 00 01 2D 2D
+            00 00 1C 63 00 01 05 05
+            00 00 1C 67 00 01 00 00
+            00 00 1C 6B 00 01 00 00
+            00 00 1C 6F 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="372"></nvram>
+
+    <remark>Truxton (Europe, US) / Tatsujin (Japan) (Toaplan / Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

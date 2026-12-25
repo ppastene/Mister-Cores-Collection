@@ -1,0 +1,77 @@
+<misterromdescription>
+    <name>Hyper Pacman</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Hyper Pacman</series>
+    <year>1995</year>
+    <manufacturer>SemiCom</manufacturer>
+    <category>Maze</category>
+
+    <setname>hyperpac</setname>
+    <parent>hyperpac</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FE">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="1" ids="3,5" values="1,0"/>
+        <dip name="Coinage" bits="2,4" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C" values="0,1,2,3,7,5,6,4"/>
+        <dip name="Difficulty" bits="5,6" ids="Easy,Normal,Hard,Hardest" values="0,3,2,1"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            11 00 00 30 00 00 F0 FE 00 FF 80 80 80 00 80 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="hyperpac.zip">
+        <part crc="03faf88e" name="hyperpac.u1"/>
+        <interleave input="8" output="16">
+            <part crc="9c7d85b8" name="hyperpac.i12" offset="0x0" length="0x20000" map="01"/>
+            <part crc="2cf0531a" name="hyperpac.h12" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xC0000">00</part>
+        <part crc="fb9f468d" name="hyperpac.j15"/>
+        <part crc="291f9326" name="at89c52.bin"/>
+        <part repeat="0xAE000">00</part>
+        <part crc="bd8673da" name="hyperpac.a4"/>
+        <part crc="5d90cd82" name="hyperpac.a5"/>
+        <part crc="61d86e63" name="hyperpac.a6"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 D7 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 31 5C 00 28 50 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="40"></nvram>
+
+    <remark>Hyper Pacman (SemiCom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Macheonlu</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Macheonlu</series>
+    <year>1999</year>
+    <manufacturer>SemiCom / AceVer</manufacturer>
+    <category>Puzzle</category>
+
+    <setname>mcheonru</setname>
+    <parent>mcheonru</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="FE,FF">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="1,3" ids="3C/1C,3C/1C,3C/1C,2C/1C,1C/1C,2C/3C,1C/2C,1C/3C" values="0,1,2,3,7,5,6,4"/>
+        <dip name="Difficulty" bits="4,6" ids="Level 1,Level 2,Level 3,Level 4,Level 5,Level 6,Level 7,Level 8" values="2,1,0,7,6,5,4,3"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Tile Type" bits="9" ids="Picture,Traditional" values="1,0"/>
+        <dip name="Mini Game Frequency" bits="10" ids="Every 3 Rounds,Every Round" values="1,0"/>
+        <dip name="Unknown" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="12" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Free Play" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            15 00 00 80 00 00 00 FE FF FF 80 80 80 00 01 80
+            01 02 03 04 05 06 07 00 09 0A 0B 0C 0D 0E 0F 00
+            13 14 11 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="mcheonru.zip">
+        <part crc="79e965b4" name="u35"/>
+        <interleave input="8" output="16">
+            <part crc="3edb17ce" name="u74" offset="0x0" length="0x40000" map="01"/>
+            <part crc="63fd8a9b" name="u52" offset="0x0" length="0x40000" map="10"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <part crc="28a62d23" name="u14"/>
+        <part repeat="0x2000">00</part>
+        <part crc="d61f4f07" name="protdata.bin"/>
+        <part repeat="0xADE00">00</part>
+        <part crc="0142c085" name="u75"/>
+        <part crc="27fda507" name="u76"/>
+        <part crc="4dfe0550" name="u77"/>
+        <part crc="f1b74978" name="u78"/>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0C 5A 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 90 DC 01 1F 00 06
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="287"></nvram>
+
+    <remark>Macheonlu (Korea) (SemiCom / AceVer)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

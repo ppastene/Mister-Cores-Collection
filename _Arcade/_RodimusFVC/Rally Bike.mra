@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Rally Bike</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Rally Bike</series>
+    <year>1988</year>
+    <manufacturer>Toaplan / Taito</manufacturer>
+    <category>Driving</category>
+
+    <setname>rallybik</setname>
+    <parent>rallybik</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,20">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="4C/1C,3C/1C,2C/1C,2C/1C,1C/1C,2C/3C,1C/2C" values="3,2,2,1,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C,1C/2C,1C/3C,1C/4C,1C/6C" values="2,0,3,1,0,1,2,3"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Region" bits="12,13" ids="Europe,USA,USA (Romstar license),Japan" values="2,1,3,0"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 10 00 00 00 00 00 01 20 FF 80 80 80 00 01 80
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            16 15 24 11 12 13 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="rallybik.zip">
+        <part crc="10814601" name="b45-05.rom"/>
+        <part repeat="0x6000">00</part>
+        <part crc="24e7d62f" name="b45-15.bpr"/>
+        <part crc="a50cef09" name="b45-16.bpr"/>
+        <part crc="f72482db" name="b45-14.bpr"/>
+        <part crc="bc88cced" name="b45-17.bpr"/>
+        <part repeat="0x5DC0">00</part>
+        <interleave input="8" output="16">
+            <part crc="383386d7" name="b45-02.rom" offset="0x0" length="0x8000" map="01"/>
+            <part crc="e9b005b1" name="b45-04.rom" offset="0x0" length="0x20000" map="01"/>
+            <part crc="7602f6a7" name="b45-01.rom" offset="0x0" length="0x8000" map="10"/>
+            <part crc="555344ce" name="b45-03.rom" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xA0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="1dc7b010" name="b45-09.bin" offset="0x0" length="0x20000" map="0001"/>
+            <part crc="cd3748b4" name="b45-07.bin" offset="0x0" length="0x20000" map="0010"/>
+            <part crc="fab661ba" name="b45-08.bin" offset="0x0" length="0x20000" map="0100"/>
+            <part crc="144b085c" name="b45-06.bin" offset="0x0" length="0x20000" map="1000"/>
+        </interleave>
+        <part repeat="0x80000">00</part>
+        <interleave input="8" output="32">
+            <part crc="0d56e8bb" name="b45-11.rom" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="dbb7c57e" name="b45-10.rom" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="cf5aae4e" name="b45-12.rom" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="1683b07c" name="b45-13.rom" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            24 FC B4 48 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 01 AC 03 24 00 40
+            00 00 05 3D 00 01 17 17
+            00 00 05 55 00 01 04 04
+            00 00 05 6D 00 01 00 00
+            00 00 05 85 00 01 00 00
+            00 00 05 9D 00 01 00 00
+            00 00 05 B5 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="810"></nvram>
+
+    <remark>Rally Bike (Europe, US) / Dash Yarou (Japan) (Toaplan / Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

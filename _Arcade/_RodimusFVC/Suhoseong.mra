@@ -1,0 +1,64 @@
+<misterromdescription>
+    <name>Suhoseong</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Suhoseong</series>
+    <year>1997</year>
+    <manufacturer>SemiCom</manufacturer>
+    <category>Card</category>
+
+    <setname>suhosong</setname>
+    <parent>suhosong</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>1</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="High,Low,Hit / Go / Double Up,Stand / Stop / Take,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="80">
+        <dip name="Demo Sounds" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            13 00 00 60 00 00 00 80 00 FF 80 80 80 00 80 80
+            08 05 06 07 00 14 00 00 00 00 00 00 00 00 00 00
+            13 00 11 12 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="suhosong.zip">
+        <part crc="509ce74e" name="su_ho_sung.u1"/>
+        <interleave input="8" output="16">
+            <part crc="79a4806e" name="su_ho_sung.ui12" offset="0x0" length="0x20000" map="01"/>
+            <part crc="6bd8bd08" name="su_ho_sung.uh12" offset="0x0" length="0x20000" map="10"/>
+        </interleave>
+        <part repeat="0xC0000">00</part>
+        <part crc="266fcae8" name="su_ho_sung.uj15"/>
+        <part repeat="0x2000">00</part>
+        <part crc="4478e251" name="protdata.bin"/>
+        <part repeat="0xADE00">00</part>
+        <part crc="bc83a944" name="su_ho_sung.ua4"/>
+        <part crc="a1907ea4" name="su_ho_sung.ua5"/>
+        <part crc="92fea02c" name="su_ho_sung.ua6"/>
+    </rom>
+
+    <remark>Suhoseong (Korea) (SemiCom)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

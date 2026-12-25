@@ -1,0 +1,122 @@
+<misterromdescription>
+    <name>Sky Shark (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Flying Shark</series>
+    <year>1987</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>skysharkb</setname>
+    <parent>fshark</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Toaplan68K</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01,00">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On"/>
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="2,0,3,1"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Normal,Hard,Very Hard" values="1,0,2,3"/>
+        <dip name="Bonus Life" bits="10,11" ids="50k 200k 150k+,70k 270k 200k+,50k Only,100k Only"/>
+        <dip name="Lives" bits="12,13" ids="1,2,3,5" values="2,3,0,1"/>
+        <dip name="Dip Switch Display" bits="14" ids="Off,On"/>
+        <dip name="Allow Continue" bits="15" ids="No,Yes"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            09 10 00 00 00 00 00 01 00 00 80 80 80 00 01 80
+            01 02 03 04 05 06 00 00 09 0A 0B 0C 0D 0E 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 16 15 24 11 12 13 14 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="skysharkb.zip|fshark.zip">
+        <part crc="f0b98af2" name="1p.ic16"/>
+        <interleave input="8" output="16">
+            <part crc="d5dfc8dd" name="82s191_l.bin" offset="0x0" length="0x800" map="01"/>
+            <part crc="5b96ae3f" name="82s191_r.bin" offset="0x0" length="0x800" map="10"/>
+        </interleave>
+        <part repeat="0x1000">00</part>
+        <part crc="24e7d62f" name="82s129.ic41"/>
+        <part crc="a50cef09" name="82s129.ic40"/>
+        <part crc="f72482db" name="82s123.ic42"/>
+        <part crc="bc88cced" name="82s123.ic50"/>
+        <part crc="4fb5df2a" name="82s123.ic99"/>
+        <part repeat="0x5DA0">00</part>
+        <interleave input="8" output="16">
+            <part crc="ea4bcb43" name="1r.ic18" offset="0x0" length="0x10000" map="01"/>
+            <part crc="d1f39ed2" name="1q.ic17" offset="0x0" length="0x10000" map="10"/>
+        </interleave>
+        <part repeat="0xD0000">00</part>
+        <interleave input="8" output="32">
+            <part crc="733b9997" name="1l.ic12" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="8b70ef32" name="1o.ic15" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="f711ba7d" name="1n.ic14" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="62532cd3" name="1m.ic13" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <part repeat="0x20000">00</part>
+        <interleave input="8" output="32">
+            <part crc="ef0cf49c" name="1h.ic8" offset="0x0" length="0x8000" map="0001"/>
+            <part crc="f5799422" name="1k.ic11" offset="0x0" length="0x8000" map="0010"/>
+            <part crc="4bd099ff" name="1j.ic10" offset="0x0" length="0x8000" map="0100"/>
+            <part crc="230f1582" name="1i.ic9" offset="0x0" length="0x8000" map="1000"/>
+        </interleave>
+        <interleave input="8" output="32">
+            <part crc="9d3f698d" name="1g.ic7" offset="0x0" length="0x4000" map="0001"/>
+            <part crc="543bbb81" name="1e.ic5" offset="0x0" length="0x4000" map="0010"/>
+            <part crc="d357f494" name="1f.ic6" offset="0x0" length="0x4000" map="0100"/>
+            <part crc="9d3f698d" name="1g.ic7" offset="0x0" length="0x4000" map="1000"/>
+        </interleave>
+        <part repeat="0x90000">00</part>
+        <interleave input="8" output="32">
+            <part crc="2234b424" name="1a.ic1" offset="0x0" length="0x10000" map="0001"/>
+            <part crc="30d4c9a8" name="1b.ic2" offset="0x0" length="0x10000" map="0010"/>
+            <part crc="64f3d88f" name="1c.ic3" offset="0x0" length="0x10000" map="0100"/>
+            <part crc="3b23a9fc" name="1d.ic4" offset="0x0" length="0x10000" map="1000"/>
+        </interleave>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            2B B7 83 58 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 01 6A 01 6C 00 01
+            00 00 03 8D 00 01 2D 2D
+            00 00 03 8F 00 01 2D 2D
+            00 00 03 91 00 01 2D 2D
+            00 00 03 93 00 01 03 03
+            00 00 03 95 00 01 00 00
+            00 00 03 97 00 01 00 00
+            00 00 03 99 00 01 00 00
+            00 00 03 9B 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="372"></nvram>
+
+    <remark>Sky Shark (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
